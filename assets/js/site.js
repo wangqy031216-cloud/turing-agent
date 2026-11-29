@@ -527,19 +527,42 @@
       })[0];
       return hit ? hit.slug : null;
     }
-    window.addEventListener("hashchange", function () {
+    function applyHashRoute(shouldScroll) {
+      var raw = decodeURIComponent(location.hash.replace(/^#/, ""));
+      if (raw === "openai-problems") {
+        if (collections.indexOf("OpenAI Math") >= 0) {
+          state.collection = "OpenAI Math";
+          if (colEl) {
+            $all(".pill", colEl).forEach(function (x) {
+              x.setAttribute("aria-pressed", x.getAttribute("data-collection") === "OpenAI Math" ? "true" : "false");
+            });
+          }
+        }
+        var firstOai = problems.filter(function (p) { return p.collection === "OpenAI Math"; })[0];
+        if (firstOai) state.slug = firstOai.slug;
+        drawList();
+        drawDetail();
+        if (shouldScroll) root.scrollIntoView({ block: "start" });
+        return true;
+      }
       var s = fromHash();
       if (s) {
         select(s);
         drawList();
-        root.scrollIntoView({ block: "start" });
+        if (shouldScroll) root.scrollIntoView({ block: "start" });
+        return true;
       }
-    });
+      return false;
+    }
+    window.addEventListener("hashchange", function () { applyHashRoute(true); });
 
-    state.slug = fromHash() || (problems[0] && problems[0].slug);
-    drawList();
-    drawDetail();
-    if (fromHash()) setTimeout(function () { root.scrollIntoView({ block: "start" }); }, 0);
+    if (!applyHashRoute(false)) {
+      state.slug = problems[0] && problems[0].slug;
+      drawList();
+      drawDetail();
+    } else {
+      setTimeout(function () { root.scrollIntoView({ block: "start" }); }, 0);
+    }
   }
 
   /* ---------- demos gallery ---------- */
