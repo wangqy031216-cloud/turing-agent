@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Formalizations — Turing Agent</title>
+  <meta name="description" content="Continuously maintained catalog of research theorems and open formalization problems verified end-to-end in Lean 4 by Turing Agent, including subexponential QCSD and OpenAI frontier math problems.">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png?v=202611290645">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Poppins:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="assets/css/site.css?v=202611290645">
+</head>
+<body>
+  <header class="banner" id="banner"></header>
+
+  <main>
+    <section class="page-head wrap-xl">
+      <div class="eyebrow">Living Formalization Archive</div>
+      <h1>Completed formalizations</h1>
+      <p class="lede">
+        A continuously maintained catalog of frontier research theorems, algorithmic reductions, and open formalization challenges verified end-to-end in Lean 4 with Turing Agent. Every entry compiles with zero <code>sorry</code> and passes an independent Lean kernel check under standard axioms only.
+      </p>
+      <div class="links" style="margin-top:1.4rem">
+        <a class="btn primary" href="https://github.com/wangqy031216-cloud/turing-agent-formalizations" target="_blank" rel="noopener noreferrer">GitHub Formalizations Archive ↗</a>
+        <a class="btn" href="demos.html">▶ Replay Proof Trajectories</a>
+        <a class="btn" href="#openai-problems">OpenAI 722 Task Selection ↓</a>
+      </div>
+    </section>
+
+    <!-- ============ ARCHIVE OVERVIEW STATS ============ -->
+    <section class="section wrap-xl" style="padding-top:24px;padding-bottom:16px">
+      <div class="stats" id="formalizations-stats" aria-label="Archive summary"></div>
+    </section>
+
+    <!-- ============ FORMALIZATION EXPLORER ============ -->
+    <section class="section wrap-xl" id="problems" style="padding-top:20px">
+      <div class="section-head" style="margin-bottom:1.2rem">
+        <div>
+          <div class="eyebrow">Catalog &amp; Write-ups</div>
+          <h2>Formalization explorer</h2>
+          <p class="section-sub" style="margin-top:0.5rem">
+            Select any theorem below to read its mathematical formulation, formal modeling choices, step-by-step verification process, interactive DAG replay, and standalone Lean 4 package in our <a href="https://github.com/wangqy031216-cloud/turing-agent-formalizations" target="_blank" rel="noopener noreferrer">long-term archive</a>.
+          </p>
+        </div>
+      </div>
+      <div class="explorer" id="explorer"></div>
+    </section>
+
+    <!-- ============ OPENAI 722 TASK SELECTION CONTEXT ============ -->
+    <section class="section wrap-xl" id="openai-problems">
+      <div class="section-head" style="margin-bottom:0">
+        <div>
+          <div class="eyebrow">OpenAI's 722 math manuscripts</div>
+          <h2>OpenAI frontier TCS selection</h2>
+          <p class="section-sub" style="margin-top:0.6rem">
+            Alongside full-paper formalizations such as <strong>QCSD</strong>, this archive includes <strong>3 previously unfinished theoretical computer science problems from OpenAI's 722-manuscript collection</strong> (<code>#116-01</code>, <code>#186-01</code>, <code>#235-02</code>), completed with Lean-kernel-checked proofs by Turing Agent using DeepSeek-V4-Pro and DeepSeek-V4.1-Flash.
+          </p>
+        </div>
+      </div>
+
+      <div style="margin-top:1.5rem">
+        <div class="box-linear pad-lg">
+          <figure class="figure">
+            <div class="mat"><img class="zoomable" loading="lazy" src="assets/img/openai3.webp?v=202611290645" alt="Funnel from 722 manuscripts to 121 TCS problems, of which 22 were not fully verified in Lean; three examples verified by Turing Agent are highlighted." width="2000" height="1034"></div>
+            <figcaption><b>Task selection for the OpenAI Math entries.</b> 121 of the 722 problems are TCS-related; 22 of those had not been fully verified in Lean; three highlights verified by Turing Agent are cataloged above. These cases involve reconstructing missing arguments, introducing and verifying new auxiliary lemmas, and coordinating long dependency chains — up to more than a hundred verified auxiliary claims.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="data/site.js?v=202611290645"></script>
+  <script src="data/formalizations.js?v=202611290645"></script>
+  <script src="data/traces/index.js?v=202611290645"></script>
+  <script src="data/traces/qcsd-subexponential.js?v=202611290645"></script>
+  <script src="assets/js/site.js?v=202611290645"></script>
+</body>
+</html>

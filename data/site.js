@@ -6,16 +6,16 @@
 window.TA = window.TA || {};
 
 TA.site = {
-  version: "202611270341",   // set by tools/bump_version.py
+  version: "202611290645",   // set by tools/bump_version.py
   name: "Turing Agent",
   tagline: "Formal Verification Portal",
   affiliation: "Shanghai Artificial Intelligence Laboratory",
-  lastUpdated: "2026-11-26",
+  lastUpdated: "2026-11-29",
 
   // Leave a URL empty ("") to hide its button.
   links: {
     report: "https://arxiv.org/pdf/2608.03283",   // technical report PDF / arXiv link
-    code: ""      // public code repository
+    code: "https://github.com/wangqy031216-cloud/turing-agent-formalizations" // living formalizations archive
   },
 
   // Top banner. `href` is the page file; the current page is highlighted automatically.
@@ -23,6 +23,7 @@ TA.site = {
     { label: "Home",            href: "index.html" },
     { label: "Harness",         href: "harness.html" },
     { label: "Results",         href: "results.html" },
+    { label: "Formalizations",  href: "formalizations.html" },
     { label: "Demos",           href: "demos.html" },
     { label: "News",            href: "news.html" },
     { label: "People",          href: "people.html" }

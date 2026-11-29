@@ -30,6 +30,20 @@ TA.news = {
   intro: "Updates from the Turing Agent team: workshops, results, releases and talks. Programs, abstracts, slides and photos are kept with each item.",
   items: [
     {
+      id: "qcsd-and-formalizations-archive",
+      type: "Release",
+      date: "2026-11-26",
+      title: "Subexponential QCSD formalized in Lean 4 & living formalizations archive launched",
+      homeTitle: "Subexponential QCSD formalized (~59.9k lines) & living Lean archive",
+      homeSummary: "End-to-end Lean 4.35 verification of conditional subexponential binary QCSD under Tensor Contraction, unified with OpenAI Math proofs in a continuously maintained archive.",
+      summary: "We release a complete ~59,900-line Lean 4.35 formalization of conditional subexponential-time, polynomial-space Turing machine algorithms for general two-block binary Quasi-Cyclic Syndrome Decoding (<code>QCSD_main</code>), and launch our continuously maintained <a href=\"https://github.com/wangqy031216-cloud/turing-agent-formalizations\" target=\"_blank\" rel=\"noopener noreferrer\">Turing Agent Formalizations</a> repository uniting QCSD with OpenAI Math #116-01, #186-01 and #235-02.",
+      links: [
+        { label: "Explore formalizations →", href: "formalizations.html#qcsd-subexponential" },
+        { label: "Replay QCSD DAG →", href: "demos.html#qcsd-subexponential" },
+        { label: "GitHub archive ↗", href: "https://github.com/wangqy031216-cloud/turing-agent-formalizations" }
+      ]
+    },
+    {
       id: "turing-agent-release",
       type: "Release",
       date: "2026-11-16",

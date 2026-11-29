@@ -22,8 +22,8 @@
 
 ## 🔥 News
 
-- **`[2026-11]`** 🎉 **Turing Agent Released** — Technical report, official project portal, benchmark evaluations, and interactive proof replays are live. [[Paper](https://arxiv.org/pdf/2608.03283)] [[Website](https://wangqy031216-cloud.github.io/turing-agent/)] [[Interactive Demos](https://wangqy031216-cloud.github.io/turing-agent/demos.html)]
-- **`[2026-10]`** 🏆 **OpenAI Frontier Math Proofs Completed** — Completed Lean-kernel-checked proofs for unfinished theoretical computer science problems from OpenAI's 722 frontier manuscripts (`#116-01`, `#186-01`, `#235-02`). [[Explore Proofs](https://wangqy031216-cloud.github.io/turing-agent/results.html#openai-problems)]
+- **`[2026-11]`** 🎉 **Turing Agent Released** — Technical report, official project portal, benchmark evaluations, completed formalizations archive, and interactive proof replays are live. [[Paper](https://arxiv.org/pdf/2608.03283)] [[Website](https://wangqy031216-cloud.github.io/turing-agent/)] [[Formalizations](https://wangqy031216-cloud.github.io/turing-agent/formalizations.html)] [[Interactive Demos](https://wangqy031216-cloud.github.io/turing-agent/demos.html)]
+- **`[2026-10]`** 🏆 **OpenAI Frontier Math Proofs Completed** — Completed Lean-kernel-checked proofs for unfinished theoretical computer science problems from OpenAI's 722 frontier manuscripts (`#116-01`, `#186-01`, `#235-02`). [[Explore Proofs](https://wangqy031216-cloud.github.io/turing-agent/formalizations.html#openai-problems)]
 - **`[2026-10-30]`** 🎤 **AI4TCS Workshop Held** — *After AI Can Solve Problems: Toward TCS 2.0*. [[Program & Photos](https://wangqy031216-cloud.github.io/turing-agent/news.html#ai4tcs-workshop-2026)]
 
 ---
@@ -38,7 +38,7 @@
 
 ### Highlights
 
-- **Frontier Research Verification**: Completed Lean-kernel-checked proofs for unfinished TCS formalizations from OpenAI's 722 mathematical manuscripts — including [Uniform Matrix Hitting Points (#116-01)](https://wangqy031216-cloud.github.io/turing-agent/results.html#116-01), [Uniform Hypergraph Influence Bound (#186-01)](https://wangqy031216-cloud.github.io/turing-agent/results.html#hypergraph-influence), and [Random 3-SAT Hitting Time Variance (#235-02)](https://wangqy031216-cloud.github.io/turing-agent/results.html#random-3sat).
+- **Frontier Research Verification**: End-to-end formalization of [Conditional Subexponential Binary QCSD](https://wangqy031216-cloud.github.io/turing-agent/formalizations.html#qcsd-subexponential) (~59.9k lines of Lean 4.35, `0 sorry`) together with Lean-kernel-checked proofs for unfinished TCS formalizations from OpenAI's 722 mathematical manuscripts — [Uniform Matrix Hitting Points (#116-01)](https://wangqy031216-cloud.github.io/turing-agent/formalizations.html#matrix-hitting), [Uniform Hypergraph Influence Bound (#186-01)](https://wangqy031216-cloud.github.io/turing-agent/formalizations.html#hypergraph-influence), and [Random 3-SAT Hitting Time Variance (#235-02)](https://wangqy031216-cloud.github.io/turing-agent/formalizations.html#random-3sat).
 - **Benchmark Performance**: Achieves up to **61.54%** faithful formalization success on **Formal TCS Bench** (**99.30%** compilation rate) and **82.66%** pass@1 proof completion on **RLMEval** ([Benchmarks →](https://wangqy031216-cloud.github.io/turing-agent/results.html#benchmarks)).
 - **Interactive Proof Replays**: Step through real formalization runs and inspect verified Lean proofs on our [Demos Page](https://wangqy031216-cloud.github.io/turing-agent/demos.html).
 

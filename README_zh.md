@@ -22,8 +22,8 @@
 
 ## 🔥 最新动态
 
-- **`[2026-11]`** 🎉 **Turing Agent 正式发布** — 技术报告、官方项目主页、评测结果与交互式证明回放正式上线。 [[论文 PDF](https://arxiv.org/pdf/2608.03283)] [[项目主页](https://wangqy031216-cloud.github.io/turing-agent/)] [[交互式回放](https://wangqy031216-cloud.github.io/turing-agent/demos.html)]
-- **`[2026-10]`** 🏆 **完成 OpenAI 前沿数学手稿未完成证明** — 完成 OpenAI 722 篇前沿数学手稿中未完成理论计算机科学问题的完整 Lean 内核验证证明（`#116-01`、`#186-01`、`#235-02`）。 [[查看证明解析](https://wangqy031216-cloud.github.io/turing-agent/results.html#openai-problems)]
+- **`[2026-11]`** 🎉 **Turing Agent 正式发布** — 技术报告、官方项目主页、评测结果、已形式化题目总览与交互式证明回放正式上线。 [[论文 PDF](https://arxiv.org/pdf/2608.03283)] [[项目主页](https://wangqy031216-cloud.github.io/turing-agent/)] [[形式化专栏](https://wangqy031216-cloud.github.io/turing-agent/formalizations.html)] [[交互式回放](https://wangqy031216-cloud.github.io/turing-agent/demos.html)]
+- **`[2026-10]`** 🏆 **完成 OpenAI 前沿数学手稿未完成证明** — 完成 OpenAI 722 篇前沿数学手稿中未完成理论计算机科学问题的完整 Lean 内核验证证明（`#116-01`、`#186-01`、`#235-02`）。 [[查看证明解析](https://wangqy031216-cloud.github.io/turing-agent/formalizations.html#openai-problems)]
 - **`[2026-10-30]`** 🎤 **举办 AI4TCS 专题研讨会** — *当 AI 会解题之后：走向 TCS 2.0*。 [[日程与回顾](https://wangqy031216-cloud.github.io/turing-agent/news.html#ai4tcs-workshop-2026)]
 
 ---
@@ -38,7 +38,7 @@
 
 ### 代表成果
 
-- **前沿研究问题验证**：完成 OpenAI 发布的 722 篇前沿数学手稿中未完成 TCS 题目的完整 Lean 内核验证证明，包括 [统一矩阵命中点 (#116-01)](https://wangqy031216-cloud.github.io/turing-agent/results.html#116-01)、[超图性质一致影响力界 (#186-01)](https://wangqy031216-cloud.github.io/turing-agent/results.html#hypergraph-influence) 与 [随机 3-SAT 命中时间线性方差 (#235-02)](https://wangqy031216-cloud.github.io/turing-agent/results.html#random-3sat)。
+- **前沿研究问题验证**：端到端完成 [一般二元 QCSD 条件性亚指数算法](https://wangqy031216-cloud.github.io/turing-agent/formalizations.html#qcsd-subexponential)（约 5.99 万行 Lean 4.35，`0 sorry`）以及 OpenAI 发布的 722 篇前沿数学手稿中未完成 TCS 题目的完整 Lean 内核验证证明，包括 [统一矩阵命中点 (#116-01)](https://wangqy031216-cloud.github.io/turing-agent/formalizations.html#matrix-hitting)、[超图性质一致影响力界 (#186-01)](https://wangqy031216-cloud.github.io/turing-agent/formalizations.html#hypergraph-influence) 与 [随机 3-SAT 命中时间线性方差 (#235-02)](https://wangqy031216-cloud.github.io/turing-agent/formalizations.html#random-3sat)。
 - **评测基准表现**：在 **Formal TCS Bench** 上取得最高 **61.54%** 语义忠实形式化成功率（编译率 **99.30%**），在 **RLMEval** 上取得 **82.66%** pass@1 证明通过率（[查看完整榜单 →](https://wangqy031216-cloud.github.io/turing-agent/results.html#benchmarks)）。
 - **交互式证明回放**：前往 [Demos 页面](https://wangqy031216-cloud.github.io/turing-agent/demos.html) 在线回放真实证明构建全过程并查看节点级 Lean 源码。
 
