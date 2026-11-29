@@ -10,7 +10,7 @@
 
   <p>
     <a href="https://wangqy031216-cloud.github.io/turing-agent/"><img src="https://img.shields.io/badge/🌐_Project_Page-项目主页-1e3a8a?style=for-the-badge" alt="项目主页"></a>
-    <a href="https://arxiv.org/pdf/2608.03283"><img src="https://img.shields.io/badge/📄_Paper-arXiv_2608.03283-b4513f?style=for-the-badge" alt="论文"></a>
+    <a href="https://arxiv.org/pdf/2611.21299"><img src="https://img.shields.io/badge/📄_Paper-arXiv_2611.21299-b4513f?style=for-the-badge" alt="论文"></a>
   </p>
 
   <p>
@@ -22,7 +22,7 @@
 
 ## 🔥 最新动态
 
-- **`[2026-11]`** 🎉 **Turing Agent 正式发布** — 技术报告、官方项目主页、评测结果、已形式化题目总览与交互式证明回放正式上线。 [[论文 PDF](https://arxiv.org/pdf/2608.03283)] [[项目主页](https://wangqy031216-cloud.github.io/turing-agent/)] [[形式化专栏](https://wangqy031216-cloud.github.io/turing-agent/formalizations.html)] [[交互式回放](https://wangqy031216-cloud.github.io/turing-agent/demos.html)]
+- **`[2026-11]`** 🎉 **Turing Agent 正式发布** — 技术报告、官方项目主页、评测结果、已形式化题目总览与交互式证明回放正式上线。 [[论文 PDF](https://arxiv.org/pdf/2611.21299)] [[项目主页](https://wangqy031216-cloud.github.io/turing-agent/)] [[形式化专栏](https://wangqy031216-cloud.github.io/turing-agent/formalizations.html)] [[交互式回放](https://wangqy031216-cloud.github.io/turing-agent/demos.html)]
 - **`[2026-10]`** 🏆 **完成 OpenAI 前沿数学手稿未完成证明** — 完成 OpenAI 722 篇前沿数学手稿中未完成理论计算机科学问题的完整 Lean 内核验证证明（`#116-01`、`#186-01`、`#235-02`）。 [[查看证明解析](https://wangqy031216-cloud.github.io/turing-agent/formalizations.html#openai-problems)]
 - **`[2026-10-30]`** 🎤 **举办 AI4TCS 专题研讨会** — *当 AI 会解题之后：走向 TCS 2.0*。 [[日程与回顾](https://wangqy031216-cloud.github.io/turing-agent/news.html#ai4tcs-workshop-2026)]
 
@@ -49,10 +49,11 @@
 ```bibtex
 @article{turingagent2026,
   title         = {Turing Agent: Agentic Formal Verification for Mathematical Research},
-  author        = {{Turing Agent Team}},
+  author        = {Yang Chen and Qianyi Wang and Ronghui Yang and Zhanhao Li and Yu Cong and Chen Zhang and Hangfan Zhang and Shao Zhang and Shuai Li and Toru Takisaka and Chao Xu and Yi Zhou and Zhihao Tang and Xiao Wang and Bo Zhang and Shuyue Hu},
   year          = {2026},
-  eprint        = {2608.03283},
+  eprint        = {2611.21299},
   archivePrefix = {arXiv},
-  url           = {https://arxiv.org/pdf/2608.03283}
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/pdf/2611.21299}
 }
 ```

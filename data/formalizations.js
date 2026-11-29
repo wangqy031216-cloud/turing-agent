@@ -29,15 +29,6 @@ TA.formalizations = {
     { num: "0",     label: "Sorry or custom axioms",   sub: "Checked with --trust=0", highlight: true }
   ],
 
-  // OpenAI 722-manuscript task-selection funnel (shown in the context section below).
-  funnel: [
-    { num: 722, label: "Manuscripts in OpenAI's collection", sub: "released Oct 2026" },
-    { num: 121, label: "TCS-related problems" },
-    { num: 99,  label: "Already formally verified", sub: "by the original system" },
-    { num: 22,  label: "Not yet fully formally verified" },
-    { num: 3,   label: "Highlighted problems verified by Turing Agent", sub: "DeepSeek-V4-Pro & V4.1-Flash", highlight: true }
-  ],
-
   problems: [
     /* ------------------------------------------------------------------ */
     {
@@ -71,6 +62,7 @@ TA.formalizations = {
         String.raw`<strong>2n-bit prefix-pinning recovery &amp; kernel audit.</strong> A monadic Turing machine loop queries the contraction oracle across at most $2n + 1$ adaptive prefix extensions to recover a satisfying witness $(e_0, e_1)$ whenever the root count is nonzero, closing the $2^{O(n/\sqrt{\log n})}$ time and $\operatorname{poly}(n)$ space bounds under Lean's standard axioms <code>[propext, Classical.choice, Quot.sound]</code>.`
       ],
       links: [
+        { label: "Paper & problem (AI45Lab/Cryptography) ↗", href: "https://github.com/AI45Lab/Cryptography" },
         { label: "Lean 4 source on GitHub ↗", href: "https://github.com/wangqy031216-cloud/turing-agent-formalizations/tree/main/problems/qcsd-subexponential" }
       ]
     },
@@ -111,6 +103,7 @@ and with $f(T_1,\ldots,T_n)e_0=\pi_d(h_f)$ this yields nonzero evaluation. Turin
       figure: { src: "assets/img/dag-116.webp", caption: "Simplified proof DAG for this problem." },
       trace: "openai-math-116",
       links: [
+        { label: "Original problem (openai/math) ↗", href: "https://github.com/openai/math/tree/main/preprints/Uniform-Matrix-Hitting-Points-in-Every-Positive-Characteristic-October-4-2026" },
         { label: "Lean 4 source on GitHub ↗", href: "https://github.com/wangqy031216-cloud/turing-agent-formalizations/tree/main/problems/116-zero-characteristic" }
       ]
     },
@@ -152,6 +145,7 @@ No monotonicity assumption is needed; $I_p(f)$ carries no factor $p(1-p)$.`,
       figure: { src: "assets/img/dag-186.webp", caption: "Simplified proof DAG. Green leaves are used in the final proof, gray leaves are verified but unused; bold borders mark lemmas introduced by Turing Agent (not in the original paper); purple <b>S</b> marks nodes selected for semantic review." },
       trace: "openai-math-186-ds",
       links: [
+        { label: "Original problem (openai/math) ↗", href: "https://github.com/openai/math/tree/main/preprints/A-uniform-influence-bound-for-hypergraph-properties-October-5-2026" },
         { label: "Lean 4 source on GitHub ↗", href: "https://github.com/wangqy031216-cloud/turing-agent-formalizations/tree/main/problems/186-01" }
       ]
     },
@@ -190,6 +184,7 @@ Previous work gave $\operatorname{Var}(H_n)=O(n\log n)$; the goal is $O(n)$.`,
       ],
       figure: { src: "assets/img/dag-235.webp", caption: "Simplified proof DAG for the random 3-SAT hitting-time problem." },
       links: [
+        { label: "Original problem (openai/math) ↗", href: "https://github.com/openai/math/tree/main/preprints/Linear-Variance-of-the-Random-3-SAT-Hitting-Time-October-5-2026" },
         { label: "Lean 4 source on GitHub ↗", href: "https://github.com/wangqy031216-cloud/turing-agent-formalizations/tree/main/problems/235-random-3sat" }
       ]
     }

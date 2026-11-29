@@ -423,10 +423,16 @@
           (p.summary ? '<p class="ui muted" style="font-size:.92rem;margin:0">' + p.summary + "</p>" : "") +
           (function () {
             var t = traceFor(p);
-            if (!t) return "";
-            return '<div class="replay-cta"><a class="btn primary" href="demos.html#' + esc(t.id) + '">▶ Replay this proof in Demos</a>' +
-              '<span class="mono">' + t.stats.nodes + " DAG nodes · " + t.stats.probes.toLocaleString("en-US") + " Lean probes" +
-              (t.stats.dropped ? " · " + t.stats.dropped + " dropped plans" : "") + "</span></div>";
+            var btns = [];
+            if (t) btns.push('<a class="btn primary" href="demos.html#' + esc(t.id) + '">▶ Replay this proof in Demos</a>');
+            (p.links || []).forEach(function (l) {
+              btns.push('<a class="btn" ' + linkAttrs(l.href) + ">" + esc(l.label) + "</a>");
+            });
+            if (!btns.length) return "";
+            return '<div class="replay-cta">' + btns.join("") +
+              (t ? '<span class="mono">' + t.stats.nodes + " DAG nodes · " + t.stats.probes.toLocaleString("en-US") + " Lean probes" +
+                (t.stats.dropped ? " · " + t.stats.dropped + " dropped plans" : "") + "</span>" : "") +
+              "</div>";
           })() +
         "</header>";
       if (p.stats && p.stats.length) {

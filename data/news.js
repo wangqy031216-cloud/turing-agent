@@ -15,7 +15,7 @@
      date: "2026-12-01",
      title: "Turing Agent technical report released",
      summary: "One or two sentences. HTML allowed, e.g. <a href=\"harness.html\">links</a>.",
-     links: [{ label: "PDF", href: "files/turing-agent.pdf" }]
+     links: [{ label: "PDF", href: "https://arxiv.org/pdf/2611.21299" }]
    },
 
    Event with a full program: also give `time`, `series`, `title_zh`,
@@ -37,7 +37,10 @@ TA.news = {
       homeTitle: "Turing Agent released",
       homeSummary: "An agent harness that turns mathematical research claims into kernel-checked Lean proofs.",
       summary: "We release Turing Agent, an agent harness that takes a paper's claim to a kernel-checked Lean proof.",
-      links: [{ label: "About the harness →", href: "harness.html" }]
+      links: [
+        { label: "Paper (PDF) ↗", href: "https://arxiv.org/pdf/2611.21299" },
+        { label: "About the harness →", href: "harness.html" }
+      ]
     },
     {
       id: "ai4tcs-workshop-2026",

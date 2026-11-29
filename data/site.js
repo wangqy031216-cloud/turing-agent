@@ -6,7 +6,7 @@
 window.TA = window.TA || {};
 
 TA.site = {
-  version: "202611290653",   // set by tools/bump_version.py
+  version: "202611291300",   // set by tools/bump_version.py
   name: "Turing Agent",
   tagline: "Formal Verification Portal",
   affiliation: "Shanghai Artificial Intelligence Laboratory",
@@ -14,7 +14,7 @@ TA.site = {
 
   // Leave a URL empty ("") to hide its button.
   links: {
-    report: "https://arxiv.org/pdf/2608.03283",   // technical report PDF / arXiv link
+    report: "https://arxiv.org/pdf/2611.21299",   // technical report PDF / arXiv link
     code: "https://github.com/wangqy031216-cloud/turing-agent-formalizations" // living formalizations archive
   },
 
