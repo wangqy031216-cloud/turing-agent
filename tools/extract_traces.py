@@ -30,9 +30,9 @@ RUNS = [
         "title": "Uniform influence bound for hypergraph properties",
         "short": "OpenAI 186-01 · Hypergraph influence",
         "kind": "Proof formalization · continues OpenAI's Lean library",
-        "model": "DeepSeek-V4-Pro",
+        "model": "DeepSeek-V4.1-Flash",
         "problem": "formalizations.html#hypergraph-influence",
-        "summary": "We highlight Turing Agent's hypergraph extension of OpenAI's graph-version Lean library, covering Fourier variance identities, the low-degree restriction argument, a general high-degree tail inequality, and the parameter choice that ties them together.",
+        "summary": "Starting from the supplied hypergraph model and graph-case Fourier tools, Turing Agent recursively decomposes the uniform variance-influence theorem across parallel branches into 41 verified auxiliary lemmas covering biased Fourier variance splitting, high-degree Markov tail bounds, random block-support capture, hypercontractive restricted-mass averaging, and block-supported vertex-permutation orbit symmetry.",
         "root_label": "Uniform influence bound",
     },
     {

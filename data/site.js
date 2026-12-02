@@ -6,11 +6,11 @@
 window.TA = window.TA || {};
 
 TA.site = {
-  version: "202611291300",   // set by tools/bump_version.py
+  version: "202612020332",   // set by tools/bump_version.py
   name: "Turing Agent",
   tagline: "Formal Verification Portal",
   affiliation: "Shanghai Artificial Intelligence Laboratory",
-  lastUpdated: "2026-11-29",
+  lastUpdated: "2026-12-01",
 
   // Leave a URL empty ("") to hide its button.
   links: {

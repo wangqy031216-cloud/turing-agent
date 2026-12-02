@@ -25,7 +25,7 @@ TA.formalizations = {
   overviewStats: [
     { num: "4",     label: "Completed formalizations", sub: "Research papers & OpenAI Math" },
     { num: "~65k",  label: "Lines of verified Lean 4", sub: "Isolated Lake packages" },
-    { num: "185",   label: "Verified proof DAG nodes", sub: "Full trajectories & replays" },
+    { num: "199",   label: "Verified proof DAG nodes", sub: "Full trajectories & replays" },
     { num: "0",     label: "Sorry or custom axioms",   sub: "Checked with --trust=0", highlight: true }
   ],
 
@@ -117,12 +117,13 @@ and with $f(T_1,\ldots,T_n)e_0=\pi_d(h_f)$ this yields nonzero evaluation. Turin
       title: "A Uniform Influence Bound for Hypergraph Properties",
       area: "Probabilistic combinatorics",
       status: "verified",
-      model: "DeepSeek-V4-Pro",
+      toolchain: "Lean 4.35.0 · Mathlib + OAI",
+      model: "DeepSeek-V4.1-Flash",
       summary: "Resolve the Friedgut–Kalai hypergraph threshold-width conjecture, extending the theory to general uniform hypergraphs and linking symmetry to Boolean influence.",
       stats: [
-        { k: "Proof DAG", v: "28 proved" },
-        { k: "Lean probes", v: "1,143" },
-        { k: "Tool events", v: "9,827" },
+        { k: "Proof DAG", v: "42 / 42 proved" },
+        { k: "Lean probes", v: "485" },
+        { k: "Tool events", v: "5,162" },
         { k: "Kernel check", v: "passed" }
       ],
       intro: String.raw`When does a random graph develop a property, and how fast does the probability of that property change as edges become more likely? This problem extends the study of threshold phenomena from graphs to hypergraphs through the relationship between variance and total influence.`,
@@ -130,19 +131,15 @@ and with $f(T_1,\ldots,T_n)e_0=\pi_d(h_f)$ this yields nonzero evaluation. Turin
       theorem: String.raw`For every integer $r\geq 3$ there is a constant $C_r>0$, depending only on $r$, such that for all $n\geq r$, $p\in(0,1)$ and vertex-permutation-invariant Boolean hypergraph properties $f$,
 \[ \operatorname{Var}_p(f) \leq \frac{C_r}{(\log n)^{r/(r-1)}}\, I_p(f). \]
 No monotonicity assumption is needed; $I_p(f)$ carries no factor $p(1-p)$.`,
-      existing: String.raw`OpenAI's formalization establishes $\operatorname{Var}_p(f)\leq C\, I_p(f)$ and a threshold-width result for monotone <em>graph</em> properties, with reusable tools for Fourier analysis, influence, coordinate restriction and averaging. For $r$-uniform hypergraphs with $r\geq 3$ it provides the model, auxiliary lemmas and a framework for the target theorem, but leaves a parameter-selection lemma unfinished.`,
+      existing: String.raw`OpenAI's formalization establishes $\operatorname{Var}_p(f)\leq C\, I_p(f)$ and a threshold-width result for monotone <em>graph</em> properties, with reusable tools for Fourier analysis, influence, coordinate restriction and averaging. For $r$-uniform hypergraphs with $r\geq 3$ it provides the model, auxiliary lemmas and a framework for the target theorem, but leaves the end-to-end hypergraph reduction and asymptotic parameter assembly unfinished.`,
       process: [
-        String.raw`<strong>Variance decomposition.</strong> Expanding the variance directly inside nested sums caused matching failures and type-checking timeouts, so Turing Agent split out lemmas for the mean correspondence and summation-index conversion, then proved
-\[ \operatorname{Var}_p(f)=\sum_{S\neq\varnothing}\widehat f_p(S)^2, \qquad \sum_S |S|\,\widehat f_p(S)^2 = p(1-p)\,I_p(f). \]`,
-        String.raw`<strong>Low-degree estimate.</strong> Fix a vertex block $B$ of size $m$, keep hyperedges meeting $B$ free and fix the rest to get $f_{B,y}$. Permutations inside $B$ preserve the restriction, so edges in one orbit have equal influence; with orbits of size at least $m$ (for $m\geq r+1$), $I_{p,e}(f_{B,y})\leq I_p(f_{B,y})/m$. A type mismatch — the orbit lemma counts all hyperedges, the influence bound only the free subtype — was resolved with a new bridging lemma.`,
-        String.raw`<strong>Averaging and support capture.</strong> Exchanging sums over blocks and hyperedges, and choosing $\alpha=r/(r-1)$, $k=\sqrt{p(1-p)}\log m/64$, $L=(k/r)^\alpha$ subject to $rL(m-1)/(n-1)\leq 1/2$, gives
-\[ \sum_{1\leq |S|\leq L}\widehat f_p(S)^2 \leq 2r\,m^{-1/4}\,I_p(f). \]`,
-        String.raw`<strong>High-degree estimate.</strong> The direct Fourier sum timed out again. Turing Agent instead proved a general inequality over any finite index type — for $L>0$ and nonnegative $a_i,b_i$, $\sum_{a_i>L} b_i \leq \frac1L\sum_i a_i b_i$ — and applied it with $a_S=|S|$, $b_S=\widehat f_p(S)^2$:
-\[ \sum_{|S|>L}\widehat f_p(S)^2 \leq \frac{p(1-p)}{L}\, I_p(f). \]`,
-        String.raw`<strong>Closing.</strong> $m=\lfloor\sqrt n\rfloor$ satisfies all parameter conditions for large $n$; small cases follow from $\operatorname{Var}_p(f)\leq I_p(f)$. 27 auxiliary nodes were verified and the result passed export compilation and independent Lean kernel checking. Two extra verified lemmas produced during exploration were not needed by the final proof — reusable by-products.`
+        String.raw`<strong>Top-down regime split &amp; Fourier decomposition.</strong> Turing Agent first splits the root theorem into an asymptotic threshold witness <code>threshold_exists</code> ($N(r)$ ensuring $m=\lfloor\sqrt n\rfloor\ge r+1$, $rL(m-1)/(n-1)\le 1/2$, and $m^{-1/4}(\log n)^{r/(r-1)}\le 1$), a bounded-$n$ Parseval branch <code>small_case</code> ($\operatorname{Var}_p(f)\le I_p(f)/4$), and the main asymptotic regime <code>large_case</code>. Within <code>large_case</code>, <code>lc_fourier</code> separates non-empty Fourier weights around cutoff $L=(k/r)^{r/(r-1)}$ with $k=\sqrt{p(1-p)}\log m/64$ while <code>lc_tail</code> bounds the high-degree tail $\sum_{|S|&gt;L}\widehat f_p(S)^2 \le \frac{p(1-p)}{L}I_p(f)$ via biased Dirichlet identities.`,
+        String.raw`<strong>Random block-support capture.</strong> On the low-degree side (<code>lc_low</code>), the proof averages over $m$-subsets $B\subseteq\operatorname{Fin} n$ and isolates <code>lc_low_captured_mass</code> into four parallel subgoals: block-edge incidence counting (<code>lc_cm_incidence</code>), uniform block-expectation normalization (<code>lc_cm_normalize</code>), a 5-lemma random sampling proof (<code>lc_cm_capture</code>) showing that every support $1\le |S|\le L$ meets a uniform $m$-block in between $1$ and $k$ free hyperedges with probability at least $1/2$, and the per-block conditional Fourier bound (<code>lc_cm_block</code>).`,
+        String.raw`<strong>Hypercontractive restricted-mass bridge.</strong> Direct monolithic search on <code>lc_cm_block</code> stalled on nested subtype reindexing, so the coordinator salvaged checked sub-lemmas and decomposed the obligation into <code>pb55f41af_rep</code>, disjoint-sum restricted Fourier mass averaging <code>pb55f41af_mass</code>, and a per-configuration low-degree step <code>pb55f41af_perY_lowdeg</code> reducing each fixed-complement slice $f_{B,y}$ to its maximal free-edge influence.`,
+        String.raw`<strong>Block-supported hyperedge orbits &amp; reindexing invariance.</strong> Because the upstream library only proved restricted orbit symmetry for 2-uniform graphs, Turing Agent split the remaining $r$-uniform orbit bound <code>pb55f41af_perY_orbit</code> into two leaf lemmas: constructing an explicit swap family of $\ge\lfloor\sqrt n\rfloor$ distinct block-meeting hyperedges in the $B$-supported permutation orbit (<code>pb55f41af_orb_fam</code>), and proving coordinate-reindexed influence invariance under permutations fixing $B^c$ pointwise (<code>pb55f41af_orb_infl</code>).`,
+        String.raw`<strong>Cascade closure &amp; kernel verification.</strong> Once both orbit leaves closed, all seven pre-checked ancestor decompositions instantiated automatically up to <code>ProofTarget_186</code> with explicit constant $C_r = \max\bigl(2r+(192r)^{r/(r-1)},\, (\log N(r))^{r/(r-1)}/4\bigr)$. All <strong>41 auxiliary lemmas</strong> enter the final proof, passing exact export compilation, semantic fidelity review, and independent <code>--trust=0</code> Lean 4.35.0 kernel verification.`
       ],
-      video: { src: "assets/video/186dag.mp4", poster: "assets/img/186dag-poster.webp", caption: "<b>A proof in motion.</b> The proof DAG for this problem being connected and verified." },
-      figure: { src: "assets/img/dag-186.webp", caption: "Simplified proof DAG. Green leaves are used in the final proof, gray leaves are verified but unused; bold borders mark lemmas introduced by Turing Agent (not in the original paper); purple <b>S</b> marks nodes selected for semantic review." },
+      figure: { src: "assets/img/dag-186.webp", caption: "Complete 42-node proof DAG. All 41 auxiliary lemmas are used in the final proof; bold borders mark bridging lemmas introduced by Turing Agent; purple <b>S</b> marks nodes audited by semantic review." },
       trace: "openai-math-186-ds",
       links: [
         { label: "Original problem (openai/math) ↗", href: "https://github.com/openai/math/tree/main/preprints/A-uniform-influence-bound-for-hypergraph-properties-October-5-2026" },
