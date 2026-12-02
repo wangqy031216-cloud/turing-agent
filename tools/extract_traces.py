@@ -57,24 +57,6 @@ RUNS = [
         "root_label": "Matrix hitting (root)",
         "root_claim": "Uniform matrix hitting for noncommutative formulas: the explicit rational matrix tuple is nonzero on every nonzero division-free noncommutative formula of bounded size. This highlighted construction builds on OpenAI's existing formalization.",
     },
-    {
-        "id": "fcs76-unified",
-        "title": "Non-generability of a union of language families",
-        "short": "FCS76 · Diagonal construction",
-        "kind": "Full pipeline · theorem + proof formalization",
-        "problem": "",
-        "summary": "End-to-end run on a Formal TCS Bench problem: the main statement is formalized, semantically reviewed and locked, then proved through a diagonal construction split into 21 auxiliary lemmas, followed by kernel check, exact export and independent replay.",
-        "root_label": "Main theorem",
-    },
-    {
-        "id": "rlm201",
-        "title": "integral_statInfoFun_curvatureMeasure",
-        "short": "RLMEval 201 · TestingLowerBounds",
-        "kind": "Proof formalization · given statement",
-        "problem": "",
-        "summary": "A theorem from the TestingLowerBounds project (information-theoretic lower bounds for hypothesis testing). The benchmark supplies the formal statement; Turing Agent decomposes it into six lemmas and proves them.",
-        "root_label": "Target theorem",
-    },
 ]
 
 PIPELINE_LABELS = {
