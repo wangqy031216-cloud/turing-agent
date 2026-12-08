@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Request Verification — Turing Agent</title>
+  <meta name="description" content="Submit a mathematical or theoretical computer science theorem and natural-language proof for selective Lean 4 formal verification by the Turing Agent team at Shanghai AI Laboratory.">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png?v=202612080757">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Poppins:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="assets/css/site.css?v=202612080757">
+  <style>
+    /* =====================================================================
+       Request Formal Verification page — extends assets/css/site.css tokens
+       ===================================================================== */
+    .req-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.9fr);
+      gap: 32px;
+      align-items: center;
+    }
+    @media (max-width: 900px) {
+      .req-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    }
+    .req-hero-sub {
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--navy);
+      margin-top: 0.55rem;
+    }
+    .req-hero-grid .lede {
+      margin-top: 0.9rem;
+      text-align: left;
+    }
+    .req-meta-note {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 12px;
+      margin-top: 1.3rem;
+      padding: 13px 16px;
+      border-radius: 10px;
+      background: var(--thm-bg);
+      border: 1px solid var(--border);
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      line-height: 1.6;
+      color: var(--text);
+    }
+    .req-meta-note .tag {
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .req-meta-note code {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--bg);
+      padding: 0.12em 0.48em;
+    }
+
+    /* Right-hand Hero blueprint card */
+    .req-blueprint {
+      position: relative;
+      padding: 22px 22px 20px;
+      background:
+        radial-gradient(circle at 1px 1px, var(--border) 1px, transparent 0) 0 0 / 18px 18px,
+        var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      font-family: var(--font-sans);
+    }
+    .req-bp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .req-bp-title {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .req-bp-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .req-bp-node {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .req-bp-node.cert {
+      border-color: var(--green);
+      background: linear-gradient(90deg, var(--green-soft) 0%, var(--bg) 70%);
+    }
+    .req-bp-dot {
+      flex: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--bg-soft);
+      color: var(--navy);
+      border: 1px solid var(--border);
+      margin-top: 1px;
+    }
+    .req-bp-node.warm .req-bp-dot {
+      background: var(--warm-soft);
+      color: var(--warm);
+      border-color: transparent;
+    }
+    .req-bp-node.cert .req-bp-dot {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: transparent;
+    }
+    .req-bp-node h4 {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0;
+    }
+    .req-bp-node p {
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: var(--muted);
+      margin: 2px 0 0;
+    }
+
+    /* Checklist items (What to prepare) */
+    .req-prep-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 720px) {
+      .req-prep-grid { grid-template-columns: 1fr; }
+    }
+    .req-prep-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-family: var(--font-sans);
+    }
+    .req-prep-icon {
+      flex: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--warm-soft);
+      color: var(--warm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      margin-top: 1px;
+    }
+    .req-prep-item h4 {
+      font-size: 0.9rem;
+      margin-bottom: 3px;
+    }
+    .req-prep-item p {
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--body);
+      margin: 0;
+    }
+
+    /* Component list dividers */
+    .rows .comp + .comp {
+      border-top: 1px solid var(--border);
+    }
+
+    /* Request form layout */
+    .req-form-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .req-form-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-sans);
+    }
+    .req-form-toolbar-note {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+    .req-toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .req-field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-family: var(--font-sans);
+    }
+    .req-label-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .req-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .req-step-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--warm);
+      background: var(--warm-soft);
+      padding: 1px 7px;
+      border-radius: 5px;
+    }
+    .req-req {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--warm);
+      letter-spacing: 0.03em;
+    }
+    .req-opt {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .req-hint {
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .req-input,
+    .req-select,
+    .req-textarea {
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 13px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .req-textarea {
+      resize: vertical;
+      font-family: var(--font-serif);
+      font-size: 0.97rem;
+      line-height: 1.7;
+    }
+    .req-textarea.mono-aid {
+      font-family: var(--font-serif);
+    }
+    .req-input:focus,
+    .req-select:focus,
+    .req-textarea:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px var(--blue-soft);
+    }
+    .req-field.has-error .req-input,
+    .req-field.has-error .req-select,
+    .req-field.has-error .req-textarea {
+      border-color: var(--warm);
+      box-shadow: 0 0 0 3px var(--warm-soft);
+    }
+    .req-err-msg {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--warm);
+      display: none;
+    }
+    .req-field.has-error .req-err-msg {
+      display: block;
+    }
+
+    /* Two-level domain selector */
+    .req-domain-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 680px) {
+      .req-domain-grid { grid-template-columns: 1fr; }
+    }
+    .req-domain-card {
+      text-align: left;
+      cursor: pointer;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .req-domain-card:hover {
+      border-color: var(--navy);
+    }
+    .req-domain-card[aria-checked="true"] {
+      border-color: var(--warm);
+      background: var(--bg-soft);
+      box-shadow: inset 3px 0 0 var(--warm);
+    }
+    .req-domain-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .req-domain-name {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .req-domain-check {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .req-domain-card[aria-checked="true"] .req-domain-check {
+      background: var(--warm-soft);
+      color: var(--warm);
+      border-color: transparent;
+    }
+    .req-domain-sub {
+      font-size: 0.77rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .req-subfield-wrap {
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 14px 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .req-subfield-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .req-subfield-venues {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.5;
+      padding: 7px 10px;
+      border-radius: 7px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+    }
+    .req-subfield-venues b {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Optional author/context grid */
+    .req-opt-box {
+      padding: 16px 18px;
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+      background: var(--bg);
+    }
+    .req-opt-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+    @media (max-width: 680px) {
+      .req-opt-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Live KaTeX preview box */
+    .req-math-preview {
+      margin-top: 4px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: var(--thm-bg);
+      border: 1px solid var(--border);
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: var(--body);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .req-math-preview .preview-head {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--warm);
+      margin-bottom: 6px;
+      white-space: normal;
+    }
+
+    /* Form submit row */
+    .req-submit-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-sans);
+    }
+    .req-submit-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .req-draft-status {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* Generated Email Output Packet */
+    .req-output {
+      margin-top: 24px;
+      padding: 24px;
+      border-radius: 12px;
+      border: 1.5px solid var(--navy);
+      background: var(--bg);
+      box-shadow: var(--shadow);
+      font-family: var(--font-sans);
+    }
+    @media (max-width: 620px) {
+      .req-output { padding: 16px; }
+    }
+    .req-output-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .req-output-head h3 {
+      font-size: 1.12rem;
+      margin-top: 3px;
+    }
+    .req-send-guide {
+      background: var(--thm-bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 13px 16px;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--body);
+      margin-bottom: 16px;
+    }
+    .req-send-guide ol {
+      margin: 6px 0 0;
+      padding-left: 1.25rem;
+    }
+    .req-send-guide li + li {
+      margin-top: 3px;
+    }
+    .req-mail-row {
+      display: grid;
+      grid-template-columns: 88px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+    }
+    @media (max-width: 620px) {
+      .req-mail-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+    .req-mail-key {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .req-mail-val {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+    .req-body-wrap {
+      margin-top: 12px;
+    }
+    .req-body-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .req-body-pre {
+      max-height: 440px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      margin: 0;
+    }
+    .req-output-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Floating scroll CTA (ReX-style quick jump) */
+    .req-floating-cta {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      z-index: 40;
+      box-shadow: 0 6px 20px rgba(16, 24, 40, 0.18);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .req-floating-cta[hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <header class="banner" id="banner"></header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="page-head wrap-xl">
+      <div class="req-hero-grid">
+        <div>
+          <div class="eyebrow">Open Call for Research Formalization</div>
+          <h1>Request Formal Verification</h1>
+          <div class="req-hero-sub">Shanghai Artificial Intelligence Laboratory · Turing Agent Team</div>
+          <p class="lede">
+            Submit a theorem, algorithmic reduction, or key technical lemma from your research in <strong>mathematics</strong> or <strong>theoretical computer science</strong>. Our team selectively reviews submissions for research significance and formalization readiness, and deploys Turing Agent alongside compute resources to produce an independently checked, <code>sorry</code>-free <strong>Lean 4</strong> proof.
+          </p>
+          <div class="links" style="margin-top:1.35rem">
+            <a class="btn primary" href="#request-form">Submit a Verification Request ↓</a>
+            <a class="btn" href="#how-it-works">How Selection Works ↓</a>
+            <a class="btn" href="formalizations.html">View Completed Formalizations →</a>
+          </div>
+          <div class="req-meta-note">
+            <span class="tag green">No Login Required</span>
+            <span>Fill in the form below to generate a structured request email and send it manually to <code>chenyang4@pjlab.org.cn</code>.</span>
+          </div>
+        </div>
+
+        <aside class="req-blueprint" aria-label="Verification service pipeline">
+          <div class="req-bp-head">
+            <span class="req-bp-title">Selective Verification Pipeline</span>
+            <span class="tag warm">Lean 4 · --trust=0</span>
+          </div>
+          <div class="req-bp-steps">
+            <div class="req-bp-node">
+              <span class="req-bp-dot">01</span>
+              <div>
+                <h4>Researcher Submission</h4>
+                <p>Theorem statement, 2-level field classification, significance &amp; informal proof.</p>
+              </div>
+            </div>
+            <div class="req-bp-node warm">
+              <span class="req-bp-dot">02</span>
+              <div>
+                <h4>Significance &amp; Scope Selection</h4>
+                <p>Team triage on mathematical impact, proof completeness &amp; Mathlib/CSLib scope.</p>
+              </div>
+            </div>
+            <div class="req-bp-node">
+              <span class="req-bp-dot">03</span>
+              <div>
+                <h4>TF Statement Lock &amp; Parallel DAG</h4>
+                <p>Faithful Lean 4 target locked with author alignment; parallel proof DAG search.</p>
+              </div>
+            </div>
+            <div class="req-bp-node cert">
+              <span class="req-bp-dot">✓</span>
+              <div>
+                <h4>Certified Lean 4 Package</h4>
+                <p>Standalone Lake package audited with zero <code>sorry</code> under standard axioms only.</p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ 1. SCOPE & CANDIDATE PROBLEMS ============ -->
+    <section class="section wrap-xl" id="scope">
+      <div class="section-head" style="margin-bottom:0">
+        <div>
+          <div class="eyebrow">01 · Program Scope</div>
+          <h2>What problems are a strong fit</h2>
+          <p class="section-sub" style="margin-top:0.6rem">
+            You do not need to submit an entire paper or monograph at once. Each collaboration focuses on <strong>one concrete, self-contained, independently verifiable mathematical claim</strong> — with explicit definitions, stated assumptions, and a complete natural-language argument.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top:1.4rem">
+        <div class="card tile">
+          <span class="tag">Core Theorems</span>
+          <h3>Flagship paper results</h3>
+          <p>Main theorems or bottleneck structural lemmas in working preprints or submitted manuscripts where a machine-checked Lean 4 certificate strengthens confidence and peer review.</p>
+        </div>
+        <div class="card tile">
+          <span class="tag warm">Intricate Reductions</span>
+          <h3>Long chains &amp; delicate regimes</h3>
+          <p>Combinatorial, algebraic, probabilistic, or complexity-theoretic proofs with subtle quantifier dependencies, asymptotic parameter choices, case splits, or explicit machine/circuit encodings.</p>
+        </div>
+        <div class="card tile">
+          <span class="tag green">Open Formalization Gaps</span>
+          <h3>Unfinished or AI-assisted proofs</h3>
+          <p>Frontier results that already have a complete informal proof (or partial Lean 4 definitions) and seek end-to-end closure under an independent <code>--trust=0</code> kernel check.</p>
+        </div>
+      </div>
+
+      <div class="box pad" style="margin-top:16px">
+        <div class="eyebrow" style="margin-bottom:10px">Before You Submit · What to Include</div>
+        <div class="req-prep-grid">
+          <div class="req-prep-item">
+            <span class="req-prep-icon">A</span>
+            <div>
+              <h4>Precise definitions &amp; quantifiers</h4>
+              <p>Spell out ambient spaces, edge/index conventions, parameter ranges (e.g., $n \ge r \ge 3$), and exact hypotheses so the formal statement preserves your claim faithfully.</p>
+            </div>
+          </div>
+          <div class="req-prep-item">
+            <span class="req-prep-icon">B</span>
+            <div>
+              <h4>Clear research significance</h4>
+              <p>Tell us why certifying this theorem matters — open conjecture resolution, central reduction of a paper, subtle soundness proof, or high reuse value for future formalizations.</p>
+            </div>
+          </div>
+          <div class="req-prep-item">
+            <span class="req-prep-icon">C</span>
+            <div>
+              <h4>Self-contained natural-language proof</h4>
+              <p>Provide the step-by-step mathematical deduction and key intermediate lemmas (or, if the proof is very long, link directly to your GitHub repository or arXiv preprint with the exact section/theorem reference).</p>
+            </div>
+          </div>
+          <div class="req-prep-item">
+            <span class="req-prep-icon">D</span>
+            <div>
+              <h4>Optional manuscript or Lean attachments</h4>
+              <p>After generating the email below, you may attach your <code>.pdf</code> / <code>.tex</code> preprint or existing <code>.lean</code> files directly in your email client before sending.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. WORKFLOW & SELECTION ============ -->
+    <section class="section wrap-xl" id="how-it-works">
+      <div class="section-head" style="margin-bottom:0">
+        <div>
+          <div class="eyebrow">02 · Collaboration Workflow</div>
+          <h2>How review and verification work</h2>
+          <p class="section-sub" style="margin-top:0.6rem">
+            Because research-level formalization involves substantial agent compute and human semantic auditing, requests are selected on a rolling basis according to mathematical impact, clarity, and library feasibility.
+          </p>
+        </div>
+      </div>
+
+      <div style="margin-top:1.4rem">
+        <div class="box rows">
+          <div class="comp">
+            <div class="idx">01</div>
+            <div>
+              <h3>Generate &amp; send your request email</h3>
+              <p>Complete the <a href="#request-form">structured form below</a> without logging in. Click <strong>Generate Email Content</strong> to produce a formatted submission packet, then copy and send it manually from your email client to <code>chenyang4@pjlab.org.cn</code> (attaching any supporting <code>.pdf</code>, <code>.tex</code>, or <code>.lean</code> files).</p>
+            </div>
+          </div>
+          <div class="comp">
+            <div class="idx">02</div>
+            <div>
+              <h3>Evaluation &amp; scope alignment</h3>
+              <p>Our team evaluates the problem's significance, statement precision, proof completeness, and foundational prerequisites in <code>Mathlib</code> and <code>CSLib</code>. For selected requests, we reply by email to confirm acceptance, scope boundaries, and any external hypotheses.</p>
+            </div>
+          </div>
+          <div class="comp">
+            <div class="idx">03</div>
+            <div>
+              <h3>Statement locking &amp; Turing Agent execution</h3>
+              <p>We first formalize and semantically audit the target Lean 4 statement (<code>TF</code> stage) and confirm with you that it faithfully captures your claim. Turing Agent then decomposes the informal proof into a dependency DAG and verifies branches in parallel.</p>
+            </div>
+          </div>
+          <div class="comp">
+            <div class="idx">04</div>
+            <div>
+              <h3>Kernel verification &amp; artifact delivery</h3>
+              <p>Once closed, the development is rechecked from scratch by an independent Lean 4 kernel with an axiom audit (zero <code>sorry</code>, standard axioms only) and returned to you as a reproducible Lake package. Public release in our <a href="formalizations.html">Formalizations Archive</a> happens only with your explicit agreement and full attribution.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. REQUEST FORM & EMAIL GENERATOR ============ -->
+    <section class="section wrap-xl" id="request-form">
+      <div class="section-head" style="margin-bottom:1.2rem">
+        <div>
+          <div class="eyebrow">03 · Submission Packet Builder</div>
+          <h2>Prepare your formal verification request</h2>
+          <p class="section-sub" style="margin-top:0.5rem">
+            Fill out the five required items below (LaTeX math <code>$...$</code> and <code>\[...\]</code> supported), generate the formatted email content, and send it manually to <code>chenyang4@pjlab.org.cn</code>.
+          </p>
+        </div>
+      </div>
+
+      <div class="box-linear pad-lg">
+        <form id="verification-form" class="req-form-shell" novalidate>
+          <div class="req-form-toolbar">
+            <div class="req-form-toolbar-note">
+              All drafting happens locally in your browser · Auto-saved to local draft storage.
+            </div>
+            <div class="req-toolbar-actions">
+              <button type="button" class="pill" id="btn-toggle-preview" aria-pressed="false">Preview LaTeX Math</button>
+              <button type="button" class="pill" id="btn-load-sample">Load sample request</button>
+              <button type="button" class="pill" id="btn-clear-form">Clear form</button>
+            </div>
+          </div>
+
+          <!-- 1. Problem Name -->
+          <div class="req-field" id="field-title">
+            <div class="req-label-row">
+              <label class="req-label" for="f-title">
+                <span class="req-step-badge">01</span>
+                <span>Problem Name</span>
+              </label>
+              <span class="req-req">Required *</span>
+            </div>
+            <p class="req-hint">A concise, descriptive title for the theorem, conjecture reduction, or lemma you want formalized.</p>
+            <input class="req-input" id="f-title" name="title" type="text" required
+              placeholder="e.g., Uniform Influence Bound for r-Uniform Hypergraph Properties (Theorem 1.2)">
+            <div class="req-err-msg">Please enter the problem or theorem name.</div>
+          </div>
+
+          <!-- 2. Two-Level Subject Area -->
+          <div class="req-field" id="field-domain">
+            <div class="req-label-row">
+              <span class="req-label" id="domain-group-label">
+                <span class="req-step-badge">02</span>
+                <span>Subject Area</span>
+              </span>
+              <span class="req-req">Required *</span>
+            </div>
+            <p class="req-hint">Select a primary discipline (Mathematics or Computer Science), then choose the closest subfield from journal editorial classifications and flagship TCS conference tracks.</p>
+
+            <div class="req-domain-grid" role="radiogroup" aria-labelledby="domain-group-label">
+              <button type="button" class="req-domain-card" role="radio" data-primary="Mathematics" aria-checked="true">
+                <div class="req-domain-top">
+                  <span class="req-domain-name">Mathematics</span>
+                  <span class="req-domain-check">Selected</span>
+                </div>
+                <div class="req-domain-sub">Pure &amp; applied mathematics areas aligned with <em>Annals</em>, <em>Inventiones</em>, <em>Forum of Mathematics</em> &amp; AMS MSC2020.</div>
+              </button>
+
+              <button type="button" class="req-domain-card" role="radio" data-primary="Computer Science" aria-checked="false">
+                <div class="req-domain-top">
+                  <span class="req-domain-name">Computer Science</span>
+                  <span class="req-domain-check">Select</span>
+                </div>
+                <div class="req-domain-sub">Theoretical computer science &amp; formal methods tracks aligned with STOC, FOCS, SODA, CCC, LICS &amp; CRYPTO.</div>
+              </button>
+            </div>
+
+            <div class="req-subfield-wrap">
+              <div class="req-subfield-head">
+                <label for="f-subfield">Subfield / Secondary Category</label>
+                <span class="tag plain" id="subfield-primary-badge">Mathematics</span>
+              </div>
+              <select class="req-select" id="f-subfield" name="subfield" required aria-label="Secondary subject category"></select>
+              <div class="req-subfield-venues" id="subfield-scope-note"></div>
+
+              <div id="custom-subfield-wrap" hidden>
+                <label class="req-hint" for="f-custom-subfield" style="display:block;margin-bottom:4px;font-weight:600;color:var(--text)">
+                  Specify custom or interdisciplinary subfield *
+                </label>
+                <input class="req-input" id="f-custom-subfield" type="text"
+                  placeholder="e.g., Tropical Geometry / Arithmetic Circuit Complexity">
+              </div>
+            </div>
+            <div class="req-err-msg">Please select a primary discipline and secondary subfield (and specify the subfield if "Other" is chosen).</div>
+          </div>
+
+          <!-- 3. Problem Description -->
+          <div class="req-field" id="field-description">
+            <div class="req-label-row">
+              <label class="req-label" for="f-description">
+                <span class="req-step-badge">03</span>
+                <span>Problem Description</span>
+              </label>
+              <span class="req-req">Required *</span>
+            </div>
+            <p class="req-hint">Give all necessary definitions, notation, parameter domains, assumptions, and the exact mathematical statement to be verified. Inline <code>$...$</code> and display <code>\[...\]</code> LaTeX are supported.</p>
+            <textarea class="req-textarea" id="f-description" name="description" rows="6" required
+              placeholder="State the mathematical objects, assumptions, and exact target theorem. Example:&#10;Let r >= 3 be an integer and let f : {0,1}^{binom([n], r)} -> {0,1} be a vertex-permutation-invariant Boolean r-uniform hypergraph property under the product measure mu_p (0 < p < 1). Prove that there exists C_r > 0 depending only on r such that for all n >= r,&#10;\[ \operatorname{Var}_p(f) \le \frac{C_r}{(\log n)^{r/(r-1)}} \, I_p(f). \]"></textarea>
+            <div class="req-math-preview" id="preview-description" hidden></div>
+            <div class="req-err-msg">Please provide the problem description and exact theorem statement.</div>
+          </div>
+
+          <!-- 4. Problem Significance -->
+          <div class="req-field" id="field-significance">
+            <div class="req-label-row">
+              <label class="req-label" for="f-significance">
+                <span class="req-step-badge">04</span>
+                <span>Problem Significance</span>
+              </label>
+              <span class="req-req">Required *</span>
+            </div>
+            <p class="req-hint">Explain the scientific importance of verifying this result — e.g., why it is central to your paper or conjecture, where subtle verification risk lies, and how a certified Lean 4 proof helps.</p>
+            <textarea class="req-textarea" id="f-significance" name="significance" rows="4" required
+              placeholder="e.g., Resolves the non-monotone r-uniform Friedgut-Kalai threshold-width bound (Section 4 of our preprint); the nested block-restriction and hypercontractive reindexing steps involve delicate edge-orbit counting that reviewers highlighted as nontrivial to check by hand."></textarea>
+            <div class="req-err-msg">Please describe the significance and motivation of this problem.</div>
+          </div>
+
+          <!-- 5. Natural-Language Proof -->
+          <div class="req-field" id="field-proof">
+            <div class="req-label-row">
+              <label class="req-label" for="f-proof">
+                <span class="req-step-badge">05</span>
+                <span>Natural-Language Proof</span>
+              </label>
+              <span class="req-req">Required *</span>
+            </div>
+            <p class="req-hint">Provide the complete natural-language mathematical proof (decomposition into key lemmas, proof of each step, edge cases, and any external results cited). <strong>If the proof is too long to paste in full</strong>, you may provide a direct link (e.g., <strong>GitHub</strong> or <strong>arXiv</strong>) pointing to the exact manuscript, section, and theorem/proof location, alongside a brief proof outline.</p>
+            <textarea class="req-textarea" id="f-proof" name="proof" rows="10" required
+              placeholder="Step 1 (Biased Fourier decomposition &amp; small-n regime): ...&#10;Step 2 (High-degree Markov tail for |S| > L): ...&#10;Step 3 (Random m-block support capture &amp; restricted hypercontractive bound): ...&#10;Step 4 (Vertex-permutation orbit lower bound &amp; asymptotic parameter assembly): ...&#10;&#10;Or, if the proof is too long, provide a GitHub / arXiv link with exact section &amp; theorem pointers (e.g., https://arxiv.org/abs/... — Section 4, Proof of Theorem 1.2)."></textarea>
+            <div class="req-math-preview" id="preview-proof" hidden></div>
+            <div class="req-err-msg">Please provide the natural-language proof (or a direct GitHub / arXiv link to the full proof).</div>
+          </div>
+
+          <!-- Optional Researcher / Preprint Context -->
+          <div class="req-opt-box">
+            <div class="req-label-row">
+              <span class="req-label" style="font-size:0.88rem">Optional · Researcher &amp; Manuscript Metadata</span>
+              <span class="req-opt">Optional</span>
+            </div>
+            <div class="req-opt-grid">
+              <div>
+                <label class="req-hint" for="f-author" style="display:block;margin-bottom:4px">Your Name &amp; Affiliation</label>
+                <input class="req-input" id="f-author" name="author" type="text" placeholder="e.g., Jane Doe, Dept. of Computer Science, ...">
+              </div>
+              <div>
+                <label class="req-hint" for="f-reference" style="display:block;margin-bottom:4px">Preprint URL / Planned Email Attachments</label>
+                <input class="req-input" id="f-reference" name="reference" type="text" placeholder="e.g., https://arxiv.org/abs/... or attaching main.tex &amp; paper.pdf">
+              </div>
+            </div>
+          </div>
+
+          <div class="req-submit-bar">
+            <div class="req-submit-left">
+              <button type="submit" class="btn primary" id="btn-generate">
+                <span>Generate Email Content</span>
+              </button>
+              <span class="req-draft-status" id="draft-status">Draft saved locally</span>
+            </div>
+            <div class="req-hint">
+              Recipient: <code>chenyang4@pjlab.org.cn</code>
+            </div>
+          </div>
+        </form>
+
+        <!-- ============ GENERATED EMAIL PACKET ============ -->
+        <div class="req-output" id="email-output-panel" hidden aria-live="polite">
+          <div class="req-output-head">
+            <div>
+              <span class="tag green">Email Packet Ready</span>
+              <h3>Send your request manually to <code>chenyang4@pjlab.org.cn</code></h3>
+            </div>
+            <span class="mono muted" id="email-char-stats" style="font-size:0.75rem"></span>
+          </div>
+
+          <div class="req-send-guide">
+            <strong>How to complete submission:</strong>
+            <ol>
+              <li>Copy the <strong>Recipient</strong>, <strong>Subject</strong>, and <strong>Email Body</strong> below into your email client.</li>
+              <li><em>Optional:</em> Attach any accompanying <code>.pdf</code> / <code>.tex</code> manuscript or partial <code>.lean</code> files to the email, then send it manually to <strong><code>chenyang4@pjlab.org.cn</code></strong>.</li>
+            </ol>
+          </div>
+
+          <div class="req-mail-row">
+            <span class="req-mail-key">To</span>
+            <span class="req-mail-val" id="out-to">chenyang4@pjlab.org.cn</span>
+            <button type="button" class="pill" data-copy-raw="chenyang4@pjlab.org.cn">Copy Address</button>
+          </div>
+
+          <div class="req-mail-row">
+            <span class="req-mail-key">Subject</span>
+            <span class="req-mail-val" id="out-subject"></span>
+            <button type="button" class="pill" id="btn-copy-subject">Copy Subject</button>
+          </div>
+
+          <div class="req-body-wrap">
+            <div class="req-body-head">
+              <span class="req-mail-key">Email Body</span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <button type="button" class="pill" id="btn-copy-body-top">Copy Body</button>
+                <button type="button" class="pill" id="btn-download-txt">Download .txt</button>
+              </div>
+            </div>
+            <pre class="code req-body-pre" id="out-body"></pre>
+          </div>
+
+          <div class="req-output-actions">
+            <button type="button" class="btn primary" id="btn-copy-body">Copy Email Body</button>
+            <button type="button" class="btn" id="btn-copy-all">Copy Full Packet (To + Subject + Body)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <a class="btn primary req-floating-cta" id="floating-request-cta" href="#request-form" hidden>
+    Submit a Verification Request ↓
+  </a>
+
+  <footer class="footer" id="footer"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="data/site.js?v=202612080757"></script>
+  <script src="assets/js/site.js?v=202612080757"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var RECIPIENT = "chenyang4@pjlab.org.cn";
+      var STORAGE_KEY = "turing_agent_verification_request_v1";
+
+      /* Two-level taxonomy grounded in flagship Mathematics journals
+         (Annals of Mathematics, Inventiones, Forum of Mathematics, AMS MSC2020)
+         and Theoretical Computer Science conferences
+         (STOC, FOCS, SODA, CCC, LICS, CRYPTO, COLT, PODC, SoCG, QIP). */
+      var TAXONOMY = {
+        "Mathematics": [
+          {
+            value: "Combinatorics & Discrete Mathematics",
+            label: "Combinatorics & Discrete Mathematics",
+            scope: "Extremal, probabilistic, algebraic & enumerative combinatorics, graph theory · Combinatorica, JCTB, Forum Math. Sigma, MSC 05"
+          },
+          {
+            value: "Logic & Foundations",
+            label: "Logic & Foundations",
+            scope: "Model theory, proof theory, set theory, computability & constructive mathematics · JSL, APAL, Annals, MSC 03"
+          },
+          {
+            value: "Algebra, Group & Representation Theory",
+            label: "Algebra, Group & Representation Theory",
+            scope: "Commutative & noncommutative algebra, rings, group theory, Lie & representation theory · Inventiones, J. Algebra, Represent. Theory, MSC 12–20"
+          },
+          {
+            value: "Number Theory",
+            label: "Number Theory",
+            scope: "Algebraic, analytic, arithmetic & Diophantine number theory, automorphic forms · Annals, Algebra & Number Theory, Compos. Math., MSC 11"
+          },
+          {
+            value: "Probability Theory & Stochastic Processes",
+            label: "Probability Theory & Stochastic Processes",
+            scope: "High-dimensional probability, concentration, random matrices, Markov chains, percolation · Ann. Probab., PTRF, MSC 60"
+          },
+          {
+            value: "Real, Complex & Harmonic Analysis",
+            label: "Real, Complex & Harmonic Analysis",
+            scope: "Fourier & harmonic analysis, functional analysis, operator algebras, measure theory · Acta Math., Duke Math. J., JFA, MSC 28–47"
+          },
+          {
+            value: "Algebraic & Complex Geometry",
+            label: "Algebraic & Complex Geometry",
+            scope: "Schemes, varieties, moduli, Hodge theory, birational & complex geometry · Inventiones, J. Algebraic Geom., MSC 14 / 32"
+          },
+          {
+            value: "Differential Geometry & Geometric Analysis",
+            label: "Differential Geometry & Geometric Analysis",
+            scope: "Riemannian & symplectic geometry, curvature flows, minimal surfaces · J. Differential Geom., Geom. Topol., MSC 53 / 58"
+          },
+          {
+            value: "Topology",
+            label: "Topology",
+            scope: "Algebraic, geometric & low-dimensional topology, homotopy & category theory · Geom. Topol., Algebr. Geom. Topol., MSC 55 / 57"
+          },
+          {
+            value: "Partial Differential Equations & Dynamical Systems",
+            label: "Partial Differential Equations & Dynamical Systems",
+            scope: "Elliptic, parabolic & dispersive PDEs, ergodic theory, dynamical systems · CPAM, Arch. Ration. Mech. Anal., MSC 35 / 37"
+          },
+          {
+            value: "Optimization, Numerical & Applied Mathematics",
+            label: "Optimization, Numerical & Applied Mathematics",
+            scope: "Convex & continuous optimization, numerical linear algebra, mathematical physics · SIOPT, SINUM, CMP, MSC 49 / 65 / 90"
+          },
+          {
+            value: "Other Mathematics",
+            label: "Other Mathematics (specify below)",
+            scope: "Specialized or interdisciplinary mathematical topic outside the categories above.",
+            custom: true
+          }
+        ],
+        "Computer Science": [
+          {
+            value: "Algorithms & Data Structures",
+            label: "Algorithms & Data Structures",
+            scope: "Graph, approximation, online, parameterized, streaming & sublinear algorithms, data structures · STOC, FOCS, SODA, ICALP, ESA"
+          },
+          {
+            value: "Computational Complexity Theory",
+            label: "Computational Complexity Theory",
+            scope: "Circuit, algebraic, communication, proof & fine-grained complexity, hardness of approximation · CCC, STOC, FOCS, ITCS"
+          },
+          {
+            value: "Cryptography, Coding & Information Theory",
+            label: "Cryptography, Coding & Information Theory",
+            scope: "Lattice & code-based cryptography, zero-knowledge proofs, error-correcting codes, information theory · CRYPTO, EUROCRYPT, TCC, ISIT"
+          },
+          {
+            value: "Randomness, Pseudorandomness & Probabilistic Methods",
+            label: "Randomness, Pseudorandomness & Probabilistic Methods",
+            scope: "Derandomization, expanders, Boolean Fourier analysis, random CSPs, Markov chain mixing · RANDOM, STOC, FOCS, SODA"
+          },
+          {
+            value: "Logic, Semantics & Formal Verification",
+            label: "Logic, Semantics & Formal Verification",
+            scope: "Type theory, program logics, automata, finite model theory, model checking & theorem proving · LICS, POPL, CAV, ITP, CPP"
+          },
+          {
+            value: "Combinatorial Optimization & Mathematical Programming",
+            label: "Combinatorial Optimization & Mathematical Programming",
+            scope: "LP/SDP hierarchies, polyhedral combinatorics, matroids, submodular & network optimization · IPCO, SODA, STOC, FOCS"
+          },
+          {
+            value: "Quantum Computation & Quantum Information",
+            label: "Quantum Computation & Quantum Information",
+            scope: "Quantum algorithms, quantum query/communication complexity, quantum error correction & cryptography · QIP, TQC, STOC, FOCS"
+          },
+          {
+            value: "Learning Theory & Algorithmic Foundations of AI",
+            label: "Learning Theory & Algorithmic Foundations of AI",
+            scope: "Statistical & PAC learning, online learning, bandits, high-dimensional algorithmic statistics · COLT, ALT, STOC, FOCS"
+          },
+          {
+            value: "Algorithmic Game Theory & Economics",
+            label: "Algorithmic Game Theory & Economics",
+            scope: "Mechanism design, equilibrium complexity, social choice, auctions & market algorithms · EC, WINE, STOC, FOCS"
+          },
+          {
+            value: "Computational Geometry & Computer Algebra",
+            label: "Computational Geometry & Computer Algebra",
+            scope: "Discrete & computational geometry, computational topology, symbolic & algebraic algorithms · SoCG, ISSAC, SODA"
+          },
+          {
+            value: "Distributed, Parallel & Concurrent Computing",
+            label: "Distributed, Parallel & Concurrent Computing",
+            scope: "Consensus, fault tolerance, local/distributed graph algorithms, concurrent data structures · PODC, DISC, SPAA"
+          },
+          {
+            value: "Other Computer Science",
+            label: "Other Computer Science (specify below)",
+            scope: "Specialized or interdisciplinary theoretical computer science topic.",
+            custom: true
+          }
+        ]
+      };
+
+      var SAMPLE_REQUEST = {
+        primary: "Computer Science",
+        subfield: "Randomness, Pseudorandomness & Probabilistic Methods",
+        customSubfield: "",
+        title: "Sharp Variance Bound for Threshold Hitting Time on Symmetric Monotone Set Families",
+        description:
+          "Let $n \\ge 3$ and let $\\mathcal{F} \\subseteq 2^{[n]}$ be a nontrivial monotone up-set invariant under a transitive subgroup $G \\le S_n$. Draw elements $\\pi(1), \\pi(2), \\dots, \\pi(n)$ uniformly without replacement via a random permutation $\\pi \\in S_n$, and define the hitting time\n" +
+          "\\[ \\tau(\\mathcal{F}) = \\min\\bigl\\{ t \\in \\{1,\\dots,n\\} : \\{\\pi(1),\\dots,\\pi(t)\\} \\in \\mathcal{F} \\bigr\\}. \\]\n" +
+          "Prove that if every minimal generator $A \\in \\mathcal{F}_{\\min}$ has cardinality $|A| \\le k$, then\n" +
+          "\\[ \\operatorname{Var}(\\tau(\\mathcal{F})) \\le \\frac{C k}{\\log n} \\, \\mathbb{E}[\\tau(\\mathcal{F})]\\,\\Bigl(1 - \\frac{\\mathbb{E}[\\tau(\\mathcal{F})]}{n}\\Bigr) + k^2 \\]\n" +
+          "for an absolute constant $C > 0$ independent of $n, k, \\mathcal{F}$, and $G$.",
+        significance:
+          "This lemma bridges product-measure Boolean sharp-threshold inequalities (Talagrand / Friedgut-Kalai) to without-replacement random process hitting times in Section 3 of our SODA submission. The coupling between Poissonized product slices and fixed-cardinality layers involves delicate boundary terms where an off-by-one regime could invalidate the additive $k^2$ error.",
+        proof:
+          "1. Monotone coupling to product measure: For $p = t/n$, relate $\\mathbb{P}[\\tau(\\mathcal{F}) \\le t] = \\mu_{=t}(\\mathcal{F})$ to the $p$-biased product measure $\\mu_p(\\mathcal{F})$ by conditioning on $|X| = m$ for $X \\sim \\mu_p$. Using Chebyshev concentration of $\\mathrm{Bin}(n,p)$ and monotonicity of $m \\mapsto \\mu_{=m}(\\mathcal{F})$, bound $|\\mu_p(\\mathcal{F}) - \\mu_{=t}(\\mathcal{F})|$ outside a window of width $O(\\sqrt{t(1-t/n)\\log n})$.\n\n" +
+          "2. Transitive symmetry & Russo-Margulis + Talagrand: Under $\\mu_p$, $G$-invariance implies all $n$ coordinates have equal influence $I_i^{(p)}(\\mathcal{F}) = I^{(p)}(\\mathcal{F})/n$. By Talagrand's influence inequality on $\\mu_p$,\n" +
+          "\\[ \\mu_p(\\mathcal{F})(1-\\mu_p(\\mathcal{F})) \\le \\frac{C_0}{\\log(1 / (p(1-p) \\max_i I_i^{(p)}(\\mathcal{F})))} \\, p(1-p) I^{(p)}(\\mathcal{F}). \\]\n\n" +
+          "3. Bounded-generator influence upper bound & integration: Since minimal elements have size $\\le k$, Russo's formula together with $\\mu_p(\\mathcal{F})' = I^{(p)}(\\mathcal{F})$ controls the transition interval $[p_{\\varepsilon}, p_{1-\\varepsilon}]$ within width $O(\\sqrt{k / (n \\log n)} + k / (n \\log n))$. Integrating $\\sum_{t=0}^{n-1} \\min(\\mathbb{P}[\\tau > t], 1 - \\mathbb{P}[\\tau > t]) \\cdot t$-differences yields the stated variance bound.",
+        author: "Sample Researcher · Institute for Theoretical Computer Science",
+        reference: "Preprint PDF & main.tex to be attached in email"
+      };
+
+      function $(sel, root) { return (root || document).querySelector(sel); }
+      function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+      var form = $("#verification-form");
+      var domainCards = $all(".req-domain-card", form);
+      var subfieldSelect = $("#f-subfield");
+      var primaryBadge = $("#subfield-primary-badge");
+      var scopeNote = $("#subfield-scope-note");
+      var customWrap = $("#custom-subfield-wrap");
+      var customInput = $("#f-custom-subfield");
+
+      var titleInput = $("#f-title");
+      var descInput = $("#f-description");
+      var sigInput = $("#f-significance");
+      var proofInput = $("#f-proof");
+      var authorInput = $("#f-author");
+      var refInput = $("#f-reference");
+
+      var previewBtn = $("#btn-toggle-preview");
+      var previewDesc = $("#preview-description");
+      var previewProof = $("#preview-proof");
+      var draftStatus = $("#draft-status");
+
+      var outputPanel = $("#email-output-panel");
+      var outSubject = $("#out-subject");
+      var outBody = $("#out-body");
+      var charStats = $("#email-char-stats");
+
+      var currentPrimary = "Mathematics";
+      var previewEnabled = false;
+      var generatedState = { subject: "", body: "" };
+
+      function showToast(msg) {
+        var t = $("#toast");
+        if (!t) {
+          t = document.createElement("div");
+          t.id = "toast";
+          t.className = "toast";
+          t.setAttribute("role", "status");
+          document.body.appendChild(t);
+        }
+        t.textContent = msg;
+        t.hidden = false;
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(function () { t.hidden = true; }, 2400);
+      }
+
+      function copyToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).then(
+            function () { return true; },
+            function () { return legacyCopy(text); }
+          );
+        }
+        return Promise.resolve(legacyCopy(text));
+      }
+
+      function legacyCopy(text) {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          return ok;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      /* ---------- Two-level subject selector ---------- */
+      function setPrimaryDiscipline(primary, desiredSubfield) {
+        if (!TAXONOMY[primary]) primary = "Mathematics";
+        currentPrimary = primary;
+
+        domainCards.forEach(function (card) {
+          var active = card.getAttribute("data-primary") === primary;
+          card.setAttribute("aria-checked", active ? "true" : "false");
+          var chk = $(".req-domain-check", card);
+          if (chk) chk.textContent = active ? "Selected" : "Select";
+        });
+
+        primaryBadge.textContent = primary;
+
+        var list = TAXONOMY[primary];
+        subfieldSelect.innerHTML = list.map(function (item) {
+          return '<option value="' + item.value.replace(/"/g, "&quot;") + '">' +
+            item.label.replace(/</g, "&lt;") + "</option>";
+        }).join("");
+
+        if (desiredSubfield && list.some(function (x) { return x.value === desiredSubfield; })) {
+          subfieldSelect.value = desiredSubfield;
+        } else {
+          subfieldSelect.selectedIndex = 0;
+        }
+        updateSubfieldMeta();
+      }
+
+      function currentSubfieldObj() {
+        var list = TAXONOMY[currentPrimary] || [];
+        var val = subfieldSelect.value;
+        return list.filter(function (x) { return x.value === val; })[0] || list[0] || null;
+      }
+
+      function updateSubfieldMeta() {
+        var obj = currentSubfieldObj();
+        if (!obj) return;
+        scopeNote.innerHTML = "<b>Scope &amp; reference venues:</b> " + obj.scope.replace(/</g, "&lt;");
+        var isCustom = !!obj.custom;
+        customWrap.hidden = !isCustom;
+        if (!isCustom) {
+          $("#field-domain").classList.remove("has-error");
+        }
+      }
+
+      domainCards.forEach(function (card) {
+        card.addEventListener("click", function () {
+          setPrimaryDiscipline(card.getAttribute("data-primary"));
+          saveDraft();
+          if (!outputPanel.hidden) refreshOutputPacket(false);
+        });
+      });
+
+      subfieldSelect.addEventListener("change", function () {
+        updateSubfieldMeta();
+        saveDraft();
+        if (!outputPanel.hidden) refreshOutputPacket(false);
+      });
+
+      /* ---------- Live KaTeX math preview ---------- */
+      function renderPreviewBlock(box, label, rawText) {
+        if (!previewEnabled) {
+          box.hidden = true;
+          return;
+        }
+        box.hidden = false;
+        box.innerHTML = "";
+        var head = document.createElement("span");
+        head.className = "preview-head";
+        head.textContent = label + " · Rendered Math Preview";
+        var content = document.createElement("div");
+        content.textContent = rawText.trim() || "(Start typing above to preview LaTeX math $...$ and \\[...\\])";
+        box.appendChild(head);
+        box.appendChild(content);
+        if (typeof window.renderMathInElement === "function") {
+          window.renderMathInElement(content, {
+            delimiters: [
+              { left: "\\[", right: "\\]", display: true },
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      }
+
+      function updateMathPreviews() {
+        renderPreviewBlock(previewDesc, "Problem Description", descInput.value);
+        renderPreviewBlock(previewProof, "Natural-Language Proof", proofInput.value);
+      }
+
+      previewBtn.addEventListener("click", function () {
+        previewEnabled = !previewEnabled;
+        previewBtn.setAttribute("aria-pressed", previewEnabled ? "true" : "false");
+        updateMathPreviews();
+      });
+
+      /* ---------- Local draft persistence ---------- */
+      function readFormValues() {
+        var obj = currentSubfieldObj();
+        var subLabel = obj ? obj.value : subfieldSelect.value;
+        var customSub = customInput.value.trim();
+        var effectiveSubfield = (obj && obj.custom && customSub)
+          ? subLabel + " (" + customSub + ")"
+          : subLabel;
+        return {
+          primary: currentPrimary,
+          subfield: subLabel,
+          customSubfield: customSub,
+          isCustomSubfield: !!(obj && obj.custom),
+          effectiveSubfield: effectiveSubfield,
+          title: titleInput.value.trim(),
+          description: descInput.value.trim(),
+          significance: sigInput.value.trim(),
+          proof: proofInput.value.trim(),
+          author: authorInput.value.trim(),
+          reference: refInput.value.trim()
+        };
+      }
+
+      function saveDraft() {
+        try {
+          var v = readFormValues();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            primary: v.primary,
+            subfield: v.subfield,
+            customSubfield: v.customSubfield,
+            title: titleInput.value,
+            description: descInput.value,
+            significance: sigInput.value,
+            proof: proofInput.value,
+            author: authorInput.value,
+            reference: refInput.value
+          }));
+          var now = new Date();
+          var hh = String(now.getHours()).padStart(2, "0");
+          var mm = String(now.getMinutes()).padStart(2, "0");
+          draftStatus.textContent = "Draft saved locally · " + hh + ":" + mm;
+        } catch (e) {
+          draftStatus.textContent = "Local browser session";
+        }
+      }
+
+      function loadDraft() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            setPrimaryDiscipline("Mathematics");
+            return;
+          }
+          var d = JSON.parse(raw);
+          setPrimaryDiscipline(d.primary || "Mathematics", d.subfield);
+          customInput.value = d.customSubfield || "";
+          titleInput.value = d.title || "";
+          descInput.value = d.description || "";
+          sigInput.value = d.significance || "";
+          proofInput.value = d.proof || "";
+          authorInput.value = d.author || "";
+          refInput.value = d.reference || "";
+          draftStatus.textContent = "Restored saved draft";
+        } catch (e) {
+          setPrimaryDiscipline("Mathematics");
+        }
+      }
+
+      [titleInput, customInput, descInput, sigInput, proofInput, authorInput, refInput].forEach(function (el) {
+        el.addEventListener("input", function () {
+          var fieldWrap = el.closest(".req-field");
+          if (fieldWrap && el.value.trim()) fieldWrap.classList.remove("has-error");
+          saveDraft();
+          if (previewEnabled && (el === descInput || el === proofInput)) {
+            updateMathPreviews();
+          }
+          if (!outputPanel.hidden) {
+            refreshOutputPacket(false);
+          }
+        });
+      });
+
+      /* ---------- Sample & Clear buttons ---------- */
+      $("#btn-load-sample").addEventListener("click", function () {
+        setPrimaryDiscipline(SAMPLE_REQUEST.primary, SAMPLE_REQUEST.subfield);
+        customInput.value = SAMPLE_REQUEST.customSubfield;
+        titleInput.value = SAMPLE_REQUEST.title;
+        descInput.value = SAMPLE_REQUEST.description;
+        sigInput.value = SAMPLE_REQUEST.significance;
+        proofInput.value = SAMPLE_REQUEST.proof;
+        authorInput.value = SAMPLE_REQUEST.author;
+        refInput.value = SAMPLE_REQUEST.reference;
+        $all(".req-field.has-error", form).forEach(function (f) { f.classList.remove("has-error"); });
+        saveDraft();
+        updateMathPreviews();
+        refreshOutputPacket(true);
+        showToast("Sample verification request loaded");
+      });
+
+      $("#btn-clear-form").addEventListener("click", function () {
+        setPrimaryDiscipline("Mathematics");
+        customInput.value = "";
+        titleInput.value = "";
+        descInput.value = "";
+        sigInput.value = "";
+        proofInput.value = "";
+        authorInput.value = "";
+        refInput.value = "";
+        $all(".req-field.has-error", form).forEach(function (f) { f.classList.remove("has-error"); });
+        outputPanel.hidden = true;
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        draftStatus.textContent = "Form cleared";
+        updateMathPreviews();
+        showToast("Form cleared");
+      });
+
+      /* ---------- Validation & Email formatting ---------- */
+      function validateForm() {
+        var v = readFormValues();
+        var firstBad = null;
+
+        function check(fieldId, ok, focusEl) {
+          var wrap = $(fieldId);
+          if (!ok) {
+            wrap.classList.add("has-error");
+            if (!firstBad) firstBad = focusEl;
+          } else {
+            wrap.classList.remove("has-error");
+          }
+        }
+
+        check("#field-title", v.title.length > 0, titleInput);
+        check("#field-domain", !v.isCustomSubfield || v.customSubfield.length > 0, customInput);
+        check("#field-description", v.description.length > 0, descInput);
+        check("#field-significance", v.significance.length > 0, sigInput);
+        check("#field-proof", v.proof.length > 0, proofInput);
+
+        if (firstBad) {
+          firstBad.focus();
+          showToast("Please complete all five required fields");
+          return false;
+        }
+        return true;
+      }
+
+      function buildEmailPacket(v) {
+        var today = new Date().toISOString().slice(0, 10);
+        var subject = "[Turing Agent Verification Request] [" + v.primary + " / " + v.effectiveSubfield + "] " + v.title;
+
+        var lines = [
+          "Dear Turing Agent Team,",
+          "",
+          "I would like to submit the following research problem for selective Lean 4 formal verification.",
+          "",
+          "======================================================================",
+          "1. PROBLEM NAME",
+          "======================================================================",
+          v.title,
+          "",
+          "======================================================================",
+          "2. SUBJECT AREA",
+          "======================================================================",
+          "- Primary Discipline: " + v.primary,
+          "- Subfield: " + v.effectiveSubfield
+        ];
+
+        if (v.author || v.reference) {
+          lines.push("");
+          lines.push("----------------------------------------------------------------------");
+          lines.push("RESEARCHER & MANUSCRIPT CONTEXT");
+          lines.push("----------------------------------------------------------------------");
+          if (v.author) lines.push("- Researcher / Affiliation: " + v.author);
+          if (v.reference) lines.push("- Preprint / Planned Attachments: " + v.reference);
+        }
+
+        lines.push(
+          "",
+          "======================================================================",
+          "3. PROBLEM DESCRIPTION & TARGET STATEMENT",
+          "======================================================================",
+          v.description,
+          "",
+          "======================================================================",
+          "4. PROBLEM SIGNIFICANCE",
+          "======================================================================",
+          v.significance,
+          "",
+          "======================================================================",
+          "5. NATURAL-LANGUAGE PROOF",
+          "======================================================================",
+          v.proof,
+          "",
+          "----------------------------------------------------------------------",
+          "Generated via Turing Agent Formal Verification Portal (" + today + ")",
+          "https://wangqy031216-cloud.github.io/turing-agent/request.html"
+        );
+
+        return {
+          subject: subject,
+          body: lines.join("\n")
+        };
+      }
+
+      function refreshOutputPacket(scrollIntoView) {
+        var v = readFormValues();
+        generatedState = buildEmailPacket(v);
+        outSubject.textContent = generatedState.subject;
+        outBody.textContent = generatedState.body;
+        charStats.textContent = generatedState.body.length.toLocaleString("en-US") + " chars";
+
+        outputPanel.hidden = false;
+        if (scrollIntoView) {
+          outputPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!validateForm()) return;
+        refreshOutputPacket(true);
+        showToast("Email content generated — ready to send to " + RECIPIENT);
+      });
+
+      /* ---------- Copy & Download handlers ---------- */
+      $all("[data-copy-raw]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var val = btn.getAttribute("data-copy-raw");
+          copyToClipboard(val).then(function (ok) {
+            showToast(ok ? "Copied: " + val : "Copy failed — please select manually");
+          });
+        });
+      });
+
+      $("#btn-copy-subject").addEventListener("click", function () {
+        copyToClipboard(generatedState.subject).then(function (ok) {
+          showToast(ok ? "Email subject copied to clipboard" : "Copy failed — please select manually");
+        });
+      });
+
+      function handleCopyBody() {
+        copyToClipboard(generatedState.body).then(function (ok) {
+          showToast(ok ? "Email body copied — paste and send to " + RECIPIENT : "Copy failed — please select manually");
+        });
+      }
+      $("#btn-copy-body").addEventListener("click", handleCopyBody);
+      $("#btn-copy-body-top").addEventListener("click", handleCopyBody);
+
+      $("#btn-copy-all").addEventListener("click", function () {
+        var packet = "To: " + RECIPIENT + "\nSubject: " + generatedState.subject + "\n\n" + generatedState.body;
+        copyToClipboard(packet).then(function (ok) {
+          showToast(ok ? "Full email packet copied to clipboard" : "Copy failed — please select manually");
+        });
+      });
+
+      $("#btn-download-txt").addEventListener("click", function () {
+        if (!generatedState.body) return;
+        var packet = "To: " + RECIPIENT + "\nSubject: " + generatedState.subject + "\n\n" + generatedState.body + "\n";
+        var blob = new Blob([packet], { type: "text/plain;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        var slug = (titleInput.value.trim() || "verification-request")
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "")
+          .slice(0, 48) || "verification-request";
+        a.href = url;
+        a.download = "turing-agent-" + slug + ".txt";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        showToast("Downloaded email text file");
+      });
+
+      /* ---------- ReX-style floating quick-jump CTA ---------- */
+      var floatCta = $("#floating-request-cta");
+      var formSec = $("#request-form");
+      var heroSec = $(".page-head");
+      if (floatCta && formSec && heroSec && "IntersectionObserver" in window) {
+        var heroVisible = true;
+        var formVisible = false;
+        function syncFloat() {
+          floatCta.hidden = heroVisible || formVisible;
+        }
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (ent) {
+            if (ent.target === heroSec) heroVisible = ent.isIntersecting;
+            if (ent.target === formSec) formVisible = ent.isIntersecting;
+          });
+          syncFloat();
+        }, { threshold: 0.08 });
+        io.observe(heroSec);
+        io.observe(formSec);
+      }
+
+      /* ---------- Initialize ---------- */
+      loadDraft();
+      if (typeof window.renderMathInElement === "function") {
+        window.renderMathInElement($("main"), {
+          delimiters: [
+            { left: "\\[", right: "\\]", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
