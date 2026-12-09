@@ -14,14 +14,23 @@
   var LANG_KEY = "turing_agent_request_lang_v1";
   var MAX_TOTAL_BYTES = 20 * 1024 * 1024; // 20 MB total attachment ceiling
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  var ALLOWED_EXTS = {
-    ".tex":      { kind: "LATEX",         tone: "info",    textReadable: true },
-    ".zip":      { kind: "LATEX ARCHIVE", tone: "warning", textReadable: false },
-    ".tar.gz":   { kind: "LATEX ARCHIVE", tone: "warning", textReadable: false },
-    ".tgz":      { kind: "LATEX ARCHIVE", tone: "warning", textReadable: false },
-    ".tar":      { kind: "LATEX ARCHIVE", tone: "warning", textReadable: false },
-    ".md":       { kind: "MARKDOWN",      tone: "success", textReadable: true },
-    ".markdown": { kind: "MARKDOWN",      tone: "success", textReadable: true }
+  var KNOWN_EXTS = {
+    ".tex":      { kind: "LATEX",    tone: "info",    textReadable: true },
+    ".sty":      { kind: "LATEX",    tone: "info",    textReadable: true },
+    ".cls":      { kind: "LATEX",    tone: "info",    textReadable: true },
+    ".bib":      { kind: "BIBTEX",   tone: "info",    textReadable: true },
+    ".zip":      { kind: "ARCHIVE",  tone: "warning", textReadable: false },
+    ".tar.gz":   { kind: "ARCHIVE",  tone: "warning", textReadable: false },
+    ".tgz":      { kind: "ARCHIVE",  tone: "warning", textReadable: false },
+    ".tar":      { kind: "ARCHIVE",  tone: "warning", textReadable: false },
+    ".gz":       { kind: "ARCHIVE",  tone: "warning", textReadable: false },
+    ".bz2":      { kind: "ARCHIVE",  tone: "warning", textReadable: false },
+    ".xz":       { kind: "ARCHIVE",  tone: "warning", textReadable: false },
+    ".7z":       { kind: "ARCHIVE",  tone: "warning", textReadable: false },
+    ".rar":      { kind: "ARCHIVE",  tone: "warning", textReadable: false },
+    ".md":       { kind: "MARKDOWN", tone: "success", textReadable: true },
+    ".markdown": { kind: "MARKDOWN", tone: "success", textReadable: true },
+    ".txt":      { kind: "TEXT",     tone: "info",    textReadable: true }
   };
 
   var I18N = {
@@ -76,17 +85,16 @@
 
       f4Label: "Natural-Language Proof",
       f4Hint:
-        "Upload your proof in LaTeX (.tex or a .zip / .tar.gz / .tgz LaTeX source archive) or Markdown (.md) below, paste the LaTeX/Markdown proof text directly, or provide a GitHub / arXiv link with exact section and theorem pointers.",
-      uploadPromptHtml: "Drag & drop LaTeX or Markdown proof files here, or <span>browse files</span>",
-      uploadFormats: "Accepted formats: LaTeX (.tex), LaTeX archive (.zip, .tar.gz, .tgz), Markdown (.md) · Max 20 MB total",
+        "Please upload your proof in LaTeX (.tex or a LaTeX archive) or Markdown (.md), paste the proof text below, or provide a GitHub / arXiv link with exact section and theorem pointers.",
+      uploadPromptHtml: "Drag & drop proof files here, or <span>browse files</span>",
+      uploadFormats: "Please upload LaTeX (.tex or archive) or Markdown (.md) · Max 20 MB total",
       btnInsertMd: "Insert text into box",
       btnRemoveFile: "Remove",
-      badFileErrorPrefix: "Unsupported format skipped (only LaTeX .tex / .zip / .tar.gz / .tgz and Markdown .md are accepted): ",
       oversizeErrorPrefix: "Skipped file(s) exceeding the 20 MB total limit: ",
       sizeSummaryLabel: "Selected proof files",
       f4Placeholder:
-        "Paste your LaTeX or Markdown proof here, add notes for your uploaded LaTeX archive, or provide a direct GitHub / arXiv link if the proof is lengthy (e.g., https://arxiv.org/abs/... — Section 4, Proof of Theorem 1.2).",
-      f4Error: "Please upload a LaTeX or Markdown proof file (.tex, .zip, .tar.gz, .tgz, .md) or enter the proof text / link.",
+        "Paste your LaTeX or Markdown proof here, add notes for your uploaded files, or provide a direct GitHub / arXiv link if the proof is lengthy (e.g., https://arxiv.org/abs/... — Section 4, Proof of Theorem 1.2).",
+      f4Error: "Please upload a proof attachment or enter the proof text / link.",
 
       emailLabel: "Contact Email",
       emailHint: "Used as the Reply-To address so our team can respond to your request.",
@@ -221,17 +229,16 @@
 
       f4Label: "自然语言证明",
       f4Hint:
-        "请以 LaTeX（单文件 .tex 或 .zip / .tar.gz / .tgz 源码压缩包）或 Markdown（.md）格式上传证明附件，也可直接在下方粘贴 LaTeX / Markdown 证明文本，或填写 GitHub / arXiv 链接并注明具体章节与定理编号。",
-      uploadPromptHtml: "将 LaTeX 或 Markdown 证明文件拖拽至此，或<span>点击选择文件</span>",
-      uploadFormats: "仅支持 LaTeX（.tex 或 .zip / .tar.gz / .tgz 压缩包）与 Markdown（.md）· 总大小不超过 20 MB",
+        "请上传 LaTeX（单文件或压缩包）或 Markdown 格式的证明附件，也可直接在下方粘贴证明内容，或填写 GitHub / arXiv 链接并注明具体章节与定理编号。",
+      uploadPromptHtml: "将证明文件拖拽至此，或<span>点击选择文件</span>",
+      uploadFormats: "请上传 LaTeX（含压缩包）或 Markdown 格式文件 · 总大小不超过 20 MB",
       btnInsertMd: "将文本填入下方输入框",
       btnRemoveFile: "移除",
-      badFileErrorPrefix: "已跳过不支持的文件格式（仅接受 LaTeX .tex / .zip / .tar.gz / .tgz 与 Markdown .md）：",
       oversizeErrorPrefix: "已跳过超出 20 MB 总上限的文件：",
       sizeSummaryLabel: "已选证明文件",
       f4Placeholder:
-        "在此粘贴 LaTeX 或 Markdown 格式的证明文本、补充说明压缩包内的主文件路径，或在证明较长时填写 GitHub / arXiv 链接及具体章节与定理编号（例如 https://arxiv.org/abs/... 第 4 节定理 1.2 的证明）。",
-      f4Error: "请上传 LaTeX（.tex 或压缩包 .zip / .tar.gz / .tgz）或 Markdown（.md）格式的证明文件，或填写证明文本 / 链接。",
+        "在此粘贴 LaTeX 或 Markdown 格式的证明内容、补充说明附件信息，或在证明较长时填写 GitHub / arXiv 链接及具体章节与定理编号（例如 https://arxiv.org/abs/... 第 4 节定理 1.2 的证明）。",
+      f4Error: "请上传证明附件，或填写证明内容 / 链接。",
 
       emailLabel: "联系邮箱",
       emailHint: "用作邮件回复地址，方便团队向您反馈评估结果。",
@@ -816,23 +823,29 @@
     return idx >= 0 ? lower.slice(idx) : "";
   }
 
+  function classifyFile(filename) {
+    var ext = getExtension(filename);
+    if (KNOWN_EXTS[ext]) return { ext: ext, meta: KNOWN_EXTS[ext] };
+    var label = ext ? ext.slice(1).toUpperCase().slice(0, 10) : "FILE";
+    return {
+      ext: ext,
+      meta: { kind: label || "FILE", tone: "info", textReadable: false }
+    };
+  }
+
   function totalUploadedBytes() {
     return uploadedFiles.reduce(function (sum, f) { return sum + f.size; }, 0);
   }
 
   function handleSelectedFiles(fileList) {
     if (!fileList || !fileList.length) return;
-    var rejectedFormat = [];
     var rejectedSize = [];
     var runningTotal = totalUploadedBytes();
 
     Array.prototype.forEach.call(fileList, function (file) {
-      var ext = getExtension(file.name);
-      var meta = ALLOWED_EXTS[ext];
-      if (!meta) {
-        rejectedFormat.push(file.name);
-        return;
-      }
+      var info = classifyFile(file.name);
+      var ext = info.ext;
+      var meta = info.meta;
       var dup = uploadedFiles.some(function (f) {
         return f.name === file.name && f.size === file.size;
       });
@@ -866,11 +879,8 @@
       }
     });
 
-    var msgs = [];
-    if (rejectedFormat.length) msgs.push(T().badFileErrorPrefix + rejectedFormat.join(", "));
-    if (rejectedSize.length) msgs.push(T().oversizeErrorPrefix + rejectedSize.join(", "));
-    if (msgs.length) {
-      uploadErrorEl.textContent = msgs.join(" · ");
+    if (rejectedSize.length) {
+      uploadErrorEl.textContent = T().oversizeErrorPrefix + rejectedSize.join(", ");
       uploadErrorEl.hidden = false;
     } else {
       uploadErrorEl.hidden = true;

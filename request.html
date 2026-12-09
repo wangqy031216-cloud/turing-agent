@@ -15,13 +15,13 @@
       if (mq && mq.addEventListener) mq.addEventListener("change", syncTheme);
     })();
   </script>
-  <link rel="icon" type="image/png" href="assets/img/favicon.png?v=202612090845">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png?v=202612090851">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <link rel="stylesheet" href="assets/css/inkstone-tokens.css?v=202612090845">
-  <link rel="stylesheet" href="assets/css/request.css?v=202612090845">
+  <link rel="stylesheet" href="assets/css/inkstone-tokens.css?v=202612090851">
+  <link rel="stylesheet" href="assets/css/request.css?v=202612090851">
 </head>
 <body>
   <header class="banner" id="banner"></header>
@@ -165,7 +165,7 @@
           <div class="ink-field-error" data-i18n="f3Error">Please provide the problem description and exact theorem statement.</div>
         </div>
 
-        <!-- 04. Natural-Language Proof (LaTeX / Markdown Upload + Text / Link) -->
+        <!-- 04. Natural-Language Proof (File Upload + Text / Link) -->
         <div class="ink-field" id="field-proof">
           <div class="ink-label-row">
             <label class="ink-label" for="f-proof">
@@ -175,16 +175,15 @@
             <span class="ink-req-badge" data-i18n="requiredLabel">Required *</span>
           </div>
           <p class="ink-hint" data-i18n="f4Hint">
-            Upload your proof in LaTeX (.tex or a .zip / .tar.gz / .tgz LaTeX archive) or Markdown (.md) below, paste the LaTeX/Markdown proof text directly, or provide a GitHub / arXiv link with exact section and theorem pointers.
+            Please upload your proof in LaTeX (.tex or a LaTeX archive) or Markdown (.md), paste the proof text below, or provide a GitHub / arXiv link with exact section and theorem pointers.
           </p>
 
           <div class="ink-upload-box">
             <div class="ink-upload-dragger" id="upload-dragger">
               <input class="ink-upload-input" id="f-proof-files" type="file" multiple
-                accept=".tex,.md,.markdown,.zip,.tar.gz,.tgz,.tar,.gz,application/x-tex,text/x-tex,text/markdown,application/zip,application/x-zip-compressed,application/gzip,application/x-gzip,application/x-tar"
-                aria-label="Upload proof in LaTeX (.tex, .zip, .tar.gz, .tgz) or Markdown (.md)">
+                aria-label="Upload proof files">
               <div class="ink-upload-title" data-i18n-html="uploadPromptHtml">Drag &amp; drop proof files here, or <span>browse files</span></div>
-              <div class="ink-upload-formats" data-i18n="uploadFormats">Accepted formats: LaTeX (.tex), LaTeX archive (.zip, .tar.gz, .tgz), Markdown (.md) · Max 20 MB total</div>
+              <div class="ink-upload-formats" data-i18n="uploadFormats">Please upload LaTeX (.tex or archive) or Markdown (.md) · Max 20 MB total</div>
             </div>
             <div class="ink-upload-error" id="upload-format-error" hidden></div>
             <div class="ink-upload-summary" id="upload-size-summary" hidden></div>
@@ -194,7 +193,7 @@
           <textarea class="ink-textarea" id="f-proof" name="proof" rows="8"
             data-i18n-placeholder="f4Placeholder"></textarea>
           <div class="ink-math-preview" id="preview-proof" hidden></div>
-          <div class="ink-field-error" data-i18n="f4Error">Please upload a LaTeX or Markdown proof file (.tex, .zip, .tar.gz, .tgz, .md) or enter the proof text / link.</div>
+          <div class="ink-field-error" data-i18n="f4Error">Please upload a proof attachment or enter the proof text / link.</div>
         </div>
 
         <!-- 05. Contact & Manuscript Metadata -->
@@ -333,9 +332,9 @@
 
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-  <script src="data/site.js?v=202612090845"></script>
-  <script src="data/i18n.js?v=202612090845"></script>
-  <script src="assets/js/site.js?v=202612090845"></script>
-  <script src="assets/js/request.js?v=202612090845"></script>
+  <script src="data/site.js?v=202612090851"></script>
+  <script src="data/i18n.js?v=202612090851"></script>
+  <script src="assets/js/site.js?v=202612090851"></script>
+  <script src="assets/js/request.js?v=202612090851"></script>
 </body>
 </html>
