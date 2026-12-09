@@ -1269,3 +1269,9 @@ code {
     transition-duration: var(--duration-instant);
   }
 }
+
+/* Ensure HTML [hidden] overrides component flex/grid rules without !important */
+[hidden],
+[hidden][class] {
+  display: none;
+}

@@ -2,7 +2,7 @@
    Request Formal Verification — Bilingual Form, File Upload & Email Builder
    - Scoped strictly to request.html (does not alter other portal pages).
    - Supports EN / 中文 switching, 2-level Mathematics & CS taxonomy,
-     Word (.doc/.docx) / PDF (.pdf) / Markdown (.md/.markdown) proof uploads,
+     LaTeX (.tex / .zip / .tar.gz / .tgz / .tar) & Markdown (.md / .markdown) proof uploads,
      live KaTeX math preview, and manual email packet generation.
    ===================================================================== */
 (function () {
@@ -15,11 +15,13 @@
   var MAX_TOTAL_BYTES = 20 * 1024 * 1024; // 20 MB total attachment ceiling
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   var ALLOWED_EXTS = {
-    ".pdf": { kind: "PDF", tone: "warning" },
-    ".doc": { kind: "WORD", tone: "info" },
-    ".docx": { kind: "WORD", tone: "info" },
-    ".md": { kind: "MARKDOWN", tone: "success" },
-    ".markdown": { kind: "MARKDOWN", tone: "success" }
+    ".tex":      { kind: "LATEX",         tone: "info",    textReadable: true },
+    ".zip":      { kind: "LATEX ARCHIVE", tone: "warning", textReadable: false },
+    ".tar.gz":   { kind: "LATEX ARCHIVE", tone: "warning", textReadable: false },
+    ".tgz":      { kind: "LATEX ARCHIVE", tone: "warning", textReadable: false },
+    ".tar":      { kind: "LATEX ARCHIVE", tone: "warning", textReadable: false },
+    ".md":       { kind: "MARKDOWN",      tone: "success", textReadable: true },
+    ".markdown": { kind: "MARKDOWN",      tone: "success", textReadable: true }
   };
 
   var I18N = {
@@ -74,17 +76,17 @@
 
       f4Label: "Natural-Language Proof",
       f4Hint:
-        "Upload your proof document (Word, PDF, or Markdown) below, paste the proof text, or provide a direct GitHub / arXiv link with exact section and theorem pointers if the proof is lengthy.",
-      uploadPromptHtml: "Drag & drop proof files here, or <span>browse files</span>",
-      uploadFormats: "Accepted formats: Word (.doc, .docx), PDF (.pdf), Markdown (.md) · Max 20 MB total",
+        "Upload your proof in LaTeX (.tex or a .zip / .tar.gz / .tgz LaTeX source archive) or Markdown (.md) below, paste the LaTeX/Markdown proof text directly, or provide a GitHub / arXiv link with exact section and theorem pointers.",
+      uploadPromptHtml: "Drag & drop LaTeX or Markdown proof files here, or <span>browse files</span>",
+      uploadFormats: "Accepted formats: LaTeX (.tex), LaTeX archive (.zip, .tar.gz, .tgz), Markdown (.md) · Max 20 MB total",
       btnInsertMd: "Insert text into box",
       btnRemoveFile: "Remove",
-      badFileErrorPrefix: "Unsupported format skipped (only .doc, .docx, .pdf, .md allowed): ",
+      badFileErrorPrefix: "Unsupported format skipped (only LaTeX .tex / .zip / .tar.gz / .tgz and Markdown .md are accepted): ",
       oversizeErrorPrefix: "Skipped file(s) exceeding the 20 MB total limit: ",
       sizeSummaryLabel: "Selected proof files",
       f4Placeholder:
-        "Paste the step-by-step natural-language proof here, add notes accompanying your uploaded file(s), or provide a direct GitHub / arXiv link if the proof is too long (e.g., https://arxiv.org/abs/... — Section 4, Proof of Theorem 1.2).",
-      f4Error: "Please upload a proof file (.doc, .docx, .pdf, .md) or enter the natural-language proof / link.",
+        "Paste your LaTeX or Markdown proof here, add notes for your uploaded LaTeX archive, or provide a direct GitHub / arXiv link if the proof is lengthy (e.g., https://arxiv.org/abs/... — Section 4, Proof of Theorem 1.2).",
+      f4Error: "Please upload a LaTeX or Markdown proof file (.tex, .zip, .tar.gz, .tgz, .md) or enter the proof text / link.",
 
       emailLabel: "Contact Email",
       emailHint: "Used as the Reply-To address so our team can respond to your request.",
@@ -146,7 +148,7 @@
       toastCopyFail: "Copy failed — please select and copy manually",
       toastSample: "Sample verification request loaded",
       toastCleared: "Form cleared",
-      toastMdInserted: "Markdown content inserted into proof box",
+      toastMdInserted: "Source text inserted into proof box",
       toastDownloaded: "Downloaded email text file",
 
       mailSubjectPrefix: "[Turing Agent Verification Request]",
@@ -219,17 +221,17 @@
 
       f4Label: "自然语言证明",
       f4Hint:
-        "可在下方上传证明文件（Word、PDF、Markdown），或直接粘贴证明过程；若证明较长，也可以填写 GitHub / arXiv 链接并注明具体章节与定理编号。",
-      uploadPromptHtml: "将证明文件拖拽至此，或<span>点击选择文件</span>",
-      uploadFormats: "支持 Word (.doc, .docx)、PDF (.pdf)、Markdown (.md) · 总大小不超过 20 MB",
+        "请以 LaTeX（单文件 .tex 或 .zip / .tar.gz / .tgz 源码压缩包）或 Markdown（.md）格式上传证明附件，也可直接在下方粘贴 LaTeX / Markdown 证明文本，或填写 GitHub / arXiv 链接并注明具体章节与定理编号。",
+      uploadPromptHtml: "将 LaTeX 或 Markdown 证明文件拖拽至此，或<span>点击选择文件</span>",
+      uploadFormats: "仅支持 LaTeX（.tex 或 .zip / .tar.gz / .tgz 压缩包）与 Markdown（.md）· 总大小不超过 20 MB",
       btnInsertMd: "将文本填入下方输入框",
       btnRemoveFile: "移除",
-      badFileErrorPrefix: "已跳过不支持的文件格式（仅支持 .doc, .docx, .pdf, .md）：",
+      badFileErrorPrefix: "已跳过不支持的文件格式（仅接受 LaTeX .tex / .zip / .tar.gz / .tgz 与 Markdown .md）：",
       oversizeErrorPrefix: "已跳过超出 20 MB 总上限的文件：",
       sizeSummaryLabel: "已选证明文件",
       f4Placeholder:
-        "在此粘贴分步自然语言证明、补充上传文件的章节说明，或在证明较长时填写 GitHub / arXiv 链接及具体章节与定理编号（例如 https://arxiv.org/abs/... 第 4 节定理 1.2 的证明）。",
-      f4Error: "请上传证明文件（.doc / .docx / .pdf / .md），或填写自然语言证明文本 / 链接。",
+        "在此粘贴 LaTeX 或 Markdown 格式的证明文本、补充说明压缩包内的主文件路径，或在证明较长时填写 GitHub / arXiv 链接及具体章节与定理编号（例如 https://arxiv.org/abs/... 第 4 节定理 1.2 的证明）。",
+      f4Error: "请上传 LaTeX（.tex 或压缩包 .zip / .tar.gz / .tgz）或 Markdown（.md）格式的证明文件，或填写证明文本 / 链接。",
 
       emailLabel: "联系邮箱",
       emailHint: "用作邮件回复地址，方便团队向您反馈评估结果。",
@@ -291,7 +293,7 @@
       toastCopyFail: "复制失败，请手动选中复制",
       toastSample: "已填入示例",
       toastCleared: "已清空",
-      toastMdInserted: "已将 Markdown 文本填入输入框",
+      toastMdInserted: "已将源码文本填入输入框",
       toastDownloaded: "已下载 .txt 文件",
 
       mailSubjectPrefix: "[Turing Agent 形式化验证申请]",
@@ -806,10 +808,12 @@
     if (!outputPanel.hidden) refreshOutputPacket(false);
   });
 
-  /* ---------- Proof File Upload (Word / PDF / Markdown) ---------- */
+  /* ---------- Proof File Upload (LaTeX / LaTeX Archive / Markdown) ---------- */
   function getExtension(filename) {
-    var idx = filename.lastIndexOf(".");
-    return idx >= 0 ? filename.slice(idx).toLowerCase() : "";
+    var lower = String(filename || "").toLowerCase();
+    if (lower.slice(-7) === ".tar.gz") return ".tar.gz";
+    var idx = lower.lastIndexOf(".");
+    return idx >= 0 ? lower.slice(idx) : "";
   }
 
   function totalUploadedBytes() {
@@ -852,7 +856,7 @@
       };
       uploadedFiles.push(entry);
 
-      if (meta.kind === "MARKDOWN" && file.size <= 512 * 1024) {
+      if (meta.textReadable && file.size <= 512 * 1024) {
         var reader = new FileReader();
         reader.onload = function (ev) {
           entry.textContent = typeof ev.target.result === "string" ? ev.target.result : null;
