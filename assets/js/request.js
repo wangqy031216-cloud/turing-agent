@@ -40,7 +40,7 @@
       eyebrow: "Shanghai AI Laboratory · Turing Agent",
       h1: "Request Formal Verification",
       ledeHtml:
-        "Submit a self-contained theorem or technical lemma in <strong>mathematics</strong> or <strong>theoretical computer science</strong>. For selected submissions, our team will contact you and complete the formal verification.",
+        "If you have a <strong>mathematics</strong> or <strong>theoretical computer science</strong> problem that needs verification, please submit it below. Our team will contact you and complete the formal verification.",
       noLoginTag: "No Login Required",
       noLoginTextHtml:
         "Complete the form below to send your verification request and attachments directly to <code>chenyang4@pjlab.org.cn</code>.",
@@ -115,7 +115,7 @@
       sentTagOk: "Sent Successfully",
       sentTitleOk: "Your verification request has been sent to chenyang4@pjlab.org.cn",
       sentDetailOk: function (replyTo, fileCount) {
-        var base = "Our team will reply to " + replyTo + " after reviewing your submission.";
+        var base = "Our team will contact you via " + replyTo + ".";
         return fileCount > 0 ? (base + " (" + fileCount + " file(s) attached.)") : base;
       },
       sentTagErr: "Automatic Send Failed",
@@ -155,7 +155,7 @@
 
       mailSubjectPrefix: "[Turing Agent Verification Request]",
       mailGreeting: "Dear Turing Agent Team,",
-      mailIntro: "I would like to submit the following research problem for selective Lean 4 formal verification.",
+      mailIntro: "I would like to submit the following problem for formal verification.",
       mailSec1: "1. PROBLEM NAME",
       mailSec2: "2. SUBJECT AREA",
       mailPrimary: "Primary Discipline",
@@ -177,7 +177,7 @@
       eyebrow: "上海人工智能实验室 · Turing Agent",
       h1: "申请形式化验证",
       ledeHtml:
-        "如果您有<strong>数学</strong>或<strong>理论计算机科学</strong>方面表述完整的定理或技术引理，欢迎提交给我们。选取合适的问题后，团队会与您联系并完成形式化验证。",
+        "如果您有需要验证的<strong>数学</strong>或<strong>理论计算机科学</strong>问题，可以提交给我们。团队会与您联系并完成形式化验证。",
       noLoginTag: "无需登录",
       noLoginTextHtml:
         "填写下方表单即可将验证申请与相关附件直接发送至 <code>chenyang4@pjlab.org.cn</code>。",
@@ -228,7 +228,7 @@
       f4Error: "请上传附件，或填写详细描述 / 链接。",
 
       emailLabel: "联系邮箱",
-      emailHint: "用作邮件回复地址，方便团队向您反馈评估结果。",
+      emailHint: "用作邮件回复地址，方便团队与您联系。",
       emailPlaceholder: "例如：researcher@university.edu.cn",
       emailError: "请填写有效的联系邮箱地址。",
 
@@ -252,7 +252,7 @@
       sentTagOk: "已发送",
       sentTitleOk: "您的形式化验证申请已发送至 chenyang4@pjlab.org.cn",
       sentDetailOk: function (replyTo, fileCount) {
-        var base = "团队完成评估后将通过 " + replyTo + " 与您联系。";
+        var base = "团队收到后将通过 " + replyTo + " 与您联系。";
         return fileCount > 0 ? (base + "（已随信发送 " + fileCount + " 个附件。）") : base;
       },
       sentTagErr: "自动发送未成功",
@@ -292,7 +292,7 @@
 
       mailSubjectPrefix: "[Turing Agent 形式化验证申请]",
       mailGreeting: "Turing Agent 团队您好：",
-      mailIntro: "我想提交以下问题申请 Lean 4 形式化验证：",
+      mailIntro: "我想提交以下问题申请形式化验证：",
       mailSec1: "1. 问题名称",
       mailSec2: "2. 所属领域",
       mailPrimary: "学科大类",
