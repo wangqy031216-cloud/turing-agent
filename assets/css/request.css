@@ -233,7 +233,26 @@ code {
   outline-offset: var(--dimension-ring-offset);
 }
 
-@media (max-width: 760px) {
+@media (max-width: 1120px) {
+  .brand small {
+    display: none;
+  }
+  .banner-inner {
+    gap: var(--spacing-12);
+  }
+  .nav {
+    gap: var(--spacing-2);
+  }
+  .nav a {
+    padding: var(--spacing-16) var(--spacing-6);
+  }
+  .nav a[aria-current="page"]::after {
+    left: var(--spacing-6);
+    right: var(--spacing-6);
+  }
+}
+
+@media (max-width: 840px) {
   .banner-inner {
     flex-direction: column;
     align-items: stretch;
@@ -243,17 +262,14 @@ code {
   .banner-top {
     padding-top: var(--spacing-10);
   }
-  .brand small {
-    display: none;
-  }
   .banner-end {
     justify-content: space-between;
   }
   .nav {
-    margin-inline: calc(-1 * var(--spacing-8));
+    margin-inline: calc(-1 * var(--spacing-6));
   }
   .nav a {
-    padding: var(--spacing-10) var(--spacing-8);
+    padding: var(--spacing-10) var(--spacing-6);
   }
 }
 
