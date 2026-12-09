@@ -398,6 +398,12 @@ code {
   color: var(--status-success-foreground);
 }
 
+.ink-callout[data-tone="error"] {
+  border-color: var(--error-border);
+  background: var(--error-surface);
+  color: var(--error);
+}
+
 /* Inkstone Tag */
 .ink-tag {
   display: inline-flex;
@@ -431,6 +437,12 @@ code {
   background: var(--status-warning-surface);
   color: var(--status-warning-foreground);
   border-color: var(--status-warning-border);
+}
+
+.ink-tag[data-tone="error"] {
+  background: var(--error-surface);
+  color: var(--error);
+  border-color: var(--error-border);
 }
 
 /* Compact 3-step strip inside header */
@@ -577,6 +589,11 @@ code {
 .ink-btn:focus-visible {
   outline: var(--dimension-ring-width) solid var(--ring);
   outline-offset: var(--dimension-ring-offset);
+}
+
+.ink-btn:disabled {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
 }
 
 .ink-btn[aria-pressed="true"] {
@@ -1082,6 +1099,23 @@ code {
   font-family: var(--font-mono);
   font-size: var(--font-size-xs);
   color: var(--muted-foreground);
+}
+
+/* ---------- Automatic Delivery Status Card ---------- */
+.ink-send-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  padding: var(--spacing-20) var(--spacing-24);
+  border-radius: var(--radius-xl);
+  border: var(--dimension-border-width) solid var(--status-success-border);
+  background: var(--status-success-surface);
+  color: var(--foreground);
+}
+
+.ink-send-card[data-tone="error"] {
+  border-color: var(--error-border);
+  background: var(--error-surface);
 }
 
 /* ---------- Generated Email Output Panel ---------- */

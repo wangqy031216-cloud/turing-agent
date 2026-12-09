@@ -15,13 +15,13 @@
       if (mq && mq.addEventListener) mq.addEventListener("change", syncTheme);
     })();
   </script>
-  <link rel="icon" type="image/png" href="assets/img/favicon.png?v=202612090752">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png?v=202612090833">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <link rel="stylesheet" href="assets/css/inkstone-tokens.css?v=202612090752">
-  <link rel="stylesheet" href="assets/css/request.css?v=202612090752">
+  <link rel="stylesheet" href="assets/css/inkstone-tokens.css?v=202612090833">
+  <link rel="stylesheet" href="assets/css/request.css?v=202612090833">
 </head>
 <body>
   <header class="banner" id="banner"></header>
@@ -41,7 +41,7 @@
 
       <div class="ink-callout" data-tone="info">
         <span class="ink-tag" data-tone="success" data-i18n="noLoginTag">No Login Required</span>
-        <span data-i18n-html="noLoginTextHtml">Complete the form below to generate a structured request email, then send it manually to <code>chenyang4@pjlab.org.cn</code>.</span>
+        <span data-i18n-html="noLoginTextHtml">Complete the form below to send your verification request and proof attachments directly to <code>chenyang4@pjlab.org.cn</code>.</span>
       </div>
 
       <div class="ink-steps-strip" aria-label="Verification workflow">
@@ -49,7 +49,7 @@
           <span class="ink-step-num">01</span>
           <div class="ink-step-text">
             <strong data-i18n="step1Title">Submit Problem &amp; Proof</strong>
-            <span data-i18n="step1Desc">Generate email packet &amp; attach proof files.</span>
+            <span data-i18n="step1Desc">Upload proof files &amp; submit online in one click.</span>
           </div>
         </div>
         <div class="ink-step-chip">
@@ -197,9 +197,24 @@
           <div class="ink-field-error" data-i18n="f4Error">Please upload a proof file (.doc, .docx, .pdf, .md) or enter the natural-language proof / link.</div>
         </div>
 
-        <!-- Optional Researcher Metadata -->
+        <!-- 05. Contact & Manuscript Metadata -->
         <div class="ink-optional-panel">
-          <div class="ink-label-row">
+          <div class="ink-field" id="field-email">
+            <div class="ink-label-row">
+              <label class="ink-label" for="f-email">
+                <span class="ink-field-index">05</span>
+                <span data-i18n="emailLabel">Contact Email</span>
+              </label>
+              <span class="ink-req-badge" data-i18n="requiredLabel">Required *</span>
+            </div>
+            <p class="ink-hint" data-i18n="emailHint">Used as the Reply-To address so our team can respond to your request.</p>
+            <input class="ink-input" id="f-email" name="email" type="email" required
+              data-i18n-placeholder="emailPlaceholder"
+              placeholder="e.g., researcher@university.edu">
+            <div class="ink-field-error" data-i18n="emailError">Please enter a valid contact email address.</div>
+          </div>
+
+          <div class="ink-label-row" style="padding-top:var(--spacing-4)">
             <span class="ink-label" data-i18n="optHeader">Researcher &amp; Manuscript Metadata</span>
             <span class="ink-opt-badge" data-i18n="optionalLabel">Optional</span>
           </div>
@@ -217,12 +232,18 @@
                 placeholder="e.g., https://arxiv.org/abs/... or https://github.com/...">
             </div>
           </div>
+
+          <!-- Anti-bot honeypot -->
+          <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" hidden>
         </div>
 
         <div class="ink-submit-bar">
           <div class="ink-submit-left">
-            <button type="submit" class="ink-btn ink-btn-primary" id="btn-generate" data-i18n="btnGenerate">
-              Generate Email Content
+            <button type="submit" class="ink-btn ink-btn-primary" id="btn-submit" data-i18n="btnSubmit">
+              Submit Verification Request
+            </button>
+            <button type="button" class="ink-btn" id="btn-generate" data-i18n="btnGenerate">
+              Preview / Copy Email Manually
             </button>
             <span class="ink-draft-meta" id="draft-status"></span>
           </div>
@@ -231,6 +252,21 @@
           </div>
         </div>
       </form>
+
+      <!-- ============ AUTOMATIC DELIVERY STATUS / RECEIPT ============ -->
+      <div class="ink-send-card" id="send-result-panel" hidden aria-live="polite">
+        <div class="ink-output-head">
+          <div class="ink-output-title-group">
+            <div><span class="ink-tag" id="send-result-tag" data-tone="success">Sent</span></div>
+            <h3 class="ink-output-title" id="send-result-title"></h3>
+          </div>
+          <span class="ink-draft-meta" id="send-result-id"></span>
+        </div>
+        <p class="ink-hint" id="send-result-detail"></p>
+        <div class="ink-toolbar-actions" id="send-result-actions">
+          <button type="button" class="ink-btn ink-btn-sm" id="btn-toggle-sent-copy" data-i18n="btnViewCopy">View Submitted Email Copy</button>
+        </div>
+      </div>
 
       <!-- ============ GENERATED EMAIL OUTPUT ============ -->
       <div class="ink-output-card" id="email-output-panel" hidden aria-live="polite">
@@ -297,9 +333,9 @@
 
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-  <script src="data/site.js?v=202612090752"></script>
-  <script src="data/i18n.js?v=202612090752"></script>
-  <script src="assets/js/site.js?v=202612090752"></script>
-  <script src="assets/js/request.js?v=202612090752"></script>
+  <script src="data/site.js?v=202612090833"></script>
+  <script src="data/i18n.js?v=202612090833"></script>
+  <script src="assets/js/site.js?v=202612090833"></script>
+  <script src="assets/js/request.js?v=202612090833"></script>
 </body>
 </html>

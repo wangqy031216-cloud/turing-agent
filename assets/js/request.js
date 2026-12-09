@@ -9,9 +9,11 @@
   "use strict";
 
   var RECIPIENT = "chenyang4@pjlab.org.cn";
+  var MAILER_ENDPOINT = "https://turing-agent-mailer.pages.dev/submit";
   var STORAGE_KEY = "turing_agent_verification_request_v2";
   var LANG_KEY = "turing_agent_request_lang_v1";
   var MAX_TOTAL_BYTES = 20 * 1024 * 1024; // 20 MB total attachment ceiling
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   var ALLOWED_EXTS = {
     ".pdf": { kind: "PDF", tone: "warning" },
     ".doc": { kind: "WORD", tone: "info" },
@@ -29,9 +31,9 @@
         "Submit a self-contained theorem or technical lemma in <strong>mathematics</strong> or <strong>theoretical computer science</strong>. Our team selectively reviews requests for formalization readiness and deploys Turing Agent to produce an independently checked, <code>sorry</code>-free <strong>Lean 4</strong> proof.",
       noLoginTag: "No Login Required",
       noLoginTextHtml:
-        "Complete the form below to generate a structured request email, then send it manually to <code>chenyang4@pjlab.org.cn</code>.",
+        "Complete the form below to send your verification request and proof attachments directly to <code>chenyang4@pjlab.org.cn</code>.",
       step1Title: "Submit Problem & Proof",
-      step1Desc: "Generate email packet & attach proof files.",
+      step1Desc: "Upload proof files & submit online in one click.",
       step2Title: "Selective Review & Lock",
       step2Desc: "Triage readiness & lock the Lean 4 claim.",
       step3Title: "Kernel-Verified Delivery",
@@ -84,19 +86,39 @@
         "Paste the step-by-step natural-language proof here, add notes accompanying your uploaded file(s), or provide a direct GitHub / arXiv link if the proof is too long (e.g., https://arxiv.org/abs/... — Section 4, Proof of Theorem 1.2).",
       f4Error: "Please upload a proof file (.doc, .docx, .pdf, .md) or enter the natural-language proof / link.",
 
+      emailLabel: "Contact Email",
+      emailHint: "Used as the Reply-To address so our team can respond to your request.",
+      emailPlaceholder: "e.g., researcher@university.edu",
+      emailError: "Please enter a valid contact email address.",
+
       optHeader: "Researcher & Manuscript Metadata",
       authorLabel: "Your Name & Affiliation",
       authorPlaceholder: "e.g., Jane Doe, Dept. of Computer Science, ...",
       refLabel: "Preprint or Repository URL",
       refPlaceholder: "e.g., https://arxiv.org/abs/... or https://github.com/...",
 
-      btnGenerate: "Generate Email Content",
+      btnSubmit: "Submit Verification Request",
+      btnSending: "Sending Request…",
+      btnGenerate: "Preview / Copy Email Manually",
+      btnViewCopy: "View Submitted Email Copy",
       recipientHint: "Recipient:",
       draftSaved: "Draft saved locally",
       draftRestored: "Restored saved draft",
       draftCleared: "Form cleared",
       previewHeadSuffix: " · Rendered Math Preview",
       previewEmpty: "(Type LaTeX math $...$ or \\[...\\] above to preview)",
+
+      sentTagOk: "Sent Successfully",
+      sentTitleOk: "Your verification request has been sent to chenyang4@pjlab.org.cn",
+      sentDetailOk: function (replyTo, fileCount) {
+        var base = "Our team will reply to " + replyTo + " after reviewing formalization readiness.";
+        return fileCount > 0 ? (base + " (" + fileCount + " proof file(s) attached.)") : base;
+      },
+      sentTagErr: "Automatic Send Failed",
+      sentTitleErr: "Could not reach the mail relay — manual email copy opened below",
+      sentDetailErrPrefix: "Error detail: ",
+      toastSentOk: "Verification request sent to " + RECIPIENT,
+      toastSendFail: "Automatic send failed — you can copy and send the generated email below",
 
       outReadyTag: "Email Packet Ready",
       outTitleHtml: "Send your request manually to <code>chenyang4@pjlab.org.cn</code>",
@@ -135,6 +157,7 @@
       mailPrimary: "Primary Discipline",
       mailSubfield: "Subfield",
       mailContext: "RESEARCHER & MANUSCRIPT CONTEXT",
+      mailEmail: "Contact Email",
       mailAuthor: "Researcher / Affiliation",
       mailRef: "Preprint / Repository URL",
       mailSec3: "3. PROBLEM DESCRIPTION & TARGET STATEMENT",
@@ -153,9 +176,9 @@
         "如果您有<strong>数学</strong>或<strong>理论计算机科学</strong>方面表述完整的定理或技术引理，欢迎提交给我们。团队评估后会选取合适的问题，使用 Turing Agent 完成不含 <code>sorry</code>、通过独立内核检验的 <strong>Lean 4</strong> 证明。",
       noLoginTag: "无需登录",
       noLoginTextHtml:
-        "填好下方表单后会直接生成邮件正文，复制到您的邮箱发送至 <code>chenyang4@pjlab.org.cn</code> 即可。",
+        "填写下方表单即可将验证申请与证明附件直接发送至 <code>chenyang4@pjlab.org.cn</code>。",
       step1Title: "提交题目与证明",
-      step1Desc: "填写表单生成邮件，并附上证明文件。",
+      step1Desc: "上传证明文件并在网页一键提交。",
       step2Title: "题目评估与命题确认",
       step2Desc: "评估可行性，先把目标定理写成准确的 Lean 陈述。",
       step3Title: "形式化证明与交付",
@@ -208,19 +231,39 @@
         "在此粘贴分步自然语言证明、补充上传文件的章节说明，或在证明较长时填写 GitHub / arXiv 链接及具体章节与定理编号（例如 https://arxiv.org/abs/... 第 4 节定理 1.2 的证明）。",
       f4Error: "请上传证明文件（.doc / .docx / .pdf / .md），或填写自然语言证明文本 / 链接。",
 
+      emailLabel: "联系邮箱",
+      emailHint: "用作邮件回复地址，方便团队向您反馈评估结果。",
+      emailPlaceholder: "例如：researcher@university.edu.cn",
+      emailError: "请填写有效的联系邮箱地址。",
+
       optHeader: "作者与论文信息",
       authorLabel: "姓名与单位",
       authorPlaceholder: "例如：张三，某某大学计算机系",
       refLabel: "预印本或代码库链接",
       refPlaceholder: "例如：https://arxiv.org/abs/... 或 https://github.com/...",
 
-      btnGenerate: "生成邮件内容",
+      btnSubmit: "直接提交申请",
+      btnSending: "正在发送…",
+      btnGenerate: "预览 / 手动复制邮件",
+      btnViewCopy: "查看已发送的邮件内容",
       recipientHint: "收件邮箱：",
       draftSaved: "草稿已保存在本地",
       draftRestored: "已恢复上次草稿",
       draftCleared: "已清空",
       previewHeadSuffix: " · LaTeX 公式预览",
       previewEmpty: "（在上方输入包含 $...$ 或 \\[...\\] 的内容即可预览公式）",
+
+      sentTagOk: "已发送",
+      sentTitleOk: "您的形式化验证申请已发送至 chenyang4@pjlab.org.cn",
+      sentDetailOk: function (replyTo, fileCount) {
+        var base = "团队完成评估后将通过 " + replyTo + " 与您联系。";
+        return fileCount > 0 ? (base + "（已随信发送 " + fileCount + " 个证明附件。）") : base;
+      },
+      sentTagErr: "自动发送未成功",
+      sentTitleErr: "未能连接自动发信服务，已在下方展开邮件正文供手动复制发送",
+      sentDetailErrPrefix: "错误详情：",
+      toastSentOk: "验证申请已发送至 " + RECIPIENT,
+      toastSendFail: "自动发送失败，可使用下方生成的邮件内容手动发送",
 
       outReadyTag: "邮件内容已生成",
       outTitleHtml: "请将邮件发送至 <code>chenyang4@pjlab.org.cn</code>",
@@ -259,6 +302,7 @@
       mailPrimary: "学科大类",
       mailSubfield: "细分方向",
       mailContext: "作者与论文信息",
+      mailEmail: "联系邮箱",
       mailAuthor: "申请人 / 单位",
       mailRef: "预印本 / 代码库链接",
       mailSec3: "3. 问题描述与目标定理",
@@ -466,6 +510,7 @@
         "\\[ \\mu_p(\\mathcal{F})(1-\\mu_p(\\mathcal{F})) \\le \\frac{C_0}{\\log(1 / (p(1-p) \\max_i I_i^{(p)}(\\mathcal{F})))} \\, p(1-p) I^{(p)}(\\mathcal{F}). \\]\n\n" +
         "3. Bounded-generator transition width & tail integration: Since minimal generators have size $\\le k$, Russo's formula controls $[p_{\\varepsilon}, p_{1-\\varepsilon}]$ within width $O(\\sqrt{k / (n \\log n)} + k / (n \\log n))$. Summing tail products over $0 \\le t < n$ gives the variance bound.",
       author: "Sample Researcher · Institute for Theoretical Computer Science",
+      email: "researcher@example.edu",
       reference: "https://arxiv.org/abs/2611.21299"
     },
     zh: {
@@ -484,6 +529,7 @@
         "\\[ \\mu_p(\\mathcal{F})(1-\\mu_p(\\mathcal{F})) \\le \\frac{C_0}{\\log(1 / (p(1-p) \\max_i I_i^{(p)}(\\mathcal{F})))} \\, p(1-p) I^{(p)}(\\mathcal{F}). \\]\n\n" +
         "3. 有界生成元阈值宽度与尾概率求和：利用极小生成元基数 $\\le k$ 与 Russo 公式约束临界区间 $[p_{\\varepsilon}, p_{1-\\varepsilon}]$ 宽度，对 $0 \\le t < n$ 的尾概率乘积求和即得目标方差界。",
       author: "示例研究者 · 理论计算机科学研究所",
+      email: "researcher@example.edu.cn",
       reference: "https://arxiv.org/abs/2611.21299"
     }
   };
@@ -531,8 +577,21 @@
   var titleInput = $("#f-title");
   var descInput = $("#f-description");
   var proofInput = $("#f-proof");
+  var emailInput = $("#f-email");
   var authorInput = $("#f-author");
   var refInput = $("#f-reference");
+  var websiteInput = $("#f-website");
+  var submitBtn = $("#btn-submit");
+  var generateBtn = $("#btn-generate");
+
+  var sendResultPanel = $("#send-result-panel");
+  var sendResultTag = $("#send-result-tag");
+  var sendResultTitle = $("#send-result-title");
+  var sendResultId = $("#send-result-id");
+  var sendResultDetail = $("#send-result-detail");
+  var toggleSentCopyBtn = $("#btn-toggle-sent-copy");
+  var isSending = false;
+  var lastSendOutcome = null; // { ok, replyTo, fileCount, id, errMsg }
 
   var fileInput = $("#f-proof-files");
   var uploadDragger = $("#upload-dragger");
@@ -639,6 +698,7 @@
     setPrimaryDiscipline(currentPrimary, subfieldSelect.value);
     renderFileList();
     renderDraftStatus();
+    renderSendOutcome();
     updateMathPreviews();
     if (!outputPanel.hidden) {
       refreshOutputPacket(false);
@@ -787,6 +847,7 @@
         ext: ext,
         kind: meta.kind,
         tone: meta.tone,
+        file: file,
         textContent: null
       };
       uploadedFiles.push(entry);
@@ -971,8 +1032,10 @@
       description: descInput.value.trim(),
       proof: proofInput.value.trim(),
       files: uploadedFiles.slice(),
+      email: emailInput ? emailInput.value.trim() : "",
       author: authorInput.value.trim(),
-      reference: refInput.value.trim()
+      reference: refInput.value.trim(),
+      website: websiteInput ? websiteInput.value : ""
     };
   }
 
@@ -986,6 +1049,7 @@
         title: titleInput.value,
         description: descInput.value,
         proof: proofInput.value,
+        email: emailInput ? emailInput.value : "",
         author: authorInput.value,
         reference: refInput.value
       }));
@@ -1013,6 +1077,7 @@
       titleInput.value = d.title || "";
       descInput.value = d.description || "";
       proofInput.value = d.proof || "";
+      if (emailInput) emailInput.value = d.email || "";
       authorInput.value = d.author || "";
       refInput.value = d.reference || "";
       draftState = { kind: "restored", time: "" };
@@ -1022,7 +1087,8 @@
     }
   }
 
-  [titleInput, customInput, descInput, proofInput, authorInput, refInput].forEach(function (el) {
+  [titleInput, customInput, descInput, proofInput, emailInput, authorInput, refInput].forEach(function (el) {
+    if (!el) return;
     el.addEventListener("input", function () {
       var fieldWrap = el.closest(".ink-field");
       if (fieldWrap && el.value.trim()) fieldWrap.removeAttribute("data-invalid");
@@ -1044,13 +1110,16 @@
     titleInput.value = sample.title;
     descInput.value = sample.description;
     proofInput.value = sample.proof;
+    if (emailInput) emailInput.value = sample.email || "";
     authorInput.value = sample.author;
     refInput.value = sample.reference;
     uploadErrorEl.hidden = true;
+    lastSendOutcome = null;
+    renderSendOutcome();
     $all(".ink-field[data-invalid]", form).forEach(function (f) { f.removeAttribute("data-invalid"); });
     saveDraft();
     updateMathPreviews();
-    refreshOutputPacket(true);
+    if (!outputPanel.hidden) refreshOutputPacket(false);
     showToast(T().toastSample);
   });
 
@@ -1060,11 +1129,14 @@
     titleInput.value = "";
     descInput.value = "";
     proofInput.value = "";
+    if (emailInput) emailInput.value = "";
     authorInput.value = "";
     refInput.value = "";
     uploadedFiles = [];
     fileInput.value = "";
     uploadErrorEl.hidden = true;
+    lastSendOutcome = null;
+    renderSendOutcome();
     renderFileList();
     $all(".ink-field[data-invalid]", form).forEach(function (f) { f.removeAttribute("data-invalid"); });
     outputPanel.hidden = true;
@@ -1076,12 +1148,13 @@
   });
 
   /* ---------- Validation & Email Packet Generation ---------- */
-  function validateForm() {
+  function validateForm(requireEmail) {
     var v = readFormValues();
     var firstBad = null;
 
     function check(fieldId, ok, focusEl) {
       var wrap = $(fieldId);
+      if (!wrap) return;
       if (!ok) {
         wrap.setAttribute("data-invalid", "true");
         if (!firstBad) firstBad = focusEl;
@@ -1094,6 +1167,13 @@
     check("#field-domain", !v.isCustomSubfield || v.customSubfield.length > 0, customInput);
     check("#field-description", v.description.length > 0, descInput);
     check("#field-proof", v.proof.length > 0 || v.files.length > 0, proofInput);
+    if (requireEmail) {
+      check("#field-email", EMAIL_RE.test(v.email), emailInput);
+    } else if (v.email.length > 0) {
+      check("#field-email", EMAIL_RE.test(v.email), emailInput);
+    } else if ($("#field-email")) {
+      $("#field-email").removeAttribute("data-invalid");
+    }
 
     if (firstBad) {
       firstBad.focus();
@@ -1125,11 +1205,12 @@
       "- " + d.mailSubfield + ": " + v.effectiveSubfield
     ];
 
-    if (v.author || v.reference) {
+    if (v.email || v.author || v.reference) {
       lines.push("");
       lines.push("----------------------------------------------------------------------");
       lines.push(d.mailContext);
       lines.push("----------------------------------------------------------------------");
+      if (v.email) lines.push("- " + d.mailEmail + ": " + v.email);
       if (v.author) lines.push("- " + d.mailAuthor + ": " + v.author);
       if (v.reference) lines.push("- " + d.mailRef + ": " + v.reference);
     }
@@ -1199,11 +1280,168 @@
     }
   }
 
+  function arrayBufferToBase64(buffer) {
+    var bytes = new Uint8Array(buffer);
+    var chunkSize = 32768;
+    var parts = [];
+    for (var i = 0; i < bytes.length; i += chunkSize) {
+      var sub = bytes.subarray(i, Math.min(i + chunkSize, bytes.length));
+      parts.push(String.fromCharCode.apply(null, sub));
+    }
+    return btoa(parts.join(""));
+  }
+
+  function readFileAsBase64(fileObj) {
+    if (fileObj.arrayBuffer) {
+      return fileObj.arrayBuffer().then(arrayBufferToBase64);
+    }
+    return new Promise(function (resolve, reject) {
+      var r = new FileReader();
+      r.onload = function () { resolve(arrayBufferToBase64(r.result)); };
+      r.onerror = function () { reject(new Error("Could not read local file " + fileObj.name)); };
+      r.readAsArrayBuffer(fileObj);
+    });
+  }
+
+  function renderSendOutcome() {
+    if (!sendResultPanel) return;
+    if (!lastSendOutcome) {
+      sendResultPanel.hidden = true;
+      return;
+    }
+    var d = T();
+    sendResultPanel.hidden = false;
+    if (lastSendOutcome.ok) {
+      sendResultPanel.removeAttribute("data-tone");
+      sendResultTag.setAttribute("data-tone", "success");
+      sendResultTag.textContent = d.sentTagOk;
+      sendResultTitle.textContent = d.sentTitleOk;
+      sendResultId.textContent = lastSendOutcome.id ? ("ID: " + lastSendOutcome.id) : "";
+      sendResultDetail.textContent = d.sentDetailOk(lastSendOutcome.replyTo, lastSendOutcome.fileCount);
+      if (toggleSentCopyBtn) toggleSentCopyBtn.hidden = false;
+    } else {
+      sendResultPanel.setAttribute("data-tone", "error");
+      sendResultTag.setAttribute("data-tone", "error");
+      sendResultTag.textContent = d.sentTagErr;
+      sendResultTitle.textContent = d.sentTitleErr;
+      sendResultId.textContent = "";
+      sendResultDetail.textContent = d.sentDetailErrPrefix + (lastSendOutcome.errMsg || "Network error");
+      if (toggleSentCopyBtn) toggleSentCopyBtn.hidden = true;
+    }
+  }
+
+  if (toggleSentCopyBtn) {
+    toggleSentCopyBtn.addEventListener("click", function () {
+      if (outputPanel.hidden) {
+        refreshOutputPacket(true);
+      } else {
+        outputPanel.hidden = true;
+      }
+    });
+  }
+
+  if (generateBtn) {
+    generateBtn.addEventListener("click", function () {
+      if (!validateForm(false)) return;
+      refreshOutputPacket(true);
+      showToast(T().toastGenerated);
+    });
+  }
+
+  function sendPayloadViaXhr(blob, onProgress) {
+    return new Promise(function (resolve, reject) {
+      var xhr = new XMLHttpRequest();
+      xhr.open("POST", MAILER_ENDPOINT, true);
+      xhr.setRequestHeader("Content-Type", "application/octet-stream");
+      if (xhr.upload && onProgress) {
+        xhr.upload.onprogress = function (ev) {
+          if (ev.lengthComputable && ev.total > 0) {
+            onProgress(Math.min(99, Math.round((ev.loaded / ev.total) * 100)));
+          }
+        };
+      }
+      xhr.onload = function () {
+        var resp = {};
+        try { resp = JSON.parse(xhr.responseText || "{}"); } catch (e) {}
+        if (xhr.status >= 200 && xhr.status < 300 && resp.ok) {
+          resolve(resp);
+        } else {
+          reject(new Error(resp.error || ("HTTP " + xhr.status)));
+        }
+      };
+      xhr.onerror = function () {
+        reject(new Error("Network connection failed"));
+      };
+      xhr.send(blob);
+    });
+  }
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    if (!validateForm()) return;
-    refreshOutputPacket(true);
-    showToast(T().toastGenerated);
+    if (isSending) return;
+    if (!validateForm(true)) return;
+
+    var v = readFormValues();
+    generatedState = buildEmailPacket(v);
+    var d = T();
+    isSending = true;
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = d.btnSending;
+    }
+    if (generateBtn) generateBtn.disabled = true;
+
+    Promise.all(v.files.map(function (entry) {
+      return readFileAsBase64(entry.file).then(function (b64) {
+        return { name: entry.name, size: entry.size, b64: b64 };
+      });
+    })).then(function (encodedFiles) {
+      var meta = {
+        subject: generatedState.subject,
+        text: generatedState.body,
+        replyTo: v.email,
+        website: v.website || "",
+        files: encodedFiles.map(function (ef) {
+          return { name: ef.name, size: ef.size, b64Len: ef.b64.length };
+        })
+      };
+      var blobParts = [JSON.stringify(meta) + "\n"];
+      encodedFiles.forEach(function (ef) { blobParts.push(ef.b64); });
+      var payloadBlob = new Blob(blobParts, { type: "application/octet-stream" });
+
+      return sendPayloadViaXhr(payloadBlob, function (pct) {
+        if (submitBtn) {
+          submitBtn.textContent = T().btnSending + " (" + pct + "%)";
+        }
+      });
+    }).then(function (resp) {
+      lastSendOutcome = {
+        ok: true,
+        id: resp.id || "",
+        replyTo: v.email,
+        fileCount: v.files.length
+      };
+      outputPanel.hidden = true;
+      renderSendOutcome();
+      sendResultPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      showToast(T().toastSentOk);
+    }).catch(function (err) {
+      lastSendOutcome = {
+        ok: false,
+        errMsg: (err && err.message) || "Failed to send"
+      };
+      renderSendOutcome();
+      refreshOutputPacket(false);
+      sendResultPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      showToast(T().toastSendFail);
+    }).then(function () {
+      isSending = false;
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = T().btnSubmit;
+      }
+      if (generateBtn) generateBtn.disabled = false;
+    });
   });
 
   /* ---------- Copy & Download Handlers ---------- */
