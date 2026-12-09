@@ -70,7 +70,7 @@ TA.news = {
       summary: "A one-day workshop on what changes for theoretical computer science once AI can solve research problems: mathematical agents, AI-assisted algorithm design, certificates between AI and formal verification, formal-math tooling and AI-assisted cryptanalysis. Four invited talks, two short talks and an internal discussion.",
       summary_zh: "本次研讨会为期一天，主题是“当 AI 能够解决研究级问题后，理论计算机科学会发生哪些变化”，议题涵盖数学智能体、AI 辅助算法设计、连接 AI 与形式化验证的证书机制、形式化数学工具以及 AI 辅助密码分析。全天共设四场特邀报告、两场短报告和一场内部讨论。",
       intro: "AI systems now solve research-level problems, and proof assistants such as Lean can certify the results. This workshop asked what that means for theoretical computer science in practice. Speakers from UESTC, CUHK-Shenzhen, Imperial College London and Shanghai AI Laboratory compared experiences from three directions: how the harness around a language model shapes a mathematical agent, what AI-assisted development of combinatorial algorithms can and cannot do today, and how certificates let untrusted AI proposers work with small trusted checkers. The morning had four invited talks; the afternoon had two short talks and an open internal discussion.",
-      intro_zh: "如今 AI 已经能解决不少研究级问题，而 Lean 这类证明助手又能严格检验结果的对错。这对理论计算机科学的实际研究意味着什么？来自电子科技大学、香港中文大学（深圳）、伦敦帝国理工学院和上海人工智能实验室的讲者从三个方向分享了各自的实践经验：语言模型外围的系统设计（harness）如何影响数学智能体的能力；现阶段用 AI 辅助设计组合算法能做到什么程度、还有哪些局限；以及如何借助“证书（certificate）”让不可信的 AI 提议者与小巧可信的检查器配合工作。上午为四场特邀报告，下午为两场短报告与自由讨论。",
+      intro_zh: "如今 AI 已经能解决不少研究级问题，而 Lean 这类证明助手又能严格检验结果的对错。这对理论计算机科学的实际研究意味着什么？来自电子科技大学、香港中文大学（深圳）、伦敦帝国理工学院和上海人工智能实验室的讲者从三个方向分享了各自的实践经验：语言模型外围的系统设计如何影响数学智能体的能力；现阶段用 AI 辅助设计组合算法能做到什么程度、还有哪些局限；以及如何借助“证书”让不可信的 AI 提议者与小巧可信的检查器配合工作。上午为四场特邀报告，下午为两场短报告与自由讨论。",
       poster: "assets/img/workshops/2026-10-30-poster.webp",
       photo: {
         src: "assets/img/workshops/2026-10-30-group.webp",
@@ -105,7 +105,7 @@ TA.news = {
                 affil_zh: "电子科技大学"
               }],
               abstract: "A mathematical agent combines a language model with a harness that supports sustained work on mathematical problems. Our objective is to improve mathematical problem-solving capability at a given token cost. This talk explores how that objective shapes the design space of mathematical agents. I will briefly survey existing approaches, then draw on our experience developing a mathematical agent to discuss the principles and tradeoffs behind harness design. I will present experiments examining the relationship between design choices, mathematical capability, and token cost, discuss what we have learned, and outline the questions and directions that remain open.",
-              abstract_zh: "数学智能体由语言模型和支撑其持续处理数学问题的外围系统（harness）组成。我们的目标是在给定的 token 成本下尽量提升数学解题能力。报告围绕这一目标讨论数学智能体的设计空间：先回顾现有方法，再结合我们自己开发数学智能体的经历，谈谈系统设计背后的基本取舍。报告还将展示关于不同设计选择、数学能力与 token 开销之间关系的实验，总结已有的经验教训，并列出仍未解决的开放问题。",
+              abstract_zh: "数学智能体由语言模型和支撑其持续处理数学问题的外围系统组成。我们的目标是在给定的 token 成本下尽量提升数学解题能力。报告围绕这一目标讨论数学智能体的设计空间：先回顾现有方法，再结合我们自己开发数学智能体的经历，谈谈系统设计背后的基本取舍。报告还将展示关于不同设计选择、数学能力与 token 开销之间关系的实验，总结已有的经验教训，并列出仍未解决的开放问题。",
               bios: [
                 "<strong>Chao Xu</strong> is a professor in the School of Computer Science and Engineering at UESTC and holds an NSFC Excellent Young Scientists Fund (overseas) grant. He works in theoretical computer science, especially combinatorial optimization, and has published in SODA, Mathematical Programming and SIAM Journal on Computing."
               ],
@@ -152,7 +152,7 @@ TA.news = {
                 affil_zh: "电子科技大学"
               }],
               abstract: "AI systems now solve open mathematical problems, and we trust them because Lean checks the proofs. Formal verification has long worked this way: an untrusted proposer guesses a certificate, a small trusted checker decides. Drawing on my own work on certificates for probabilistic programs, I survey how LLMs are being cast as the proposer in program-verification tasks such as generating loop invariants, producing verified code, and writing formal specifications. I also ask what failures turned out to be specific to LLM proposers. The talk aims to surface questions worth pursuing together across formal verification and AI research.",
-              abstract_zh: "AI 如今已经能解出一些开放数学问题，而我们敢相信结果，是因为有 Lean 在检验证明。形式化验证向来如此：不可信的提议者猜一个证书（certificate），再由小而可信的检查器做裁决。报告结合我在概率程序证书上的工作，回顾大语言模型如何在生成循环不变量、合成可验证代码、编写形式化规约等程序验证任务中充当提议者，并讨论大模型做提议者时特有的几类失败情形，希望借此梳理出值得形式化验证与 AI 领域共同探讨的问题。",
+              abstract_zh: "AI 如今已经能解出一些开放数学问题，而我们敢相信结果，是因为有 Lean 在检验证明。形式化验证向来如此：不可信的提议者猜一个证书，再由小而可信的检查器做裁决。报告结合我在概率程序证书上的工作，回顾大语言模型如何在生成循环不变量、合成可验证代码、编写形式化规约等程序验证任务中充当提议者，并讨论大模型做提议者时特有的几类失败情形，希望借此梳理出值得形式化验证与 AI 领域共同探讨的问题。",
               bios: [
                 "<strong>Toru Takisaka</strong> is an associate professor at UESTC. His research is on probabilistic formal verification, including martingale-based methods and termination analysis of stochastic games, published in top venues of theoretical computer science such as CAV, LICS and ACM TOPLAS. He has received support from the NSFC Excellent Young Scientists Fund."
               ],

@@ -779,9 +779,6 @@
       var absText = L(it, "abstract");
       var hasMore = absText || (biosList && biosList.length);
       var primaryTitle = isZh() && it.title_zh ? it.title_zh : it.title;
-      var secondaryTitle = isZh()
-        ? (it.title_zh && it.title !== it.title_zh ? it.title : "")
-        : (it.title_zh || "");
       var moreSummary = (biosList || []).length > 1
         ? (ui("absSpeakerPlural") || "Abstract & speakers")
         : (ui("absSpeakerSingle") || "Abstract & speaker");
@@ -789,7 +786,6 @@
         '<div class="prog-time">' + esc(it.time || "") + "</div>" +
         "<div>" +
           '<div class="prog-title">' + esc(primaryTitle) + "</div>" +
-          (secondaryTitle ? '<div class="prog-zh">' + esc(secondaryTitle) + "</div>" : "") +
           (it.speakers ? '<div class="prog-spk">' + speakerLine(it.speakers) + "</div>" : "") +
           (hasMore ? '<details class="prog-more"><summary>' + esc(moreSummary) + "</summary>" +
             (absText ? '<p class="prog-abs">' + esc(absText) + "</p>" : "") +
@@ -828,16 +824,12 @@
       var sumHtml = L(s, "summary");
       var spkText = L(s, "speakers");
       var primaryTitle = isZh() && s.title_zh ? s.title_zh : s.title;
-      var secondaryTitle = isZh()
-        ? (s.title_zh && s.title !== s.title_zh ? s.title : "")
-        : (s.title_zh || "");
       return '<div class="row"' + (s.id ? ' id="' + esc(s.id) + '"' : "") + ">" +
         '<div class="when">' + (typeText ? '<span class="tag warm news-type">' + esc(typeText) + "</span>" : "") + esc(s.date || "") +
           (timeText ? "<br>" + esc(timeText) : "") + (placeText ? "<br>" + esc(placeText) : "") + "</div>" +
         "<div>" +
           (seriesText ? '<div class="ws-series">' + esc(seriesText) + "</div>" : "") +
           "<h3>" + esc(primaryTitle) + "</h3>" +
-          (secondaryTitle ? '<div class="prog-zh" style="margin-top:2px">' + esc(secondaryTitle) + "</div>" : "") +
           (sumHtml ? "<p>" + sumHtml + "</p>" : "") +
           (spkText ? '<div class="who">' + esc(spkText) + "</div>" : "") +
           (s.links && s.links.length ? '<div class="links">' + s.links.map(function (l) { return "<a " + linkAttrs(l.href) + ">" + esc(L(l, "label") || l.label) + "</a>"; }).join("") + "</div>" : "") +
@@ -903,9 +895,6 @@
       }).join(", ");
 
       var primaryName = (useZh && m.name_zh) ? m.name_zh : m.name;
-      var secondaryName = useZh
-        ? (m.name_zh ? m.name : "")
-        : (m.name_zh || "");
 
       return '<article class="person">' +
         '<div class="person-portrait">' +
@@ -914,7 +903,6 @@
         "</div>" +
         '<h3 class="person-name">' + esc(primaryName) +
           (refs.length ? '<sup class="person-refs">' + links + "</sup>" : "") + "</h3>" +
-        (secondaryName ? '<div class="person-zh"' + (useZh ? "" : ' lang="zh"') + ">" + esc(secondaryName) + "</div>" : "") +
       "</article>";
     }
 

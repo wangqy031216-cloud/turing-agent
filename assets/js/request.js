@@ -171,14 +171,14 @@
 
       f1Label: "问题名称",
       f1Hint: "拟验证的定理、引理或算法归约结论的名称。",
-      f1Placeholder: "例如：Uniform Influence Bound for r-Uniform Hypergraph Properties (Theorem 1.2)",
+      f1Placeholder: "例如：r-一致超图性质的一致影响力上界（定理 1.2）",
       f1Error: "请填写问题或定理名称。",
 
       f2Label: "所属领域",
       f2Hint: "先选学科大类，再选最接近的细分方向。",
-      mathName: "数学 (Mathematics)",
+      mathName: "数学",
       mathDesc: "细分方向参考 Annals、Inventiones、Forum of Mathematics 与 AMS MSC2020。",
-      csName: "计算机 (Computer Science)",
+      csName: "计算机科学",
       csDesc: "细分方向参考 STOC、FOCS、SODA、CCC、LICS 与 CRYPTO 等会议。",
       selectedPill: "已选",
       selectPill: "选择",
@@ -205,7 +205,7 @@
       oversizeErrorPrefix: "已跳过超出 20 MB 总上限的文件：",
       sizeSummaryLabel: "已选证明文件",
       f4Placeholder:
-        "在此粘贴分步自然语言证明、补充上传文件的章节说明，或在证明较长时填写 GitHub / arXiv 链接及章节定理编号（例如 https://arxiv.org/abs/... — Section 4, Proof of Theorem 1.2）。",
+        "在此粘贴分步自然语言证明、补充上传文件的章节说明，或在证明较长时填写 GitHub / arXiv 链接及具体章节与定理编号（例如 https://arxiv.org/abs/... 第 4 节定理 1.2 的证明）。",
       f4Error: "请上传证明文件（.doc / .docx / .pdf / .md），或填写自然语言证明文本 / 链接。",
 
       optHeader: "作者与论文信息",
@@ -254,15 +254,15 @@
       mailSubjectPrefix: "[Turing Agent 形式化验证申请]",
       mailGreeting: "Turing Agent 团队您好：",
       mailIntro: "我想提交以下问题申请 Lean 4 形式化验证：",
-      mailSec1: "1. 问题名称 (PROBLEM NAME)",
-      mailSec2: "2. 所属领域 (SUBJECT AREA)",
+      mailSec1: "1. 问题名称",
+      mailSec2: "2. 所属领域",
       mailPrimary: "学科大类",
       mailSubfield: "细分方向",
-      mailContext: "作者与论文信息 (RESEARCHER & MANUSCRIPT CONTEXT)",
+      mailContext: "作者与论文信息",
       mailAuthor: "申请人 / 单位",
       mailRef: "预印本 / 代码库链接",
-      mailSec3: "3. 问题描述与目标定理 (PROBLEM DESCRIPTION)",
-      mailSec4: "4. 自然语言证明 (NATURAL-LANGUAGE PROOF)",
+      mailSec3: "3. 问题描述与目标定理",
+      mailSec4: "4. 自然语言证明",
       mailAttachedFiles: "随信附上的证明文件（请查收邮件附件）：",
       mailProofNotes: "证明正文 / 说明：",
       mailSeeAttachments: "（完整证明见上方列出的邮件附件。）",
@@ -276,77 +276,77 @@
       {
         value: "Combinatorics & Discrete Mathematics",
         en: "Combinatorics & Discrete Mathematics",
-        zh: "组合与离散数学 (Combinatorics & Discrete Mathematics)",
+        zh: "组合与离散数学",
         scopeEn: "Extremal, probabilistic, algebraic & enumerative combinatorics, graph theory · Combinatorica, JCTB, Forum Math. Sigma, MSC 05",
         scopeZh: "极值、概率、代数与计数组合，图论 · Combinatorica, JCTB, Forum Math. Sigma, MSC 05"
       },
       {
         value: "Logic & Foundations",
         en: "Logic & Foundations",
-        zh: "数理逻辑与数学基础 (Logic & Foundations)",
+        zh: "数理逻辑与数学基础",
         scopeEn: "Model theory, proof theory, set theory, computability & constructive mathematics · JSL, APAL, Annals, MSC 03",
         scopeZh: "模型论、证明论、集合论、可计算性与构造性数学 · JSL, APAL, Annals, MSC 03"
       },
       {
         value: "Algebra, Group & Representation Theory",
         en: "Algebra, Group & Representation Theory",
-        zh: "代数、群论与表示论 (Algebra, Group & Representation Theory)",
+        zh: "代数、群论与表示论",
         scopeEn: "Commutative & noncommutative algebra, rings, group theory, Lie & representation theory · Inventiones, J. Algebra, MSC 12–20",
         scopeZh: "交换与非交换代数、环论、群论、李理论与表示论 · Inventiones, J. Algebra, MSC 12–20"
       },
       {
         value: "Number Theory",
         en: "Number Theory",
-        zh: "数论 (Number Theory)",
+        zh: "数论",
         scopeEn: "Algebraic, analytic, arithmetic & Diophantine number theory, automorphic forms · Annals, Algebra & Number Theory, MSC 11",
         scopeZh: "代数数论、解析数论、算术几何与丢番图逼近 · Annals, Algebra & Number Theory, MSC 11"
       },
       {
         value: "Probability Theory & Stochastic Processes",
         en: "Probability Theory & Stochastic Processes",
-        zh: "概率论与随机过程 (Probability Theory & Stochastic Processes)",
+        zh: "概率论与随机过程",
         scopeEn: "High-dimensional probability, concentration, random matrices, Markov chains · Ann. Probab., PTRF, MSC 60",
         scopeZh: "高维概率、测度集中、随机矩阵、马尔可夫链与渗流 · Ann. Probab., PTRF, MSC 60"
       },
       {
         value: "Real, Complex & Harmonic Analysis",
         en: "Real, Complex & Harmonic Analysis",
-        zh: "实分析、复分析与调和分析 (Real, Complex & Harmonic Analysis)",
+        zh: "实分析、复分析与调和分析",
         scopeEn: "Fourier & harmonic analysis, functional analysis, operator algebras, measure theory · Acta Math., Duke Math. J., JFA, MSC 28–47",
         scopeZh: "傅里叶与调和分析、泛函分析、算子代数与测度论 · Acta Math., Duke Math. J., JFA, MSC 28–47"
       },
       {
         value: "Algebraic & Complex Geometry",
         en: "Algebraic & Complex Geometry",
-        zh: "代数几何与复几何 (Algebraic & Complex Geometry)",
+        zh: "代数几何与复几何",
         scopeEn: "Schemes, varieties, moduli, Hodge theory, birational & complex geometry · Inventiones, J. Algebraic Geom., MSC 14 / 32",
         scopeZh: "概形、代数簇、模空间、Hodge 理论与双有理几何 · Inventiones, J. Algebraic Geom., MSC 14 / 32"
       },
       {
         value: "Differential Geometry & Geometric Analysis",
         en: "Differential Geometry & Geometric Analysis",
-        zh: "微分几何与几何分析 (Differential Geometry & Geometric Analysis)",
+        zh: "微分几何与几何分析",
         scopeEn: "Riemannian & symplectic geometry, curvature flows, minimal surfaces · J. Differential Geom., Geom. Topol., MSC 53 / 58",
         scopeZh: "黎曼与辛几何、曲率流、极小曲面与几何测度论 · J. Differential Geom., Geom. Topol., MSC 53 / 58"
       },
       {
         value: "Topology",
         en: "Topology",
-        zh: "拓扑学 (Topology)",
+        zh: "拓扑学",
         scopeEn: "Algebraic, geometric & low-dimensional topology, homotopy & category theory · Geom. Topol., Algebr. Geom. Topol., MSC 55 / 57",
         scopeZh: "代数拓扑、几何与低维拓扑、同伦论与范畴论 · Geom. Topol., Algebr. Geom. Topol., MSC 55 / 57"
       },
       {
         value: "Partial Differential Equations & Dynamical Systems",
         en: "Partial Differential Equations & Dynamical Systems",
-        zh: "偏微分方程与动力系统 (PDEs & Dynamical Systems)",
+        zh: "偏微分方程与动力系统",
         scopeEn: "Elliptic, parabolic & dispersive PDEs, ergodic theory, dynamical systems · CPAM, Arch. Ration. Mech. Anal., MSC 35 / 37",
         scopeZh: "椭圆、抛物与色散偏微分方程，遍历论与动力系统 · CPAM, Arch. Ration. Mech. Anal., MSC 35 / 37"
       },
       {
         value: "Optimization, Numerical & Applied Mathematics",
         en: "Optimization, Numerical & Applied Mathematics",
-        zh: "最优化、计算与应用数学 (Optimization, Numerical & Applied Math)",
+        zh: "最优化、计算与应用数学",
         scopeEn: "Convex & continuous optimization, numerical linear algebra, mathematical physics · SIOPT, SINUM, CMP, MSC 49 / 65 / 90",
         scopeZh: "凸优化与连续优化、数值线性代数、数学物理 · SIOPT, SINUM, CMP, MSC 49 / 65 / 90"
       },
@@ -363,77 +363,77 @@
       {
         value: "Algorithms & Data Structures",
         en: "Algorithms & Data Structures",
-        zh: "算法设计与数据结构 (Algorithms & Data Structures)",
+        zh: "算法设计与数据结构",
         scopeEn: "Graph, approximation, online, parameterized, streaming & sublinear algorithms, data structures · STOC, FOCS, SODA, ICALP, ESA",
         scopeZh: "图算法、近似、在线、参数化、流式与亚线性算法及数据结构 · STOC, FOCS, SODA, ICALP, ESA"
       },
       {
         value: "Computational Complexity Theory",
         en: "Computational Complexity Theory",
-        zh: "计算复杂性理论 (Computational Complexity Theory)",
+        zh: "计算复杂性理论",
         scopeEn: "Circuit, algebraic, communication, proof & fine-grained complexity, hardness of approximation · CCC, STOC, FOCS, ITCS",
         scopeZh: "电路、代数、通信、证明与细粒度复杂性，近似困难性 · CCC, STOC, FOCS, ITCS"
       },
       {
         value: "Cryptography, Coding & Information Theory",
         en: "Cryptography, Coding & Information Theory",
-        zh: "密码学、编码与信息论 (Cryptography, Coding & Information Theory)",
+        zh: "密码学、编码与信息论",
         scopeEn: "Lattice & code-based cryptography, zero-knowledge proofs, error-correcting codes, information theory · CRYPTO, EUROCRYPT, TCC, ISIT",
         scopeZh: "格密码与基于编码的密码学、零知识证明、纠错码与信息论 · CRYPTO, EUROCRYPT, TCC, ISIT"
       },
       {
         value: "Randomness, Pseudorandomness & Probabilistic Methods",
         en: "Randomness, Pseudorandomness & Probabilistic Methods",
-        zh: "随机性、伪随机与概率方法 (Randomness & Probabilistic Methods)",
+        zh: "随机性、伪随机与概率方法",
         scopeEn: "Derandomization, expanders, Boolean Fourier analysis, random CSPs, Markov chain mixing · RANDOM, STOC, FOCS, SODA",
         scopeZh: "去随机化、扩展图、布尔傅里叶分析、随机约束满足与马尔可夫链混合 · RANDOM, STOC, FOCS, SODA"
       },
       {
         value: "Logic, Semantics & Formal Verification",
         en: "Logic, Semantics & Formal Verification",
-        zh: "计算机逻辑、程序语义与形式化验证 (Logic, Semantics & Verification)",
+        zh: "计算机逻辑、程序语义与形式化验证",
         scopeEn: "Type theory, program logics, automata, finite model theory, model checking & theorem proving · LICS, POPL, CAV, ITP, CPP",
         scopeZh: "类型论、程序逻辑、自动机、有限模型论、模型检测与定理证明 · LICS, POPL, CAV, ITP, CPP"
       },
       {
         value: "Combinatorial Optimization & Mathematical Programming",
         en: "Combinatorial Optimization & Mathematical Programming",
-        zh: "组合优化与数学规划 (Combinatorial Optimization)",
+        zh: "组合优化与数学规划",
         scopeEn: "LP/SDP hierarchies, polyhedral combinatorics, matroids, submodular & network optimization · IPCO, SODA, STOC, FOCS",
         scopeZh: "LP/SDP 松弛层次、多面体组合、拟阵、次模优化与网络流 · IPCO, SODA, STOC, FOCS"
       },
       {
         value: "Quantum Computation & Quantum Information",
         en: "Quantum Computation & Quantum Information",
-        zh: "量子计算与量子信息理论 (Quantum Computation & Information)",
+        zh: "量子计算与量子信息理论",
         scopeEn: "Quantum algorithms, quantum query/communication complexity, quantum error correction & cryptography · QIP, TQC, STOC, FOCS",
         scopeZh: "量子算法、量子查询与通信复杂性、量子纠错与量子密码 · QIP, TQC, STOC, FOCS"
       },
       {
         value: "Learning Theory & Algorithmic Foundations of AI",
         en: "Learning Theory & Algorithmic Foundations of AI",
-        zh: "学习理论与人工智能算法基础 (Learning Theory)",
+        zh: "学习理论与人工智能算法基础",
         scopeEn: "Statistical & PAC learning, online learning, bandits, high-dimensional algorithmic statistics · COLT, ALT, STOC, FOCS",
         scopeZh: "统计与 PAC 学习、在线学习、多臂老虎机与高维算法统计 · COLT, ALT, STOC, FOCS"
       },
       {
         value: "Algorithmic Game Theory & Economics",
         en: "Algorithmic Game Theory & Economics",
-        zh: "算法博弈论与计算经济学 (Algorithmic Game Theory)",
+        zh: "算法博弈论与计算经济学",
         scopeEn: "Mechanism design, equilibrium complexity, social choice, auctions & market algorithms · EC, WINE, STOC, FOCS",
         scopeZh: "机制设计、均衡计算复杂性、社会选择、拍卖与市场算法 · EC, WINE, STOC, FOCS"
       },
       {
         value: "Computational Geometry & Computer Algebra",
         en: "Computational Geometry & Computer Algebra",
-        zh: "计算几何与计算机代数 (Computational Geometry & Computer Algebra)",
+        zh: "计算几何与计算机代数",
         scopeEn: "Discrete & computational geometry, computational topology, symbolic & algebraic algorithms · SoCG, ISSAC, SODA",
         scopeZh: "离散与计算几何、计算拓扑、符号计算与计算机代数算法 · SoCG, ISSAC, SODA"
       },
       {
         value: "Distributed, Parallel & Concurrent Computing",
         en: "Distributed, Parallel & Concurrent Computing",
-        zh: "分布式、并行与并发计算理论 (Distributed & Parallel Computing)",
+        zh: "分布式、并行与并发计算理论",
         scopeEn: "Consensus, fault tolerance, local/distributed graph algorithms, concurrent data structures · PODC, DISC, SPAA",
         scopeZh: "共识协议、容错计算、局部与分布式图算法、并发数据结构 · PODC, DISC, SPAA"
       },

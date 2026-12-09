@@ -109,7 +109,7 @@ TA.formalizations = {
       definition_zh: String.raw`给定素数 $p$、变量个数 $n$ 与公式规模上界 $s$，构造矩阵组 $(T_1,\ldots,T_n)\in\operatorname{Mat}_d(\mathbb F_p)^n$，使得对任意特征为 $p$ 的域 $F$ 以及 $F$ 上任意由规模不超过 $s$ 的无除法非交换算术公式计算的非零多项式 $f$，都有
 \[ f(T_1,\ldots,T_n)\neq 0. \]`,
       note: String.raw`The full positive-characteristic result requires a deterministic construction over $\mathbb F_p$ with $d=O(n^3s^6)$ in polynomial bit time, and extends to acyclic algebraic branching programs. The formalization examined here targets the corresponding <strong>characteristic-zero</strong> result, which uses an explicit rational matrix construction valid for every characteristic-zero coefficient field.`,
-      note_zh: String.raw`完整的正特征结果要求在多项式比特时间内于 $\mathbb F_p$ 上给出 $d=O(n^3s^6)$ 的确定性构造，并推广到无环代数分支程序。这里考察的形式化任务针对上游对应的<strong>零特征（characteristic-zero）</strong>结论，即用一组显式有理矩阵同时覆盖所有特征为零的系数域。`,
+      note_zh: String.raw`完整的正特征结果要求在多项式比特时间内于 $\mathbb F_p$ 上给出 $d=O(n^3s^6)$ 的确定性构造，并推广到无环代数分支程序。这里考察的形式化任务针对上游对应的<strong>零特征</strong>结论，即用一组显式有理矩阵同时覆盖所有特征为零的系数域。`,
       theorem: String.raw`For any positive integers $n,s$ there is an explicitly constructed tuple of rational matrices $(T_1,\ldots,T_n)\in\operatorname{Mat}_d(\mathbb Q)^n$, where $d=1$ if $n=s=1$ and $d=2ns^2$ otherwise, such that for every field $F$ of characteristic zero and every nonzero polynomial $f$ computed by a division-free noncommutative arithmetic formula of size at most $s$ over $F$,
 \[ f(T_1,\ldots,T_n)\neq 0. \]`,
       theorem_zh: String.raw`对任意正整数 $n,s$，存在显式构造的有理矩阵组 $(T_1,\ldots,T_n)\in\operatorname{Mat}_d(\mathbb Q)^n$（当 $n=s=1$ 时 $d=1$，否则 $d=2ns^2$），使得对任意特征为零的域 $F$ 及 $F$ 上任意由规模不超过 $s$ 的无除法非交换算术公式计算的非零多项式 $f$，都有
