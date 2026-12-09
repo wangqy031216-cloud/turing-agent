@@ -28,7 +28,7 @@ window.TA = window.TA || {};
 
 TA.news = {
   intro: "Updates from the Turing Agent team: workshops, results, releases and talks. Programs, abstracts, slides and photos are kept with each item.",
-  intro_zh: "Turing Agent 团队的研究进展、发布、研讨会与学术报告；活动条目附有日程、摘要和现场照片。",
+  intro_zh: "记录 Turing Agent 团队的系统发布、研究成果、学术研讨会与报告动态。研讨会条目附有完整日程、报告摘要与现场照片。",
   items: [
     {
       id: "turing-agent-release",
@@ -36,13 +36,13 @@ TA.news = {
       type_zh: "发布",
       date: "2026-11-16",
       title: "Introducing Turing Agent",
-      title_zh: "Turing Agent 发布",
+      title_zh: "Turing Agent 正式发布",
       homeTitle: "Turing Agent released",
       homeTitle_zh: "Turing Agent 发布",
       homeSummary: "An agent harness that turns mathematical research claims into kernel-checked Lean proofs.",
-      homeSummary_zh: "将论文中的数学命题转化为通过 Lean 内核检验的形式化证明。",
+      homeSummary_zh: "发布面向数学研究的形式化验证智能体，支持从论文命题自动构建经 Lean 内核检验的完整证明。",
       summary: "We release Turing Agent, an agent harness that takes a paper's claim to a kernel-checked Lean proof.",
-      summary_zh: "我们发布了 Turing Agent，一套把论文中的数学命题转化为 Lean 内核验证证明的智能体系统。",
+      summary_zh: "我们发布了 Turing Agent，一套能够将研究论文中的数学命题转化为经 Lean 内核检验的形式化证明的智能体系统。",
       links: [
         { label: "Paper (PDF) ↗", label_zh: "论文 (PDF) ↗", href: "https://arxiv.org/pdf/2611.21299" },
         { label: "About the harness →", label_zh: "系统架构说明 →", href: "harness.html" }
@@ -59,18 +59,18 @@ TA.news = {
       series_zh: "浦江科学社区 · 星河研讨会",
       title: "AI4TCS Workshop — After AI Can Solve Problems: Toward TCS 2.0",
       homeTitle: "AI4TCS Workshop held",
-      homeTitle_zh: "AI4TCS 研讨会",
+      homeTitle_zh: "举办 AI4TCS 学术研讨会",
       homeSummary: "A workshop on mathematical agents, AI-assisted algorithms and formal verification.",
-      homeSummary_zh: "围绕数学智能体、AI 辅助算法设计与形式化验证的一天研讨。",
+      homeSummary_zh: "聚焦数学智能体、AI 辅助算法设计与形式化验证的专题研讨会。",
       title_zh: "AI4TCS 研讨会：当 AI 会解题之后，走向 TCS 2.0",
       subtitle: "AI for Theoretical Computer Science: From Problem Solving to New Frontiers · Algorithms, Complexity, Verification and Beyond",
-      subtitle_zh: "面向理论计算机科学的 AI：从解题走向新问题 · 算法、复杂性、形式化验证及更多",
+      subtitle_zh: "理论计算机科学中的 AI：从解题走向新方向 · 算法、复杂性、形式化验证及更多",
       speakers: "Chao Xu · Yi Zhou · Yiping Liu · Toru Takisaka · Shen Jiachen · Hao Yan",
       speakers_zh: "许超 · 周毅 · 刘一平 · Toru Takisaka · 沈嘉辰 · 严浩",
       summary: "A one-day workshop on what changes for theoretical computer science once AI can solve research problems: mathematical agents, AI-assisted algorithm design, certificates between AI and formal verification, formal-math tooling and AI-assisted cryptanalysis. Four invited talks, two short talks and an internal discussion.",
-      summary_zh: "围绕“AI 能够解决研究问题之后，理论计算机科学会发生什么变化”展开的一天研讨：涉及数学智能体、AI 辅助算法设计、AI 与形式化验证之间的证书接口、形式化数学工具，以及 AI 辅助密码分析。上午四场特邀报告，下午两场短报告与内部讨论。",
+      summary_zh: "本次研讨会为期一天，主题是“当 AI 能够解决研究级问题后，理论计算机科学会发生哪些变化”，议题涵盖数学智能体、AI 辅助算法设计、连接 AI 与形式化验证的证书机制、形式化数学工具以及 AI 辅助密码分析。全天共设四场特邀报告、两场短报告和一场内部讨论。",
       intro: "AI systems now solve research-level problems, and proof assistants such as Lean can certify the results. This workshop asked what that means for theoretical computer science in practice. Speakers from UESTC, CUHK-Shenzhen, Imperial College London and Shanghai AI Laboratory compared experiences from three directions: how the harness around a language model shapes a mathematical agent, what AI-assisted development of combinatorial algorithms can and cannot do today, and how certificates let untrusted AI proposers work with small trusted checkers. The morning had four invited talks; the afternoon had two short talks and an open internal discussion.",
-      intro_zh: "如今 AI 已经能解决不少研究级问题，而 Lean 这类证明助手又能检验结果的正确性。这对理论计算机科学的日常研究到底意味着什么？来自电子科技大学、香港中文大学（深圳）、伦敦帝国理工学院和上海人工智能实验室的讲者从三个角度交流了各自的实践：语言模型外层的系统设计（harness）如何影响数学智能体的表现；用 AI 辅助开发组合算法在当下能做到哪一步、还卡在哪里；以及如何用“证书”把不可信的 AI 提议者与小而可信的检查器连接起来。上午为四场特邀报告，下午为两场短报告和自由讨论。",
+      intro_zh: "如今 AI 已经能解决不少研究级问题，而 Lean 这类证明助手又能严格检验结果的对错。这对理论计算机科学的实际研究意味着什么？来自电子科技大学、香港中文大学（深圳）、伦敦帝国理工学院和上海人工智能实验室的讲者从三个方向分享了各自的实践经验：语言模型外围的系统设计（harness）如何影响数学智能体的能力；现阶段用 AI 辅助设计组合算法能做到什么程度、还有哪些局限；以及如何借助“证书（certificate）”让不可信的 AI 提议者与小巧可信的检查器配合工作。上午为四场特邀报告，下午为两场短报告与自由讨论。",
       poster: "assets/img/workshops/2026-10-30-poster.webp",
       photo: {
         src: "assets/img/workshops/2026-10-30-group.webp",

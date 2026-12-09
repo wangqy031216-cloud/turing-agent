@@ -479,7 +479,7 @@
         "证明：若每个极小生成元 $A \\in \\mathcal{F}_{\\min}$ 满足 $|A| \\le k$，则存在与 $n, k, \\mathcal{F}, G$ 无关的绝对常数 $C > 0$，使得\n" +
         "\\[ \\operatorname{Var}(\\tau(\\mathcal{F})) \\le \\frac{C k}{\\log n} \\, \\mathbb{E}[\\tau(\\mathcal{F})]\\,\\Bigl(1 - \\frac{\\mathbb{E}[\\tau(\\mathcal{F})]}{n}\\Bigr) + k^2. \\]",
       proof:
-        "1. 乘积测度单调耦合：对 $p = t/n$，通过对 $X \\sim \\mu_p$ 的基数 $|X| = m$ 作条件化，将无放回分布 $\\mathbb{P}[\\tau(\\mathcal{F}) \\le t] = \\mu_{=t}(\\mathcal{F})$ 与 $p$-偏置乘积测度 $\\mu_p(\\mathcal{F})$ 建立耦合，利用二项分布集中性与 $m \\mapsto \\mu_{=m}(\\mathcal{F})$ 的单调性控制窗口 $O(\\sqrt{t(1-t/n)\\log n})$ 外的偏差。\n\n" +
+        "1. 乘积测度单调耦合：对 $p = t/n$，通过对 $X \\sim \\mu_p$ 的元素个数 $|X| = m$ 取条件，将无放回分布 $\\mathbb{P}[\\tau(\\mathcal{F}) \\le t] = \\mu_{=t}(\\mathcal{F})$ 与 $p$-偏置乘积测度 $\\mu_p(\\mathcal{F})$ 建立耦合，利用二项分布集中性与 $m \\mapsto \\mu_{=m}(\\mathcal{F})$ 的单调性控制窗口 $O(\\sqrt{t(1-t/n)\\log n})$ 外的偏差。\n\n" +
         "2. 传递对称性与 Talagrand 影响力不等式：在 $\\mu_p$ 下由 $G$-不变性得各坐标影响力相等 $I_i^{(p)}(\\mathcal{F}) = I^{(p)}(\\mathcal{F})/n$，代入 Talagrand 不等式得\n" +
         "\\[ \\mu_p(\\mathcal{F})(1-\\mu_p(\\mathcal{F})) \\le \\frac{C_0}{\\log(1 / (p(1-p) \\max_i I_i^{(p)}(\\mathcal{F})))} \\, p(1-p) I^{(p)}(\\mathcal{F}). \\]\n\n" +
         "3. 有界生成元阈值宽度与尾概率求和：利用极小生成元基数 $\\le k$ 与 Russo 公式约束临界区间 $[p_{\\varepsilon}, p_{1-\\varepsilon}]$ 宽度，对 $0 \\le t < n$ 的尾概率乘积求和即得目标方差界。",

@@ -49,7 +49,7 @@ TA.formalizations = {
       stats: [
         { k: "Proof DAG", k_zh: "证明 DAG", v: "40 / 40 proved", v_zh: "40 / 40 已证" },
         { k: "Lean 4 scale", k_zh: "Lean 4 规模", v: "59,862 lines", v_zh: "59,862 行" },
-        { k: "Lean probes", k_zh: "Lean 调用", v: "435", v_zh: "435 次" },
+        { k: "Lean probes", k_zh: "Lean 编译检查", v: "435", v_zh: "435 次" },
         { k: "Kernel check", k_zh: "内核检验", v: "passed", v_zh: "通过" }
       ],
       intro: String.raw`Quasi-Cyclic Syndrome Decoding (QCSD) over the binary circulant quotient ring $R_n = \mathbb F_2[X]/(X^n - 1)$ underpins code-based post-quantum cryptography (including BIKE and HQC). Establishing fine-grained conditional upper bounds for general binary QCSD — without assuming primality or oddness of the block length $n$, invertibility of $h$, or random instances — requires reducing cyclic polynomial arithmetic and Hamming-weight constraints to bounded-degree Boolean tensor-network contraction and compiling the entire reduction down to explicit Turing machines.`,
@@ -73,8 +73,8 @@ TA.formalizations = {
         String.raw`<strong>锁定主命题与张量缩并接口。</strong>定理形式化阶段写出 <code>QCSD_main</code> 与 <code>QCSD_TC10</code>，在锁定根目标前逐一核查了量词顺序、多重图度数约定（重边分别计入顶点度数）以及线性开销的一元/二元实例编码。`,
         String.raw`<strong>特征 2 商环上的双层基-3 DFT。</strong>由于 $\mathbb F_2$ 中没有奇数次单位根，且商环 $A = \mathbb F_2[Y]/(Y^{2J} + Y^J + 1)$ 不是整环，证明取 $3$ 的幂参数 $J^2 \ge n$、$L = L_1 L_2 \mid 3J$，在 $A$ 中构造 $\omega = Y^{3J/L}$，直接于非整环 $A$ 上证出特征和正交性 $\sum_{j &lt; L} \omega^{qj} = 0$（$0 &lt; q &lt; L$）与精确 DFT 逆变换，并把无进位分块卷积对应到显式布尔电路。`,
         String.raw`<strong>19 模块布尔张量网络与填充不变性。</strong>将双层循环卷积网络与平衡二叉树行波进位计重网络拼成显式张量网络 $N_{\mathrm{exact}}, N_{\mathrm{sep}}, N_{\mathrm{le}}$，证出线性边数界 $2n \le S \le 420n$、亚线性度数界 $\Delta \le 63 S^{3/4}$、解集计数双射，以及添加孤立顶点 <code>padNet W N</code> 后的缩并值不变性。`,
-        String.raw`<strong>寄存器机编码器与一致图灵机编译器。</strong>为证明算法的一致可计算性（而非仅给出非一致电路族），用含 6 种基本指令的寄存器机程序（<code>RMProg</code>）解析输入并流式输出 <code>QCSD_encodeNet2 (padNet W N)</code> 的 14 类边族与 19 类门电路描述，再以对数寄存器位宽将其编译为单带图灵机 <code>QCSD_DetTM</code>。`,
-        String.raw`<strong>2n 比特前缀固定见证恢复与公理检查。</strong>图灵机主循环通过至多 $2n + 1$ 次自适应前缀扩展调用缩并子程序，在总解数非零时逐位恢复满足条件的 $(e_0, e_1)$，仅依赖 Lean 标准公理 <code>[propext, Classical.choice, Quot.sound]</code> 完成 $2^{O(n/\sqrt{\log n})}$ 时间与 $\operatorname{poly}(n)$ 空间上界证明。`
+        String.raw`<strong>寄存器机编码器与一致图灵机编译器。</strong>为证明算法的一致可计算性（而非仅给出非一致电路族），用含 6 种基本指令的寄存器机程序（<code>RMProg</code>）解析输入并流式输出 <code>QCSD_encodeNet2 (padNet W N)</code> 的 14 类边族与 19 类门电路描述，寄存器位宽仅取对数级别，并统一编译为单带图灵机 <code>QCSD_DetTM</code>。`,
+        String.raw`<strong>逐位固定前缀恢复误差解与公理检查。</strong>图灵机主循环通过至多 $2n + 1$ 次自适应前缀扩展调用缩并子程序，在总解数非零时逐位恢复满足条件的 $(e_0, e_1)$，仅依赖 Lean 标准公理 <code>[propext, Classical.choice, Quot.sound]</code> 完成 $2^{O(n/\sqrt{\log n})}$ 时间与 $\operatorname{poly}(n)$ 空间上界证明。`
       ],
       links: [
         { label: "Paper & problem (AI45Lab/Cryptography) ↗", label_zh: "原论文与题目 (AI45Lab/Cryptography) ↗", href: "https://github.com/AI45Lab/Cryptography" },
@@ -98,7 +98,7 @@ TA.formalizations = {
       summary_zh: "为非交换算术公式的多项式恒等式测试构造统一的确定性矩阵命中集。",
       stats: [
         { k: "Proof DAG", k_zh: "证明 DAG", v: "9 nodes", v_zh: "9 个节点" },
-        { k: "Lean probes", k_zh: "Lean 调用", v: "60", v_zh: "60 次" },
+        { k: "Lean probes", k_zh: "Lean 编译检查", v: "60", v_zh: "60 次" },
         { k: "Tool events", k_zh: "工具调用", v: "544", v_zh: "544 次" },
         { k: "Kernel check", k_zh: "内核检验", v: "passed", v_zh: "通过" }
       ],
@@ -163,7 +163,7 @@ and with $f(T_1,\ldots,T_n)e_0=\pi_d(h_f)$ this yields nonzero evaluation. Turin
       summary_zh: "解决 Friedgut–Kalai 超图阈值宽度猜想，将图性质阈值理论推广到一般一致超图，建立顶点置换对称性与布尔总影响力的定量关系。",
       stats: [
         { k: "Proof DAG", k_zh: "证明 DAG", v: "42 / 42 proved", v_zh: "42 / 42 已证" },
-        { k: "Lean probes", k_zh: "Lean 调用", v: "485", v_zh: "485 次" },
+        { k: "Lean probes", k_zh: "Lean 编译检查", v: "485", v_zh: "485 次" },
         { k: "Tool events", k_zh: "工具调用", v: "5,162", v_zh: "5,162 次" },
         { k: "Kernel check", k_zh: "内核检验", v: "passed", v_zh: "通过" }
       ],
@@ -189,8 +189,8 @@ No monotonicity assumption is needed; $I_p(f)$ carries no factor $p(1-p)$.`,
       process_zh: [
         String.raw`<strong>分情况归约与傅里叶分解。</strong>Turing Agent 先把主定理拆成三块：渐近阈值 <code>threshold_exists</code>（取 $N(r)$ 使 $m=\lfloor\sqrt n\rfloor\ge r+1$、$rL(m-1)/(n-1)\le 1/2$ 且 $m^{-1/4}(\log n)^{r/(r-1)}\le 1$）、小规模 Parseval 分支 <code>small_case</code>（$\operatorname{Var}_p(f)\le I_p(f)/4$）和主渐近情形 <code>large_case</code>。在 <code>large_case</code> 中，<code>lc_fourier</code> 以 $L=(k/r)^{r/(r-1)}$（$k=\sqrt{p(1-p)}\log m/64$）为截断阶拆分非空傅里叶权重，<code>lc_tail</code> 用有偏 Dirichlet 恒等式控制高阶尾部 $\sum_{|S|&gt;L}\widehat f_p(S)^2 \le \frac{p(1-p)}{L}I_p(f)$。`,
         String.raw`<strong>随机子块采样捕获。</strong>低阶部分（<code>lc_low</code>）对所有 $m$ 元顶点子集 $B\subseteq\operatorname{Fin} n$ 取平均，将 <code>lc_low_captured_mass</code> 拆为四个并行子目标：子块超边关联计数（<code>lc_cm_incidence</code>）、均匀子块期望归一化（<code>lc_cm_normalize</code>）、由 5 条引理组成的随机采样估计（<code>lc_cm_capture</code>，证明任意 $1\le |S|\le L$ 的支撑集与随机 $m$-子块交于 $1$ 到 $k$ 条自由超边的概率至少为 $1/2$），以及单块条件傅里叶上界（<code>lc_cm_block</code>）。`,
-        String.raw`<strong>超压缩限制质量桥接。</strong>直接证明 <code>lc_cm_block</code> 时卡在嵌套子类型的坐标重标号上，协调器保留已通过检查的局部引理，把剩余目标拆成表示转换 <code>pb55f41af_rep</code>、不交和限制傅里叶质量平均 <code>pb55f41af_mass</code> 与逐构型低阶估计 <code>pb55f41af_perY_lowdeg</code>，将每个固定外部构型切片 $f_{B,y}$ 归约为自由超边的最大影响力。`,
-        String.raw`<strong>块支撑置换轨道与重标号不变性。</strong>上游库只证过 $2$-一致图的限制轨道对称性，Turing Agent 于是把 $r$-一致超图的轨道下界 <code>pb55f41af_perY_orbit</code> 拆成两条底层引理：在支撑于 $B$ 的置换轨道中构造至少 $\lfloor\sqrt n\rfloor$ 条互不相同的交块超边（<code>pb55f41af_orb_fam</code>），再证明逐点固定 $B^c$ 的置换下坐标重标号不改变单边影响力（<code>pb55f41af_orb_infl</code>）。`,
+        String.raw`<strong>基于超收缩性的限制傅里叶权重估计。</strong>直接证明 <code>lc_cm_block</code> 时卡在嵌套子类型的坐标重标号上，协调器保留已通过检查的局部引理，把剩余目标拆成表示转换 <code>pb55f41af_rep</code>、不交和限制傅里叶权重取平均 <code>pb55f41af_mass</code> 与逐构型低阶估计 <code>pb55f41af_perY_lowdeg</code>，将每个固定外部构型切片 $f_{B,y}$ 归约为自由超边的最大影响力。`,
+        String.raw`<strong>块支撑置换轨道与重标号不变性。</strong>上游库只证过 $2$-一致图的限制轨道对称性，Turing Agent 于是把 $r$-一致超图的轨道下界 <code>pb55f41af_perY_orbit</code> 拆成两条底层引理：在支撑于 $B$ 的置换轨道中构造至少 $\lfloor\sqrt n\rfloor$ 条与子块 $B$ 相交的不同超边（<code>pb55f41af_orb_fam</code>），再证明逐点固定 $B^c$ 的置换下坐标重标号不改变单边影响力（<code>pb55f41af_orb_infl</code>）。`,
         String.raw`<strong>逐层回代与内核检验。</strong>两条轨道叶节点证完后，先前已做过蕴含检查的七层父节点依次闭合，以显式常数 $C_r = \max\bigl(2r+(192r)^{r/(r-1)},\, (\log N(r))^{r/(r-1)}/4\bigr)$ 证出 <code>ProofTarget_186</code>。全部 <strong>41 条辅助引理</strong>均用入最终证明，通过导出编译、语义核查和 <code>--trust=0</code> 独立 Lean 4.35.0 内核检验。`
       ],
       figure: {
@@ -222,7 +222,7 @@ No monotonicity assumption is needed; $I_p(f)$ carries no factor $p(1-p)$.`,
       summary_zh: "证明随机 3-SAT 首个不可满足命中时间的方差具有线性上界，刻画可满足性相变阈值附近的波动。",
       stats: [
         { k: "Proof DAG", k_zh: "证明 DAG", v: "108 verified", v_zh: "108 已验证" },
-        { k: "Lean probes", k_zh: "Lean 调用", v: "625", v_zh: "625 次" },
+        { k: "Lean probes", k_zh: "Lean 编译检查", v: "625", v_zh: "625 次" },
         { k: "Tool events", k_zh: "工具调用", v: "2,302", v_zh: "2,302 次" },
         { k: "Kernel check", k_zh: "内核检验", v: "passed", v_zh: "通过" }
       ],
