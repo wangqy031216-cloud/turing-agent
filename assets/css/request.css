@@ -68,7 +68,7 @@ pre,
 }
 
 code {
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-sm);
   background: var(--secondary);
   border: var(--dimension-border-width) solid var(--border-strong);
   border-radius: var(--radius-sm);
@@ -288,7 +288,7 @@ code {
   align-items: center;
   justify-content: space-between;
   gap: var(--spacing-12);
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-sm);
   color: var(--muted-foreground);
 }
 
@@ -361,7 +361,7 @@ code {
 }
 
 .ink-lede {
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-lg);
   line-height: var(--line-height-reading);
   color: var(--markdown-muted-foreground);
 }
@@ -538,7 +538,7 @@ code {
 }
 
 .ink-caption {
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-sm);
   line-height: var(--line-height-label);
   color: var(--muted-foreground);
 }
@@ -609,7 +609,7 @@ code {
   background: var(--primary);
   border-color: var(--primary);
   color: var(--primary-foreground);
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-lg);
   font-weight: var(--font-weight-semibold);
 }
 
@@ -620,9 +620,9 @@ code {
 }
 
 .ink-btn-sm {
-  min-height: var(--control-height-small);
-  padding: 0 var(--spacing-8);
-  font-size: var(--font-size-xs);
+  min-height: var(--control-height-medium);
+  padding: 0 var(--spacing-10);
+  font-size: var(--font-size-sm);
 }
 
 .ink-btn-danger-ghost {
@@ -674,7 +674,7 @@ code {
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-8);
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-lg);
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-label);
   color: var(--foreground);
@@ -693,19 +693,19 @@ code {
 }
 
 .ink-req-badge {
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
   color: var(--error);
 }
 
 .ink-opt-badge {
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-regular);
   color: var(--muted-foreground);
 }
 
 .ink-hint {
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-md);
   line-height: var(--line-height-body);
   color: var(--muted-foreground);
 }
@@ -763,7 +763,7 @@ code {
 
 .ink-field-error {
   display: none;
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-label);
   color: var(--error);
@@ -831,7 +831,7 @@ code {
 }
 
 .ink-choice-title {
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-lg);
   font-weight: var(--font-weight-semibold);
   color: var(--foreground);
 }
@@ -857,7 +857,7 @@ code {
 }
 
 .ink-choice-desc {
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-sm);
   line-height: var(--line-height-body);
   color: var(--muted-foreground);
 }
@@ -881,13 +881,13 @@ code {
 }
 
 .ink-subfield-label {
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-md);
   font-weight: var(--font-weight-semibold);
   color: var(--foreground);
 }
 
 .ink-subfield-scope {
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-sm);
   line-height: var(--line-height-body);
   color: var(--muted-foreground);
 }
@@ -944,7 +944,7 @@ code {
 }
 
 .ink-upload-title {
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-lg);
   font-weight: var(--font-weight-medium);
   color: var(--foreground);
 }
@@ -961,7 +961,7 @@ code {
   align-items: center;
   justify-content: center;
   gap: var(--spacing-6);
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-sm);
   color: var(--muted-foreground);
 }
 
@@ -970,7 +970,7 @@ code {
   align-items: center;
   justify-content: space-between;
   gap: var(--spacing-8);
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-sm);
   color: var(--muted-foreground);
   padding: 0 var(--spacing-4);
 }
@@ -1007,7 +1007,7 @@ code {
 }
 
 .ink-file-name {
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-md);
   font-weight: var(--font-weight-medium);
   color: var(--foreground);
   overflow-wrap: anywhere;
@@ -1015,7 +1015,7 @@ code {
 
 .ink-file-size {
   font-family: var(--font-mono);
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-sm);
   color: var(--muted-foreground);
   white-space: nowrap;
 }
@@ -1027,7 +1027,7 @@ code {
 }
 
 .ink-upload-error {
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
   color: var(--error);
   padding: var(--spacing-8) var(--spacing-12);
@@ -1042,7 +1042,7 @@ code {
   border-radius: var(--radius-lg);
   background: var(--secondary);
   border: var(--dimension-border-width) solid var(--border-strong);
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-lg);
   line-height: var(--line-height-reading);
   color: var(--foreground);
   white-space: pre-wrap;
@@ -1051,7 +1051,7 @@ code {
 
 .ink-math-preview-head {
   display: block;
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   letter-spacing: var(--letter-spacing-label);
   text-transform: uppercase;
@@ -1103,7 +1103,7 @@ code {
 
 .ink-draft-meta {
   font-family: var(--font-mono);
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-sm);
   color: var(--muted-foreground);
 }
 
@@ -1198,7 +1198,7 @@ code {
 
 .ink-mail-key {
   font-family: var(--font-mono);
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   letter-spacing: var(--letter-spacing-label);
   text-transform: uppercase;
@@ -1207,7 +1207,7 @@ code {
 
 .ink-mail-val {
   font-family: var(--font-mono);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-md);
   color: var(--foreground);
   overflow-wrap: anywhere;
 }
@@ -1236,7 +1236,7 @@ code {
   background: var(--secondary);
   color: var(--foreground);
   font-family: var(--font-mono);
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-sm);
   line-height: var(--line-height-reading);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
