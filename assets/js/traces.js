@@ -410,9 +410,13 @@
     $("#scrub").value = st;
     var head = $("#head");
     if (head) { var x = (st / Math.max(1, V.N - 1)) * V.bins; head.setAttribute("x1", x); head.setAttribute("x2", x); }
+    var fnIntoRun = ui("statusIntoRunFmt");
+    var intoRunHtml = typeof fnIntoRun === "function"
+      ? fnIntoRun("<b>" + esc(fmtDur(t)) + "</b>")
+      : ("<b>" + esc(fmtDur(t)) + "</b>" + esc(ui("statusIntoRun") || " into the run"));
     $("#status").innerHTML =
       "<span>" + esc(ui("statusEvent") || "event ") + "<b>" + num(st + 1) + "</b> / " + num(V.N) + "</span>" +
-      "<span><b>" + esc(fmtDur(t)) + "</b>" + esc(ui("statusIntoRun") || " into the run") + "</span>" +
+      "<span>" + intoRunHtml + "</span>" +
       "<span><b>" + proved + "</b> / " + total + esc(ui("statusNodesProved") || " nodes proved") + "</span>" +
       "<span><b>" + num(p.p[st + 1]) + "</b>" + esc(ui("statusProbes") || " probes") + "</span>" +
       "<span><b>" + num(p.c[st + 1]) + "</b>" + esc(ui("statusCompactions") || " compactions") + "</span>" +

@@ -6,10 +6,10 @@
 window.TA = window.TA || {};
 
 TA.site = {
-  version: "202612090657",   // set by tools/bump_version.py
+  version: "202612090720",   // set by tools/bump_version.py
   name: "Turing Agent",
-  tagline: "Formal Verification Portal",
-  tagline_zh: "形式化验证门户",
+  tagline: "",
+  tagline_zh: "",
   affiliation: "Shanghai Artificial Intelligence Laboratory",
   affiliation_zh: "上海人工智能实验室",
   lastUpdated: "2026-12-09",
@@ -25,7 +25,7 @@ TA.site = {
     { label: "Home",            label_zh: "首页",     href: "index.html" },
     { label: "Harness",         label_zh: "架构",     href: "harness.html" },
     { label: "Results",         label_zh: "评测",     href: "results.html" },
-    { label: "Formalizations",  label_zh: "形式化库", href: "formalizations.html" },
+    { label: "Formalizations",  label_zh: "形式化",   href: "formalizations.html" },
     { label: "Demos",           label_zh: "演示",     href: "demos.html" },
     { label: "News",            label_zh: "动态",     href: "news.html" },
     { label: "People",          label_zh: "团队",     href: "people.html" },
