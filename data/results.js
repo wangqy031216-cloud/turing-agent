@@ -8,17 +8,17 @@ window.TA = window.TA || {};
 
 TA.results = {
   methods: [
-    { key: "llm",    label: "LLM only (direct generation)" },
-    { key: "codex",  label: "Codex CLI" },
-    { key: "claude", label: "Claude Code" },
-    { key: "ours",   label: "Turing Agent (ours)", ours: true }
+    { key: "llm",    label: "LLM only (direct generation)", label_zh: "仅大模型（直接生成）" },
+    { key: "codex",  label: "Codex CLI",                    label_zh: "Codex CLI" },
+    { key: "claude", label: "Claude Code",                  label_zh: "Claude Code" },
+    { key: "ours",   label: "Turing Agent (ours)",          label_zh: "Turing Agent（本文）", ours: true }
   ],
   columns: [
-    { key: "ftcsCompile", label: "Compile", group: "Formal TCS Bench · theorem formalization" },
-    { key: "ftcsSuccess", label: "Success", group: "Formal TCS Bench · theorem formalization" },
-    { key: "rlmPFR",      label: "PFR",   group: "RLMEval · proof formalization" },
-    { key: "rlmTLB",      label: "TLB",   group: "RLMEval · proof formalization" },
-    { key: "rlmTotal",    label: "Total", group: "RLMEval · proof formalization" }
+    { key: "ftcsCompile", label: "Compile", label_zh: "编译率", group: "Formal TCS Bench · theorem formalization", group_zh: "Formal TCS Bench · 定理形式化" },
+    { key: "ftcsSuccess", label: "Success", label_zh: "成功率", group: "Formal TCS Bench · theorem formalization", group_zh: "Formal TCS Bench · 定理形式化" },
+    { key: "rlmPFR",      label: "PFR",     label_zh: "PFR",   group: "RLMEval · proof formalization",            group_zh: "RLMEval · 证明形式化" },
+    { key: "rlmTLB",      label: "TLB",     label_zh: "TLB",   group: "RLMEval · proof formalization",            group_zh: "RLMEval · 证明形式化" },
+    { key: "rlmTotal",    label: "Total",   label_zh: "总计",  group: "RLMEval · proof formalization",            group_zh: "RLMEval · 证明形式化" }
   ],
   models: [
     {

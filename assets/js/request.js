@@ -491,11 +491,13 @@
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
 
-  var lang = "en";
-  try {
-    var savedLang = localStorage.getItem(LANG_KEY);
-    if (savedLang === "en" || savedLang === "zh") lang = savedLang;
-  } catch (e) {}
+  var lang = (window.TA && TA.getLang) ? TA.getLang() : "en";
+  if (!window.TA || !TA.getLang) {
+    try {
+      var savedLang = localStorage.getItem("turing_agent_lang") || localStorage.getItem(LANG_KEY);
+      if (savedLang === "en" || savedLang === "zh") lang = savedLang;
+    } catch (e) {}
+  }
 
   var currentPrimary = "Mathematics";
   var previewEnabled = false;
@@ -602,10 +604,13 @@
     }
   }
 
-  /* ---------- Language Switcher ---------- */
+  /* ---------- Language Switcher (synced with global TA.setLang / ta:langchange) ---------- */
   function applyLanguage(nextLang) {
     lang = nextLang === "zh" ? "zh" : "en";
-    try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+    try {
+      localStorage.setItem(LANG_KEY, lang);
+      localStorage.setItem("turing_agent_lang", lang);
+    } catch (e) {}
 
     var d = T();
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
@@ -640,16 +645,25 @@
     }
   }
 
+  window.addEventListener("ta:langchange", function (e) {
+    var next = (e && e.detail && e.detail.lang) || (window.TA && TA.getLang ? TA.getLang() : "en");
+    if (next !== lang) applyLanguage(next);
+  });
+
   langBtns.forEach(function (btn, idx) {
     btn.addEventListener("click", function () {
-      applyLanguage(btn.getAttribute("data-lang-switch"));
+      var targetLang = btn.getAttribute("data-lang-switch");
+      if (window.TA && TA.setLang) TA.setLang(targetLang);
+      else applyLanguage(targetLang);
     });
     btn.addEventListener("keydown", function (e) {
       if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
         e.preventDefault();
         var next = langBtns[(idx + 1) % langBtns.length];
         next.focus();
-        applyLanguage(next.getAttribute("data-lang-switch"));
+        var targetLang = next.getAttribute("data-lang-switch");
+        if (window.TA && TA.setLang) TA.setLang(targetLang);
+        else applyLanguage(targetLang);
       }
     });
   });

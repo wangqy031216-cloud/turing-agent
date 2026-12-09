@@ -130,6 +130,20 @@ code {
   margin-left: var(--spacing-2);
 }
 
+.banner-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+}
+
+.banner-end {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  min-width: 0;
+}
+
 .nav {
   display: flex;
   align-items: center;
@@ -147,7 +161,7 @@ code {
   color: var(--muted-foreground);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
-  padding: var(--spacing-16) var(--spacing-10);
+  padding: var(--spacing-16) var(--spacing-8);
   white-space: nowrap;
   transition: color var(--duration-fast) var(--easing-standard);
 }
@@ -165,12 +179,58 @@ code {
 .nav a[aria-current="page"]::after {
   content: "";
   position: absolute;
-  left: var(--spacing-10);
-  right: var(--spacing-10);
+  left: var(--spacing-8);
+  right: var(--spacing-8);
   bottom: 0;
   height: var(--dimension-ring-width);
   border-radius: var(--radius-xs);
   background: var(--brand-mark);
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-2);
+  border-radius: var(--radius-full);
+  border: var(--dimension-border-width) solid var(--border-strong);
+  background: var(--muted);
+  flex: none;
+}
+
+.lang-btn {
+  appearance: none;
+  border: var(--dimension-border-width) solid transparent;
+  background: transparent;
+  color: var(--muted-foreground);
+  font-family: inherit;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-tight);
+  padding: var(--spacing-4) var(--spacing-10);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--easing-standard),
+    color var(--duration-fast) var(--easing-standard),
+    border-color var(--duration-fast) var(--easing-standard);
+}
+
+.lang-btn:hover {
+  color: var(--foreground);
+}
+
+.lang-btn[aria-pressed="true"] {
+  background: var(--card);
+  color: var(--foreground);
+  font-weight: var(--font-weight-semibold);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.lang-btn:focus-visible {
+  outline: var(--dimension-ring-width) solid var(--ring);
+  outline-offset: var(--dimension-ring-offset);
 }
 
 @media (max-width: 760px) {
@@ -180,17 +240,20 @@ code {
     gap: 0;
     padding: 0 var(--spacing-16);
   }
-  .brand {
-    padding-top: var(--spacing-12);
+  .banner-top {
+    padding-top: var(--spacing-10);
   }
   .brand small {
     display: none;
   }
+  .banner-end {
+    justify-content: space-between;
+  }
   .nav {
-    margin-inline: calc(-1 * var(--spacing-10));
+    margin-inline: calc(-1 * var(--spacing-8));
   }
   .nav a {
-    padding: var(--spacing-10);
+    padding: var(--spacing-10) var(--spacing-8);
   }
 }
 
@@ -264,54 +327,6 @@ code {
   letter-spacing: var(--letter-spacing-eyebrow);
   text-transform: uppercase;
   color: var(--brand-ink);
-}
-
-/* Inkstone Segmented Control (Language Switcher) */
-.ink-segmented {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--spacing-2);
-  padding: var(--spacing-2);
-  min-height: var(--control-height-medium);
-  background: var(--muted);
-  border: var(--dimension-border-width) solid var(--border-strong);
-  border-radius: var(--radius-full);
-}
-
-.ink-seg-btn {
-  appearance: none;
-  border: var(--dimension-border-width) solid transparent;
-  background: transparent;
-  color: var(--muted-foreground);
-  font-family: inherit;
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-medium);
-  line-height: var(--line-height-tight);
-  min-height: calc(var(--control-height-medium) - var(--spacing-4));
-  padding: 0 var(--spacing-12);
-  border-radius: var(--radius-full);
-  cursor: pointer;
-  transition:
-    background-color var(--duration-fast) var(--easing-standard),
-    color var(--duration-fast) var(--easing-standard),
-    border-color var(--duration-fast) var(--easing-standard);
-}
-
-.ink-seg-btn:hover {
-  color: var(--foreground);
-}
-
-.ink-seg-btn[aria-checked="true"] {
-  background: var(--card);
-  color: var(--foreground);
-  font-weight: var(--font-weight-semibold);
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-sm);
-}
-
-.ink-seg-btn:focus-visible {
-  outline: var(--dimension-ring-width) solid var(--ring);
-  outline-offset: var(--dimension-ring-offset);
 }
 
 .ink-page-title {

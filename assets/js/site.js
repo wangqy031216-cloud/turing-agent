@@ -1,15 +1,14 @@
 /* =====================================================================
-   Turing Agent portal — shared behaviour.
+   Turing Agent portal — shared behaviour (bilingual EN / 中文).
    Every renderer below runs only if its mount element exists on the page,
    so each page includes this one file plus the data files it needs.
-   Content lives in data/*.js — you normally never need to edit this file.
    ===================================================================== */
 (function () {
   "use strict";
-  var TA = window.TA || {};
+  var TA = window.TA = window.TA || {};
   var site = TA.site || { nav: [], links: {} };
 
-  /* ---------- helpers ---------- */
+  /* ---------- helpers & i18n ---------- */
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   function esc(s) {
@@ -17,7 +16,34 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  // local images/videos named in data files get the site version, so a replaced file is not served from cache
+  function lang() { return TA.getLang ? TA.getLang() : "en"; }
+  function isZh() { return lang() === "zh"; }
+  function L(obj, field) {
+    if (!obj) return "";
+    if (isZh() && obj[field + "_zh"] != null && obj[field + "_zh"] !== "") return obj[field + "_zh"];
+    return obj[field] != null ? obj[field] : "";
+  }
+  function ui(key) {
+    var table = (TA.i18n && TA.i18n.ui) || {};
+    var cur = table[lang()] || table.en || {};
+    if (cur[key] != null) return cur[key];
+    return (table.en && table.en[key] != null) ? table.en[key] : "";
+  }
+  function filterLabel(val) {
+    if (!val) return "";
+    if (isZh() && TA.i18n && TA.i18n.filterLabelsZh && TA.i18n.filterLabelsZh[val]) {
+      return TA.i18n.filterLabelsZh[val];
+    }
+    return val;
+  }
+  function traceMetaText(r, field) {
+    if (!r) return "";
+    if (isZh() && TA.i18n && TA.i18n.traces && TA.i18n.traces[r.id] && TA.i18n.traces[r.id][field + "_zh"]) {
+      return TA.i18n.traces[r.id][field + "_zh"];
+    }
+    return r[field] || "";
+  }
+
   function ver(src) {
     if (!src || /^(https?:)?\/\//.test(src) || !site.version) return src;
     return src + (src.indexOf("?") < 0 ? "?" : "&") + "v=" + encodeURIComponent(site.version);
@@ -65,24 +91,71 @@
     } catch (e) { return false; }
   }
 
-  /* ---------- top banner ---------- */
+  /* ---------- static DOM bilingual translator (snapshots pristine EN before KaTeX) ---------- */
+  function applyStaticI18n() {
+    var here = currentPage();
+    var titles = (TA.i18n && TA.i18n.titles && TA.i18n.titles[here]) || null;
+    if (titles && titles[lang()]) document.title = titles[lang()];
+
+    var zhDict = (TA.i18n && TA.i18n.zh) || {};
+    var useZh = isZh();
+
+    $all("[data-site-i18n]").forEach(function (el) {
+      if (el._enText === undefined) el._enText = el.textContent;
+      var k = el.getAttribute("data-site-i18n");
+      el.textContent = (useZh && zhDict[k] != null) ? zhDict[k] : el._enText;
+    });
+
+    $all("[data-site-i18n-html]").forEach(function (el) {
+      if (el._enHtml === undefined) el._enHtml = el.innerHTML;
+      var k = el.getAttribute("data-site-i18n-html");
+      var raw = (useZh && zhDict[k] != null) ? zhDict[k] : el._enHtml;
+      el.innerHTML = raw;
+      if (raw.indexOf("$") >= 0 || raw.indexOf("\\[") >= 0) {
+        renderMath(el);
+      }
+    });
+  }
+
+  /* ---------- top banner (with global EN / 中文 toggle) ---------- */
   function renderBanner() {
     var el = $("#banner");
     if (!el) return;
     var here = currentPage();
+    var curLang = lang();
+    var tagText = L(site, "tagline");
     var links = (site.nav || []).map(function (n) {
       var cur = n.href === here ? ' aria-current="page"' : "";
-      return '<a ' + linkAttrs(n.href) + cur + ">" + esc(n.label) + "</a>";
+      return '<a ' + linkAttrs(n.href) + cur + ">" + esc(L(n, "label")) + "</a>";
     }).join("");
+    var langToggle =
+      '<div class="lang-switch" role="group" aria-label="Language">' +
+        '<button type="button" class="lang-btn" data-set-lang="en" aria-pressed="' + (curLang === "en" ? "true" : "false") + '">EN</button>' +
+        '<button type="button" class="lang-btn" data-set-lang="zh" aria-pressed="' + (curLang === "zh" ? "true" : "false") + '">中文</button>' +
+      "</div>";
     el.innerHTML =
       '<div class="banner-inner">' +
-        '<a class="brand" href="index.html"><img src="' + ver("assets/img/logo.png") + '" alt="" width="45" height="20">' +
-          esc(site.name || "Turing Agent") +
-          (site.tagline ? "<small>· " + esc(site.tagline) + "</small>" : "") +
-        "</a>" +
-        '<nav class="nav" aria-label="Main">' + links + "</nav>" +
+        '<div class="banner-top">' +
+          '<a class="brand" href="index.html"><img src="' + ver("assets/img/logo.png") + '" alt="" width="45" height="20">' +
+            esc(site.name || "Turing Agent") +
+            (tagText ? "<small>· " + esc(tagText) + "</small>" : "") +
+          "</a>" +
+        "</div>" +
+        '<div class="banner-end">' +
+          '<nav class="nav" aria-label="Main">' + links + "</nav>" +
+          langToggle +
+        "</div>" +
       "</div>";
   }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-set-lang]");
+    if (!b) return;
+    var next = b.getAttribute("data-set-lang");
+    if (TA.setLang && next && next !== lang()) {
+      TA.setLang(next);
+    }
+  });
 
   /* ---------- footer ---------- */
   function renderFooter() {
@@ -90,9 +163,9 @@
     if (!el) return;
     el.innerHTML =
       '<div class="wrap-xl footer-inner">' +
-        "<div>" + esc(site.name) + " · " + esc(site.affiliation || "") +
-          (site.lastUpdated ? " · Last updated " + esc(site.lastUpdated) : "") + "</div>" +
-        '<div>Layout inspired by <a href="https://shikun.io/projects/clarity" target="_blank" rel="noopener noreferrer">Clarity</a></div>' +
+        "<div>" + esc(site.name) + " · " + esc(L(site, "affiliation")) +
+          (site.lastUpdated ? esc(ui("lastUpdated") || " · Last updated ") + esc(site.lastUpdated) : "") + "</div>" +
+        "<div>" + (ui("layoutInspiredHtml") || 'Layout inspired by <a href="https://shikun.io/projects/clarity" target="_blank" rel="noopener noreferrer">Clarity</a>') + "</div>" +
       "</div>";
   }
 
@@ -105,7 +178,7 @@
     });
   }
 
-  /* ---------- counts (e.g. "4 problems") ---------- */
+  /* ---------- counts ---------- */
   function fillCounts() {
     var F = TA.formalizations || TA.openai || {};
     var counts = {
@@ -126,54 +199,55 @@
     var F = TA.formalizations || TA.openai;
     if (!el || !F || !F.overviewStats) return;
     el.innerHTML = F.overviewStats.map(function (s) {
+      var sub = L(s, "sub");
       return '<div class="card stat' + (s.highlight ? " hl" : "") + '">' +
         '<div class="num">' + esc(s.num) + "</div>" +
-        '<div class="label">' + esc(s.label) + "</div>" +
-        (s.sub ? '<div class="sub">' + esc(s.sub) + "</div>" : "") +
+        '<div class="label">' + esc(L(s, "label")) + "</div>" +
+        (sub ? '<div class="sub">' + esc(sub) + "</div>" : "") +
       "</div>";
     }).join("");
   }
 
   /* ---------- results: benchmark table ---------- */
+  var resultsActiveModel = null;
+  var resultsBound = false;
   function renderResults() {
     var mount = $("#results-table");
     var pillsEl = $("#results-models");
     var R = TA.results;
     if (!mount || !R) return;
-    var active = R.models.length - 1;
+    if (resultsActiveModel == null) resultsActiveModel = R.models.length - 1;
 
     function draw() {
-      var m = R.models[active];
+      var m = R.models[resultsActiveModel];
       var best = {};
       R.columns.forEach(function (c) {
         best[c.key] = Math.max.apply(null, R.methods.map(function (me) { return (m.rows[me.key] || {})[c.key] || 0; }));
       });
       var groups = [];
       R.columns.forEach(function (c, i) {
+        var gName = L(c, "group");
         var last = groups[groups.length - 1];
-        if (last && last.name === c.group) last.span++; else groups.push({ name: c.group, span: 1, start: i });
+        if (last && last.name === gName) last.span++; else groups.push({ name: gName, span: 1, start: i });
       });
       var starts = {};
       groups.forEach(function (g) { starts[g.start] = 1; });
       function gcls(i, base) { return base + (starts[i] && i > 0 ? " gstart" : ""); }
-      // group label "Formal TCS Bench · theorem formalization" → bold benchmark name + small task line
       function glabel(name) {
         var parts = String(name).split(" · ");
         return esc(parts[0]) + (parts[1] ? '<span class="gsub">' + esc(parts.slice(1).join(" · ")) + "</span>" : "");
       }
-      // fixed layout: method column + equal-width number columns, so each benchmark's
-      // columns sit side by side directly under their (centred) group title
       var numW = (68 / R.columns.length).toFixed(3) + "%";
       var html = '<table class="ac-table results"><colgroup><col style="width:32%">' +
         R.columns.map(function () { return '<col style="width:' + numW + '">'; }).join("") + "</colgroup><thead>" +
-        '<tr><th rowspan="2" class="mcol">Method · ' + esc(m.name) + "</th>" +
+        '<tr><th rowspan="2" class="mcol">' + esc(ui("methodColPrefix") || "Method · ") + esc(m.name) + "</th>" +
         groups.map(function (g) { return '<th colspan="' + g.span + '" class="' + gcls(g.start, "grp") + '">' + glabel(g.name) + "</th>"; }).join("") +
         "</tr><tr>" +
-        R.columns.map(function (c, i) { return '<th class="' + gcls(i, "num") + '">' + esc(c.label) + "</th>"; }).join("") +
+        R.columns.map(function (c, i) { return '<th class="' + gcls(i, "num") + '">' + esc(L(c, "label")) + "</th>"; }).join("") +
         "</tr></thead><tbody>" +
         R.methods.map(function (me) {
           var row = m.rows[me.key] || {};
-          return "<tr" + (me.ours ? ' class="ours"' : "") + "><td>" + esc(me.label) + "</td>" +
+          return "<tr" + (me.ours ? ' class="ours"' : "") + "><td>" + esc(L(me, "label")) + "</td>" +
             R.columns.map(function (c, i) {
               var v = row[c.key];
               var cls = gcls(i, "num") + (v === best[c.key] ? " best" : "");
@@ -182,64 +256,52 @@
         }).join("") +
         "</tbody></table>";
       mount.innerHTML = html;
-      if (pillsEl) $all(".pill", pillsEl).forEach(function (b, i) { b.setAttribute("aria-pressed", i === active ? "true" : "false"); });
+      if (pillsEl) $all(".pill", pillsEl).forEach(function (b, i) { b.setAttribute("aria-pressed", i === resultsActiveModel ? "true" : "false"); });
     }
 
     if (pillsEl) {
       pillsEl.innerHTML = R.models.map(function (m, i) {
         return '<button type="button" class="pill" data-i="' + i + '">' + esc(m.name) + "</button>";
       }).join("");
-      pillsEl.addEventListener("click", function (e) {
-        var b = e.target.closest(".pill"); if (!b) return;
-        active = +b.getAttribute("data-i"); draw();
-      });
+      if (!resultsBound) {
+        resultsBound = true;
+        pillsEl.addEventListener("click", function (e) {
+          var b = e.target.closest(".pill"); if (!b) return;
+          resultsActiveModel = +b.getAttribute("data-i");
+          renderResults();
+        });
+      }
     }
     draw();
   }
 
-  /* ---------- OpenAI: funnel ---------- */
-  function renderFunnel() {
-    var D = TA.openai;
-    if (!D) return;
-    $all("#funnel, #home-funnel").forEach(function (el) {
-      el.innerHTML = (D.funnel || []).map(function (f) {
-        return '<div class="card stat' + (f.highlight ? " hl" : "") + '">' +
-          '<div class="num">' + esc(f.num) + "</div>" +
-          '<div class="label">' + esc(f.label) + "</div>" +
-          (f.sub ? '<div class="sub">' + esc(f.sub) + "</div>" : "") +
-          "</div>";
-      }).join("");
-    });
-  }
-
-  /* ---------- traces → demo-card shape (shared by home panel and demos page) ---------- */
-  function fmtDur(sec) {
-    sec = Math.max(0, Math.round(sec || 0));
-    var d = Math.floor(sec / 86400), h = Math.floor(sec % 86400 / 3600), m = Math.floor(sec % 3600 / 60);
-    return d ? d + "d " + h + "h" : h ? h + "h " + String(m).padStart(2, "0") + "m" : m + "m";
-  }
+  /* ---------- traces → demo-card shape ---------- */
   function traceDemos() {
     return (TA.traces || []).map(function (r) {
       var s = r.stats;
+      var kText = traceMetaText(r, "kind") || r.kind || "";
       return {
-        title: r.short || r.title,
-        category: "Proof trace",
-        tags: [r.kind.split(" · ")[0]].concat(r.model ? [r.model] : []),
-        summary: esc(r.summary || ""),
-        metrics: [["DAG nodes", s.nodes], ["Lean probes", s.probes.toLocaleString("en-US")]]
-          .concat(s.dropped ? [["Dropped plans", s.dropped]] : []),
-        links: [{ label: "Replay the trace →", href: "demos.html#" + r.id }]
+        title: traceMetaText(r, "short") || traceMetaText(r, "title") || r.short || r.title,
+        category: ui("proofTraceCat") || "Proof trace",
+        tags: [kText.split(" · ")[0]].concat(r.model ? [r.model] : []),
+        summary: esc(traceMetaText(r, "summary") || r.summary || ""),
+        metrics: [[ui("dagNodesMetric") || "DAG nodes", s.nodes], [ui("leanProbesMetric") || "Lean probes", s.probes.toLocaleString("en-US")]]
+          .concat(s.dropped ? [[ui("droppedPlansMetric") || "Dropped plans", s.dropped]] : []),
+        links: [{ label: ui("replayTraceLink") || "Replay the trace →", href: "demos.html#" + r.id }]
       };
     });
   }
   function demoCard(d) {
+    var title = L(d, "title") || d.title;
+    var cat = L(d, "category") || d.category;
+    var summary = L(d, "summary") || d.summary;
     return '<article class="card demo">' +
-      '<div class="tags">' + (d.category ? '<span class="tag warm">' + esc(d.category) + "</span>" : "") +
+      '<div class="tags">' + (cat ? '<span class="tag warm">' + esc(cat) + "</span>" : "") +
         (d.tags || []).map(function (t) { return '<span class="tag plain">' + esc(t) + "</span>"; }).join("") + "</div>" +
-      "<h3>" + esc(d.title) + "</h3>" +
-      (d.summary ? "<p>" + d.summary + "</p>" : "") +
+      "<h3>" + esc(title) + "</h3>" +
+      (summary ? "<p>" + summary + "</p>" : "") +
       (d.metrics && d.metrics.length ? '<div class="metrics">' + d.metrics.map(function (m) { return "<span>" + esc(m[0]) + " <b>" + esc(m[1]) + "</b></span>"; }).join("") + "</div>" : "") +
-      (d.links && d.links.length ? '<div class="links">' + d.links.map(function (l) { return "<a " + linkAttrs(l.href) + ">" + esc(l.label) + "</a>"; }).join(" ") + "</div>" : "") +
+      (d.links && d.links.length ? '<div class="links">' + d.links.map(function (l) { return "<a " + linkAttrs(l.href) + ">" + esc(L(l, "label") || l.label) + "</a>"; }).join(" ") + "</div>" : "") +
       "</article>";
   }
 
@@ -250,17 +312,19 @@
     if (pe && F) {
       pe.innerHTML = (F.problems || []).map(function (p) {
         var b = p.badge || (p.num ? "#" + p.num : "");
+        var areaText = L(p, "area") || filterLabel(p.area);
+        var sumText = L(p, "summary");
         return '<a class="card tile" href="formalizations.html#' + esc(p.slug) + '">' +
           '<span class="tags" style="display:flex;gap:6px;flex-wrap:wrap">' +
             (b ? '<span class="tag warm">' + esc(b) + "</span>" : "") +
-            (p.area ? '<span class="tag">' + esc(p.area) + "</span>" : "") + "</span>" +
-          "<h3>" + esc(p.title) + "</h3>" +
-          (p.summary ? "<p>" + p.summary + "</p>" : "") +
-          '<span class="go">Read the write-up →</span></a>';
+            (areaText ? '<span class="tag">' + esc(areaText) + "</span>" : "") + "</span>" +
+          "<h3>" + esc(L(p, "title")) + "</h3>" +
+          (sumText ? "<p>" + sumText + "</p>" : "") +
+          '<span class="go">' + esc(ui("readWriteupLink") || "Read the write-up →") + "</span></a>";
       }).join("");
     }
     var te = $("#home-traces");
-    if (te) te.innerHTML = traceDemos().map(demoCard).join("") || '<div class="empty">No traces yet.</div>';
+    if (te) te.innerHTML = traceDemos().map(demoCard).join("") || '<div class="empty">' + esc(ui("noTraces") || "No traces yet.") + "</div>";
   }
 
   /* ---------- tabs with sliding panels ([data-slider]) ---------- */
@@ -295,7 +359,6 @@
         else if (e.key === "Home") { e.preventDefault(); go(0, { focus: true, hash: true }); }
         else if (e.key === "End") { e.preventDefault(); go(tabs.length - 1, { focus: true, hash: true }); }
       });
-      // swipe on touch screens
       var sx = null, sy = null;
       vp.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
       vp.addEventListener("touchend", function (e) {
@@ -304,7 +367,6 @@
         if (Math.abs(dx) > 60 && Math.abs(dx) > 1.5 * Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1), { hash: true });
         sx = sy = null;
       });
-      // keep the viewport height in sync as images / fonts load or the window resizes
       if (window.ResizeObserver) {
         var ro = new ResizeObserver(function () { fit(); });
         panels.forEach(function (p) { ro.observe(p); });
@@ -320,14 +382,17 @@
     });
   }
 
-  /* ---------- OpenAI: problem explorer ---------- */
-  var STATUS = {
-    "verified":    { label: "Verified", cls: "green" },
-    "in-progress": { label: "In progress", cls: "amber" },
-    "open":        { label: "Open", cls: "plain" }
-  };
+  /* ---------- Formalizations: problem explorer ---------- */
+  function statusInfo(s) {
+    var map = {
+      "verified":    { label: ui("statusVerified") || "Verified", cls: "green" },
+      "in-progress": { label: ui("statusInProgress") || "In progress", cls: "amber" },
+      "open":        { label: ui("statusOpen") || "Open", cls: "plain" }
+    };
+    return map[s] || { label: s || "", cls: "plain" };
+  }
   function statusTag(s) {
-    var st = STATUS[s] || { label: s || "", cls: "plain" };
+    var st = statusInfo(s);
     return st.label ? '<span class="tag ' + st.cls + '">' + esc(st.label) + "</span>" : "";
   }
 
@@ -336,10 +401,16 @@
     return (TA.traces || []).filter(function (r) { return r.id === p.trace; })[0] || null;
   }
 
+  var explorerController = null;
   function renderExplorer() {
     var root = $("#explorer");
     var D = TA.formalizations || TA.openai;
     if (!root || !D) return;
+    if (explorerController) {
+      explorerController.rebuild();
+      return;
+    }
+
     var problems = D.problems || [];
     var state = { q: "", collection: "all", area: "all", status: "all", slug: null };
 
@@ -354,126 +425,133 @@
       return p.badge || (p.num ? "#" + p.num : "");
     }
 
-    root.innerHTML =
-      '<aside class="explorer-side">' +
-        '<input id="p-search" class="search" type="search" placeholder="Search title, ID, area…" aria-label="Search formalizations">' +
-        (collections.length > 1 ?
-          '<div class="pills" id="p-collections" aria-label="Filter by source">' +
-            '<button type="button" class="pill" data-collection="all" aria-pressed="true">All sources</button>' +
-            collections.map(function (c) { return '<button type="button" class="pill" data-collection="' + esc(c) + '" aria-pressed="false">' + esc(c) + "</button>"; }).join("") +
-          "</div>" : "") +
-        '<div class="pills" id="p-areas" aria-label="Filter by area">' +
-          '<button type="button" class="pill" data-area="all" aria-pressed="true">All areas</button>' +
-          areas.map(function (a) { return '<button type="button" class="pill" data-area="' + esc(a) + '" aria-pressed="false">' + esc(a) + "</button>"; }).join("") +
-        "</div>" +
-        (statuses.length > 1 ?
-          '<div class="pills" id="p-status" aria-label="Filter by status">' +
-            '<button type="button" class="pill" data-status="all" aria-pressed="true">Any status</button>' +
-            statuses.map(function (s) { return '<button type="button" class="pill" data-status="' + esc(s) + '" aria-pressed="false">' + esc((STATUS[s] || { label: s }).label) + "</button>"; }).join("") +
-          "</div>" : "") +
-        '<div class="count" id="p-count"></div>' +
-        '<div class="plist" id="p-list" role="listbox" aria-label="Formalizations"></div>' +
-      "</aside>" +
-      '<div id="p-detail"></div>';
-
-    var listEl = $("#p-list", root), detailEl = $("#p-detail", root), countEl = $("#p-count", root);
-
     function matches(p) {
       if (state.collection !== "all" && p.collection !== state.collection) return false;
       if (state.area !== "all" && p.area !== state.area) return false;
       if (state.status !== "all" && p.status !== state.status) return false;
       if (!state.q) return true;
-      var hay = [p.title, p.badge, p.num, p.collection, p.area, p.summary, p.slug].join(" ").toLowerCase();
+      var hay = [
+        p.title, p.title_zh, p.badge, p.num,
+        p.collection, filterLabel(p.collection),
+        p.area, p.area_zh, filterLabel(p.area),
+        p.summary, p.summary_zh, p.slug
+      ].join(" ").toLowerCase();
       return state.q.split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; });
     }
 
-    function drawList() {
-      var shown = problems.filter(matches);
-      countEl.textContent = shown.length + " of " + problems.length + " formalizations";
-      if (!shown.length) { listEl.innerHTML = '<div class="empty">No formalization matches this filter.</div>'; return; }
-      listEl.innerHTML = shown.map(function (p) {
-        var b = itemBadge(p);
-        return '<button type="button" class="pitem" role="option" data-slug="' + esc(p.slug) + '" aria-selected="' + (p.slug === state.slug) + '">' +
-          '<span class="meta">' + (b ? '<span class="id">' + esc(b) + "</span>" : "") + "<span>" + esc(p.area || "") + "</span>" +
-            (traceFor(p) ? '<span class="demo-badge">▶ Demo</span>' : "") + "</span>" +
-          '<span class="t">' + esc(p.title) + "</span>" +
-          "</button>";
-      }).join("");
+    function block(cls, kind, html) {
+      return html ? '<div class="' + cls + '"><span class="kind">' + esc(kind) + "</span>" + html + "</div>" : "";
     }
 
-    function block(cls, kind, html) {
-      return html ? '<div class="' + cls + '"><span class="kind">' + kind + "</span>" + html + "</div>" : "";
+    var listEl, detailEl, countEl, colEl;
+
+    function drawList() {
+      var shown = problems.filter(matches);
+      var fmtCount = ui("ofFormalizations");
+      countEl.textContent = typeof fmtCount === "function"
+        ? fmtCount(shown.length, problems.length)
+        : (shown.length + " of " + problems.length + " formalizations");
+      if (!shown.length) {
+        listEl.innerHTML = '<div class="empty">' + esc(ui("noFormalizationMatch") || "No formalization matches this filter.") + "</div>";
+        return;
+      }
+      listEl.innerHTML = shown.map(function (p) {
+        var b = itemBadge(p);
+        var areaText = L(p, "area") || filterLabel(p.area);
+        return '<button type="button" class="pitem" role="option" data-slug="' + esc(p.slug) + '" aria-selected="' + (p.slug === state.slug) + '">' +
+          '<span class="meta">' + (b ? '<span class="id">' + esc(b) + "</span>" : "") + "<span>" + esc(areaText) + "</span>" +
+            (traceFor(p) ? '<span class="demo-badge">' + esc(ui("demoBadge") || "▶ Demo") + "</span>" : "") + "</span>" +
+          '<span class="t">' + esc(L(p, "title")) + "</span>" +
+          "</button>";
+      }).join("");
     }
 
     function drawDetail() {
       var p = problems.filter(function (x) { return x.slug === state.slug; })[0];
       if (!p) { detailEl.innerHTML = ""; return; }
       var b = itemBadge(p);
+      var colText = filterLabel(p.collection);
+      var areaText = L(p, "area") || filterLabel(p.area);
+      var titleText = L(p, "title");
+      var sumText = L(p, "summary");
       var html = '<article class="card detail" aria-live="polite">' +
         '<header class="detail-head">' +
           '<div class="tags">' +
             (b ? '<span class="tag warm">' + esc(b) + "</span>" : "") +
-            (p.collection ? '<span class="tag plain">' + esc(p.collection) + "</span>" : "") +
-            (p.area ? '<span class="tag">' + esc(p.area) + "</span>" : "") +
+            (colText ? '<span class="tag plain">' + esc(colText) + "</span>" : "") +
+            (areaText ? '<span class="tag">' + esc(areaText) + "</span>" : "") +
             statusTag(p.status) +
             (p.toolchain ? '<span class="tag plain">' + esc(p.toolchain) + "</span>" : "") +
             (p.model ? '<span class="tag plain">' + esc(p.model) + "</span>" : "") +
           "</div>" +
-          "<h2>" + esc(p.title) + "</h2>" +
-          (p.summary ? '<p class="ui muted" style="font-size:.92rem;margin:0">' + p.summary + "</p>" : "") +
+          "<h2>" + esc(titleText) + "</h2>" +
+          (sumText ? '<p class="ui muted" style="font-size:.92rem;margin:0">' + sumText + "</p>" : "") +
           (function () {
             var t = traceFor(p);
             var btns = [];
-            if (t) btns.push('<a class="btn primary" href="demos.html#' + esc(t.id) + '">▶ Replay this proof in Demos</a>');
+            if (t) btns.push('<a class="btn primary" href="demos.html#' + esc(t.id) + '">' + esc(ui("replayInDemosCta") || "▶ Replay this proof in Demos") + "</a>");
             (p.links || []).forEach(function (l) {
-              btns.push('<a class="btn" ' + linkAttrs(l.href) + ">" + esc(l.label) + "</a>");
+              btns.push('<a class="btn" ' + linkAttrs(l.href) + ">" + esc(L(l, "label") || l.label) + "</a>");
             });
             if (!btns.length) return "";
             return '<div class="replay-cta">' + btns.join("") +
-              (t ? '<span class="mono">' + t.stats.nodes + " DAG nodes · " + t.stats.probes.toLocaleString("en-US") + " Lean probes" +
-                (t.stats.dropped ? " · " + t.stats.dropped + " dropped plans" : "") + "</span>" : "") +
+              (t ? '<span class="mono">' + t.stats.nodes + esc(ui("dagNodesCount") || " DAG nodes · ") + t.stats.probes.toLocaleString("en-US") + esc(ui("leanProbesCount") || " Lean probes") +
+                (t.stats.dropped ? " · " + t.stats.dropped + esc(ui("droppedPlansCount") || " dropped plans") : "") + "</span>" : "") +
               "</div>";
           })() +
         "</header>";
       if (p.stats && p.stats.length) {
-        html += '<dl class="kv">' + p.stats.map(function (s) { return "<div><dt>" + esc(s.k) + "</dt><dd>" + esc(s.v) + "</dd></div>"; }).join("") + "</dl>";
+        html += '<dl class="kv">' + p.stats.map(function (s) {
+          return "<div><dt>" + esc(L(s, "k")) + "</dt><dd>" + esc(L(s, "v")) + "</dd></div>";
+        }).join("") + "</dl>";
       }
       html += '<div class="prose">';
-      if (p.intro) html += "<p>" + p.intro + "</p>";
-      html += block("def-box", "Problem definition.", p.definition);
-      if (p.note) html += "<p>" + p.note + "</p>";
-      html += block("thm-box", "Target theorem.", p.theorem);
-      if (p.existing) html += "<h3>" + esc(p.existingTitle || "Existing formalization by OpenAI") + "</h3><p>" + p.existing + "</p>";
-      if (p.process && p.process.length) {
-        html += "<h3>How Turing Agent verified it</h3>" + p.process.map(function (t) { return "<p>" + t + "</p>"; }).join("");
+      var introHtml = L(p, "intro");
+      var defHtml = L(p, "definition");
+      var noteHtml = L(p, "note");
+      var thmHtml = L(p, "theorem");
+      var existHtml = L(p, "existing");
+      var existTitle = L(p, "existingTitle") || ui("existingDefaultTitle") || "Existing formalization by OpenAI";
+      var procList = (isZh() && p.process_zh && p.process_zh.length) ? p.process_zh : p.process;
+
+      if (introHtml) html += "<p>" + introHtml + "</p>";
+      html += block("def-box", ui("problemDefKind") || "Problem definition.", defHtml);
+      if (noteHtml) html += "<p>" + noteHtml + "</p>";
+      html += block("thm-box", ui("targetThmKind") || "Target theorem.", thmHtml);
+      if (existHtml) html += "<h3>" + esc(existTitle) + "</h3><p>" + existHtml + "</p>";
+      if (procList && procList.length) {
+        html += "<h3>" + esc(ui("howVerifiedTitle") || "How Turing Agent verified it") + "</h3>" + procList.map(function (t) { return "<p>" + t + "</p>"; }).join("");
       }
       (p.code || []).forEach(function (c) {
-        html += (c.title ? "<h3>" + esc(c.title) + "</h3>" : "") + '<pre class="code"><code>' + esc(c.lean || c.text || "") + "</code></pre>";
+        var cTitle = L(c, "title");
+        html += (cTitle ? "<h3>" + esc(cTitle) + "</h3>" : "") + '<pre class="code"><code>' + esc(c.lean || c.text || "") + "</code></pre>";
       });
       if (p.video && p.video.src) {
+        var vCap = L(p.video, "caption");
         html += '<figure class="figure" style="margin-top:1.4rem"><div class="mat video-mat"><video class="showcase" src="' + esc(ver(p.video.src)) + '"' +
           (p.video.poster ? ' poster="' + esc(ver(p.video.poster)) + '"' : "") +
           ' muted loop playsinline controls preload="metadata"></video></div>' +
-          (p.video.caption ? "<figcaption>" + p.video.caption + "</figcaption>" : "") + "</figure>";
+          (vCap ? "<figcaption>" + vCap + "</figcaption>" : "") + "</figure>";
       }
       if (p.figure && p.figure.src) {
-        html += '<figure class="figure" style="margin-top:1.4rem"><div class="mat"><img class="zoomable" loading="lazy" src="' + esc(ver(p.figure.src)) + '" alt="' + esc(p.title) + ' proof DAG"></div>' +
-          (p.figure.caption ? "<figcaption>" + p.figure.caption + "</figcaption>" : "") + "</figure>";
+        var fCap = L(p.figure, "caption");
+        html += '<figure class="figure" style="margin-top:1.4rem"><div class="mat"><img class="zoomable" loading="lazy" src="' + esc(ver(p.figure.src)) + '" alt="' + esc(titleText) + ' proof DAG"></div>' +
+          (fCap ? "<figcaption>" + fCap + "</figcaption>" : "") + "</figure>";
       } else if (p.liveDagTrace) {
         html += '<figure class="figure" style="margin-top:1.4rem">' +
           '<div class="spotlight-dag-card" style="max-height:none">' +
             '<div class="spotlight-dag-head">' +
-              '<div class="dag-head-meta"><span class="dag-badge">Verified Proof DAG</span><span class="dag-info">' + esc(p.title) + '</span></div>' +
-              '<a class="btn primary dag-replay-btn" href="demos.html#' + esc(p.liveDagTrace) + '">▶ Step-by-step Replay</a>' +
-            '</div>' +
+              '<div class="dag-head-meta"><span class="dag-badge">' + esc(ui("verifiedDagBadge") || "Verified Proof DAG") + '</span><span class="dag-info">' + esc(titleText) + "</span></div>" +
+              '<a class="btn primary dag-replay-btn" href="demos.html#' + esc(p.liveDagTrace) + '">' + esc(ui("stepReplayBtn") || "▶ Step-by-step Replay") + "</a>" +
+            "</div>" +
             '<div class="dag-wrap spotlight-dag-wrap" id="detail-dag-wrap" style="max-height:520px"><div class="dag" id="detail-dag"></div></div>' +
-          '</div>' +
-          '<figcaption><b>Verified 40-node proof dependency graph</b> from root theorem <code>QCSD_main</code> down to ring-algebra, Boolean tensor-network, register-machine, and TM-compiler leaves.</figcaption>' +
-        '</figure>';
+          "</div>" +
+          "<figcaption>" + (ui("qcsdDagCaptionHtml") || "") + "</figcaption>" +
+        "</figure>";
       }
       if (p.links && p.links.length) {
         html += '<div class="links" style="margin-top:1.2rem">' + p.links.map(function (l) {
-          return '<a class="btn" ' + linkAttrs(l.href) + ">" + esc(l.label) + "</a>";
+          return '<a class="btn" ' + linkAttrs(l.href) + ">" + esc(L(l, "label") || l.label) + "</a>";
         }).join("") + "</div>";
       }
       html += "</div></article>";
@@ -486,37 +564,67 @@
 
     function select(slug, opts) {
       state.slug = slug;
-      $all(".pitem", listEl).forEach(function (b) { b.setAttribute("aria-selected", b.getAttribute("data-slug") === slug ? "true" : "false"); });
+      if (listEl) {
+        $all(".pitem", listEl).forEach(function (b) { b.setAttribute("aria-selected", b.getAttribute("data-slug") === slug ? "true" : "false"); });
+      }
       drawDetail();
       if (opts && opts.push && history.replaceState) history.replaceState(null, "", "#" + slug);
       if (opts && opts.scroll && window.matchMedia("(max-width: 960px)").matches) detailEl.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
-    listEl.addEventListener("click", function (e) {
-      var b = e.target.closest(".pitem"); if (!b) return;
-      select(b.getAttribute("data-slug"), { push: true, scroll: true });
-    });
-    $("#p-search", root).addEventListener("input", function (e) { state.q = e.target.value.trim().toLowerCase(); drawList(); });
-    var colEl = $("#p-collections", root);
-    if (colEl) colEl.addEventListener("click", function (e) {
-      var b = e.target.closest(".pill"); if (!b) return;
-      state.collection = b.getAttribute("data-collection");
-      $all(".pill", e.currentTarget).forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-      drawList();
-    });
-    $("#p-areas", root).addEventListener("click", function (e) {
-      var b = e.target.closest(".pill"); if (!b) return;
-      state.area = b.getAttribute("data-area");
-      $all(".pill", e.currentTarget).forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-      drawList();
-    });
-    var stEl = $("#p-status", root);
-    if (stEl) stEl.addEventListener("click", function (e) {
-      var b = e.target.closest(".pill"); if (!b) return;
-      state.status = b.getAttribute("data-status");
-      $all(".pill", e.currentTarget).forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-      drawList();
-    });
+    function mountShell() {
+      root.innerHTML =
+        '<aside class="explorer-side">' +
+          '<input id="p-search" class="search" type="search" value="' + esc(state.q) + '" placeholder="' + esc(ui("searchPlaceholder") || "Search title, ID, area…") + '" aria-label="' + esc(ui("searchPlaceholder") || "Search formalizations") + '">' +
+          (collections.length > 1 ?
+            '<div class="pills" id="p-collections" aria-label="Filter by source">' +
+              '<button type="button" class="pill" data-collection="all" aria-pressed="' + (state.collection === "all" ? "true" : "false") + '">' + esc(ui("allSources") || "All sources") + "</button>" +
+              collections.map(function (c) { return '<button type="button" class="pill" data-collection="' + esc(c) + '" aria-pressed="' + (state.collection === c ? "true" : "false") + '">' + esc(filterLabel(c)) + "</button>"; }).join("") +
+            "</div>" : "") +
+          '<div class="pills" id="p-areas" aria-label="Filter by area">' +
+            '<button type="button" class="pill" data-area="all" aria-pressed="' + (state.area === "all" ? "true" : "false") + '">' + esc(ui("allAreas") || "All areas") + "</button>" +
+            areas.map(function (a) { return '<button type="button" class="pill" data-area="' + esc(a) + '" aria-pressed="' + (state.area === a ? "true" : "false") + '">' + esc(filterLabel(a)) + "</button>"; }).join("") +
+          "</div>" +
+          (statuses.length > 1 ?
+            '<div class="pills" id="p-status" aria-label="Filter by status">' +
+              '<button type="button" class="pill" data-status="all" aria-pressed="' + (state.status === "all" ? "true" : "false") + '">' + esc(ui("anyStatus") || "Any status") + "</button>" +
+              statuses.map(function (s) { return '<button type="button" class="pill" data-status="' + esc(s) + '" aria-pressed="' + (state.status === s ? "true" : "false") + '">' + esc(statusInfo(s).label) + "</button>"; }).join("") +
+            "</div>" : "") +
+          '<div class="count" id="p-count"></div>' +
+          '<div class="plist" id="p-list" role="listbox" aria-label="Formalizations"></div>' +
+        "</aside>" +
+        '<div id="p-detail"></div>';
+
+      listEl = $("#p-list", root);
+      detailEl = $("#p-detail", root);
+      countEl = $("#p-count", root);
+      colEl = $("#p-collections", root);
+
+      listEl.addEventListener("click", function (e) {
+        var b = e.target.closest(".pitem"); if (!b) return;
+        select(b.getAttribute("data-slug"), { push: true, scroll: true });
+      });
+      $("#p-search", root).addEventListener("input", function (e) { state.q = e.target.value.trim().toLowerCase(); drawList(); });
+      if (colEl) colEl.addEventListener("click", function (e) {
+        var b = e.target.closest(".pill"); if (!b) return;
+        state.collection = b.getAttribute("data-collection");
+        $all(".pill", e.currentTarget).forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        drawList();
+      });
+      $("#p-areas", root).addEventListener("click", function (e) {
+        var b = e.target.closest(".pill"); if (!b) return;
+        state.area = b.getAttribute("data-area");
+        $all(".pill", e.currentTarget).forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        drawList();
+      });
+      var stEl = $("#p-status", root);
+      if (stEl) stEl.addEventListener("click", function (e) {
+        var b = e.target.closest(".pill"); if (!b) return;
+        state.status = b.getAttribute("data-status");
+        $all(".pill", e.currentTarget).forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        drawList();
+      });
+    }
 
     var aliases = {
       "qcsd": "qcsd-subexponential",
@@ -560,6 +668,8 @@
       }
       return false;
     }
+
+    mountShell();
     window.addEventListener("hashchange", function () { applyHashRoute(true); });
 
     if (!applyHashRoute(false)) {
@@ -569,6 +679,14 @@
     } else {
       setTimeout(function () { root.scrollIntoView({ block: "start" }); }, 0);
     }
+
+    explorerController = {
+      rebuild: function () {
+        mountShell();
+        drawList();
+        drawDetail();
+      }
+    };
   }
 
   /* ---------- demos gallery ---------- */
@@ -576,7 +694,6 @@
     var grid = $("#demo-grid");
     var D = TA.demos;
     if (!grid || !D) return;
-    // non-trace demos only: proof traces live in the viewer at the top of demos.html
     var items = D.items || [];
     var sec = $("#more-demos");
     if (sec) sec.hidden = !items.length;
@@ -588,27 +705,27 @@
 
     function draw() {
       var shown = items.filter(function (d) { return active === "all" || d.category === active; });
-      if (!shown.length) { grid.innerHTML = '<div class="empty" style="grid-column:1/-1">Nothing here yet.</div>'; return; }
+      if (!shown.length) { grid.innerHTML = '<div class="empty" style="grid-column:1/-1">' + esc(ui("nothingHere") || "Nothing here yet.") + "</div>"; return; }
       grid.innerHTML = shown.map(demoCard).join("");
     }
 
     if (filterEl) {
-      filterEl.innerHTML = '<button type="button" class="pill" data-cat="all" aria-pressed="true">All (' + items.length + ")</button>" +
+      filterEl.innerHTML = '<button type="button" class="pill" data-cat="all" aria-pressed="true">' + esc(ui("allFilterPrefix") || "All") + " (" + items.length + ")</button>" +
         cats.map(function (c) {
           var n = items.filter(function (d) { return d.category === c; }).length;
           return '<button type="button" class="pill" data-cat="' + esc(c) + '" aria-pressed="false">' + esc(c) + " (" + n + ")</button>";
         }).join("");
-      filterEl.addEventListener("click", function (e) {
+      filterEl.onclick = function (e) {
         var b = e.target.closest(".pill"); if (!b) return;
         active = b.getAttribute("data-cat");
         $all(".pill", filterEl).forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
         draw();
-      });
+      };
     }
     draw();
   }
 
-  /* ---------- news page (news.html) ---------- */
+  /* ---------- news (home + news.html) ---------- */
   function todayStr() {
     var d = new Date();
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
@@ -626,9 +743,11 @@
     }).slice(0, 2);
 
     mount.innerHTML = latest.map(function (item) {
-      return '<li><time datetime="' + esc(item.date) + '">' + esc(item.date) + '</time>' +
-        '<div><h3><a href="news.html#' + esc(item.id) + '">' + esc(item.homeTitle || item.title) + '</a></h3>' +
-        (item.homeSummary ? '<p>' + esc(item.homeSummary) + '</p>' : "") + '</div></li>';
+      var titleText = L(item, "homeTitle") || L(item, "title");
+      var sumText = L(item, "homeSummary");
+      return '<li><time datetime="' + esc(item.date) + '">' + esc(item.date) + "</time>" +
+        '<div><h3><a href="news.html#' + esc(item.id) + '">' + esc(titleText) + "</a></h3>" +
+        (sumText ? "<p>" + esc(sumText) + "</p>" : "") + "</div></li>";
     }).join("");
   }
 
@@ -636,68 +755,92 @@
     var up = $("#news-upcoming"), list = $("#news-list");
     if (!TA.news || (!up && !list)) return;
     var introEl = $("#news-intro");
-    if (introEl && TA.news.intro) introEl.textContent = TA.news.intro;
+    var introText = L(TA.news, "intro");
+    if (introEl && introText) introEl.textContent = introText;
     var today = todayStr();
     var all = newsItems();
     var upcoming = all.filter(function (s) { return (s.date || "") > today; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
     var done = all.filter(function (s) { return (s.date || "") <= today; }).sort(function (a, b) { return a.date < b.date ? 1 : -1; });
 
-    // open the item named in the URL (news.html#<id>), else the latest one with a full program
     var hash = decodeURIComponent(location.hash.replace(/^#/, ""));
     var withProgram = all.filter(function (s) { return s.program || s.intro || s.photo; })
       .sort(function (a, b) { return a.date < b.date ? 1 : -1; });
     var openId = all.filter(function (s) { return s.id && s.id === hash; })[0] || withProgram[0] || null;
 
-    function speakerLine(list) {
-      return (list || []).map(function (p) {
-        return '<span class="spk"><b>' + esc(p.name) + "</b>" + (p.affil ? " · " + esc(p.affil) : "") + "</span>";
+    function speakerLine(spkList) {
+      return (spkList || []).map(function (p) {
+        var nameText = L(p, "name") || p.name;
+        var affilText = L(p, "affil") || p.affil;
+        return '<span class="spk"><b>' + esc(nameText) + "</b>" + (affilText ? " · " + esc(affilText) : "") + "</span>";
       }).join("");
     }
     function item(it) {
-      var hasMore = it.abstract || (it.bios && it.bios.length);
+      var biosList = (isZh() && it.bios_zh && it.bios_zh.length) ? it.bios_zh : it.bios;
+      var absText = L(it, "abstract");
+      var hasMore = absText || (biosList && biosList.length);
+      var primaryTitle = isZh() && it.title_zh ? it.title_zh : it.title;
+      var secondaryTitle = isZh()
+        ? (it.title_zh && it.title !== it.title_zh ? it.title : "")
+        : (it.title_zh || "");
+      var moreSummary = (biosList || []).length > 1
+        ? (ui("absSpeakerPlural") || "Abstract & speakers")
+        : (ui("absSpeakerSingle") || "Abstract & speaker");
       return '<div class="prog-item' + (it.kind === "break" ? " brk" : "") + '">' +
         '<div class="prog-time">' + esc(it.time || "") + "</div>" +
         "<div>" +
-          '<div class="prog-title">' + esc(it.title) + "</div>" +
-          (it.title_zh ? '<div class="prog-zh">' + esc(it.title_zh) + "</div>" : "") +
+          '<div class="prog-title">' + esc(primaryTitle) + "</div>" +
+          (secondaryTitle ? '<div class="prog-zh">' + esc(secondaryTitle) + "</div>" : "") +
           (it.speakers ? '<div class="prog-spk">' + speakerLine(it.speakers) + "</div>" : "") +
-          (hasMore ? '<details class="prog-more"><summary>Abstract &amp; speaker' + ((it.bios || []).length > 1 ? "s" : "") + "</summary>" +
-            (it.abstract ? '<p class="prog-abs">' + esc(it.abstract) + "</p>" : "") +
-            (it.bios || []).map(function (b) { return '<p class="prog-bio">' + b + "</p>"; }).join("") +
+          (hasMore ? '<details class="prog-more"><summary>' + esc(moreSummary) + "</summary>" +
+            (absText ? '<p class="prog-abs">' + esc(absText) + "</p>" : "") +
+            (biosList || []).map(function (b) { return '<p class="prog-bio">' + b + "</p>"; }).join("") +
           "</details>" : "") +
         "</div></div>";
     }
     function detail(s) {
       if (!(s.program || s.intro || s.photo)) return "";
-      var html = '<details class="ws-detail"' + (s === openId ? " open" : "") + "><summary>Program, abstracts &amp; photos</summary>" +
+      var subText = L(s, "subtitle");
+      var introHtml = L(s, "intro");
+      var photoCap = s.photo ? L(s.photo, "caption") : "";
+      var html = '<details class="ws-detail"' + (s === openId ? " open" : "") + "><summary>" + esc(ui("progSummaryLabel") || "Program, abstracts & photos") + "</summary>" +
         '<div class="ws-body">' +
           '<div class="ws-top">' +
             "<div>" +
-              (s.subtitle ? '<p class="ws-sub">' + esc(s.subtitle) + "</p>" : "") +
-              (s.intro ? '<p class="ws-intro">' + s.intro + "</p>" : "") +
+              (subText ? '<p class="ws-sub">' + esc(subText) + "</p>" : "") +
+              (introHtml ? '<p class="ws-intro">' + introHtml + "</p>" : "") +
             "</div>" +
-            (s.poster ? '<figure class="ws-poster"><img class="zoomable" loading="lazy" src="' + esc(ver(s.poster)) + '" alt="Workshop poster: ' + esc(s.title) + '"><figcaption>Poster · click to enlarge</figcaption></figure>' : "") +
+            (s.poster ? '<figure class="ws-poster"><img class="zoomable" loading="lazy" src="' + esc(ver(s.poster)) + '" alt="' + esc(L(s, "title")) + '"><figcaption>' + esc(ui("posterCaption") || "Poster · click to enlarge") + "</figcaption></figure>" : "") +
           "</div>" +
           (s.program || []).map(function (sec) {
-            return '<section class="prog-sec"><div class="prog-head"><span>' + esc(sec.name) + "</span>" + (sec.time ? "<span>" + esc(sec.time) + "</span>" : "") + "</div>" +
+            return '<section class="prog-sec"><div class="prog-head"><span>' + esc(L(sec, "name")) + "</span>" + (sec.time ? "<span>" + esc(sec.time) + "</span>" : "") + "</div>" +
               (sec.items || []).map(item).join("") + "</section>";
           }).join("") +
-          (s.photo && s.photo.src ? '<figure class="ws-photo"><img class="zoomable" loading="lazy" src="' + esc(ver(s.photo.src)) + '" alt="' + esc(s.photo.caption || "Workshop photo") + '">' +
-            (s.photo.caption ? "<figcaption>" + esc(s.photo.caption) + "</figcaption>" : "") + "</figure>" : "") +
+          (s.photo && s.photo.src ? '<figure class="ws-photo"><img class="zoomable" loading="lazy" src="' + esc(ver(s.photo.src)) + '" alt="' + esc(photoCap || "Workshop photo") + '">' +
+            (photoCap ? "<figcaption>" + esc(photoCap) + "</figcaption>" : "") + "</figure>" : "") +
         "</div></details>";
       return html;
     }
     function row(s) {
+      var typeText = L(s, "type");
+      var timeText = L(s, "time");
+      var placeText = L(s, "place");
+      var seriesText = L(s, "series");
+      var sumHtml = L(s, "summary");
+      var spkText = L(s, "speakers");
+      var primaryTitle = isZh() && s.title_zh ? s.title_zh : s.title;
+      var secondaryTitle = isZh()
+        ? (s.title_zh && s.title !== s.title_zh ? s.title : "")
+        : (s.title_zh || "");
       return '<div class="row"' + (s.id ? ' id="' + esc(s.id) + '"' : "") + ">" +
-        '<div class="when">' + (s.type ? '<span class="tag warm news-type">' + esc(s.type) + "</span>" : "") + esc(s.date || "") +
-          (s.time ? "<br>" + esc(s.time) : "") + (s.place ? "<br>" + esc(s.place) : "") + "</div>" +
+        '<div class="when">' + (typeText ? '<span class="tag warm news-type">' + esc(typeText) + "</span>" : "") + esc(s.date || "") +
+          (timeText ? "<br>" + esc(timeText) : "") + (placeText ? "<br>" + esc(placeText) : "") + "</div>" +
         "<div>" +
-          (s.series ? '<div class="ws-series">' + esc(s.series) + "</div>" : "") +
-          "<h3>" + esc(s.title) + "</h3>" +
-          (s.title_zh ? '<div class="prog-zh" style="margin-top:2px">' + esc(s.title_zh) + "</div>" : "") +
-          (s.summary ? "<p>" + s.summary + "</p>" : "") +
-          (s.speakers ? '<div class="who">' + esc(s.speakers) + "</div>" : "") +
-          (s.links && s.links.length ? '<div class="links">' + s.links.map(function (l) { return "<a " + linkAttrs(l.href) + ">" + esc(l.label) + "</a>"; }).join("") + "</div>" : "") +
+          (seriesText ? '<div class="ws-series">' + esc(seriesText) + "</div>" : "") +
+          "<h3>" + esc(primaryTitle) + "</h3>" +
+          (secondaryTitle ? '<div class="prog-zh" style="margin-top:2px">' + esc(secondaryTitle) + "</div>" : "") +
+          (sumHtml ? "<p>" + sumHtml + "</p>" : "") +
+          (spkText ? '<div class="who">' + esc(spkText) + "</div>" : "") +
+          (s.links && s.links.length ? '<div class="links">' + s.links.map(function (l) { return "<a " + linkAttrs(l.href) + ">" + esc(L(l, "label") || l.label) + "</a>"; }).join("") + "</div>" : "") +
         "</div>" +
         detail(s) +
         "</div>";
@@ -705,11 +848,7 @@
     var upSec = $("#news-upcoming-sec");
     if (upSec) upSec.hidden = !upcoming.length;
     if (up) up.innerHTML = upcoming.map(row).join("");
-    if (list) list.innerHTML = done.length ? done.map(row).join("") : '<div class="empty" style="border:0">No news yet.</div>';
-    if (hash && openId && openId.id === hash) {
-      var target = document.getElementById(hash);
-      if (target) setTimeout(function () { target.scrollIntoView({ block: "start" }); }, 0);
-    }
+    if (list) list.innerHTML = done.length ? done.map(row).join("") : '<div class="empty" style="border:0">' + esc(ui("noNewsYet") || "No news yet.") + "</div>";
   }
 
   /* ---------- lightbox for figures ---------- */
@@ -720,7 +859,7 @@
         var lb = document.createElement("div");
         lb.className = "lightbox";
         lb.setAttribute("role", "dialog");
-        lb.setAttribute("aria-label", "Enlarged figure");
+        lb.setAttribute("aria-label", ui("enlargedFigureAria") || "Enlarged figure");
         lb.innerHTML = '<img src="' + esc(img.currentSrc || img.src) + '" alt="' + esc(img.alt) + '">';
         document.body.appendChild(lb);
         var close = function () { lb.remove(); document.removeEventListener("keydown", onKey); };
@@ -737,7 +876,9 @@
       var b = e.target.closest("[data-copy]"); if (!b) return;
       var src = document.getElementById(b.getAttribute("data-copy"));
       if (!src) return;
-      copyText(src.textContent.trim()).then(function (ok) { toast(ok ? "Copied to clipboard" : "Copy failed — select the text manually"); });
+      copyText(src.textContent.trim()).then(function (ok) {
+        toast(ok ? (ui("copiedToast") || "Copied to clipboard") : (ui("copyFailToast") || "Copy failed — select the text manually"));
+      });
     });
   }
 
@@ -746,43 +887,56 @@
     var mount = $("#people"), P = TA.people;
     if (!mount || !P) return;
     var introEl = $("#people-intro");
-    if (introEl && P.intro) introEl.textContent = P.intro;
+    var introText = L(P, "intro");
+    if (introEl && introText) introEl.textContent = introText;
     var roleLabels = {};
-    (P.roles || []).forEach(function (role) { roleLabels[role.mark] = role.label; });
+    (P.roles || []).forEach(function (role) { roleLabels[role.mark] = L(role, "label"); });
+    var useZh = isZh();
+
     function person(m) {
       var refs = (m.affiliations || []).concat(m.marks || []);
       var links = refs.map(function (ref) {
         var target = typeof ref === "number" ? "#affiliation-" + ref : "#author-notes";
-        var label = roleLabels[ref] || "Author reference " + ref;
+        var label = roleLabels[ref] || ("Author reference " + ref);
         var roleClass = typeof ref === "number" ? "" : ' class="author-role-mark"';
-        return '<a' + roleClass + ' href="' + esc(target) + '" aria-label="' + esc(label) + '" title="' + esc(label) + '">' + esc(ref) + '</a>';
+        return "<a" + roleClass + ' href="' + esc(target) + '" aria-label="' + esc(label) + '" title="' + esc(label) + '">' + esc(ref) + "</a>";
       }).join(", ");
+
+      var primaryName = (useZh && m.name_zh) ? m.name_zh : m.name;
+      var secondaryName = useZh
+        ? (m.name_zh ? m.name : "")
+        : (m.name_zh || "");
+
       return '<article class="person">' +
         '<div class="person-portrait">' +
-          (m.photo ? '<img class="person-photo" loading="lazy" src="' + esc(ver(m.photo)) + '" alt="' + esc(m.name) + '" width="112" height="112">'
+          (m.photo ? '<img class="person-photo" loading="lazy" src="' + esc(ver(m.photo)) + '" alt="' + esc(primaryName) + '" width="112" height="112">'
                    : '<div class="person-photo" aria-hidden="true"></div>') +
-        '</div>' +
-        '<h3 class="person-name">' + esc(m.name) +
-          (refs.length ? '<sup class="person-refs">' + links + '</sup>' : "") + '</h3>' +
-        (m.name_zh ? '<div class="person-zh" lang="zh">' + esc(m.name_zh) + "</div>" : "") +
+        "</div>" +
+        '<h3 class="person-name">' + esc(primaryName) +
+          (refs.length ? '<sup class="person-refs">' + links + "</sup>" : "") + "</h3>" +
+        (secondaryName ? '<div class="person-zh"' + (useZh ? "" : ' lang="zh"') + ">" + esc(secondaryName) + "</div>" : "") +
       "</article>";
     }
+
     mount.innerHTML = (P.groups || []).map(function (g) {
+      var gTitle = L(g, "title");
       return '<div class="people-group">' +
-        (g.title ? '<h2 class="people-title">' + esc(g.title) + "</h2>" : "") +
+        (gTitle ? '<h2 class="people-title">' + esc(gTitle) + "</h2>" : "") +
         '<div class="people-grid">' + (g.members || []).map(person).join("") + "</div></div>";
     }).join("");
+
     var notes = $("#author-notes");
     if (notes) notes.innerHTML = (P.roles || []).map(function (role) {
-      return '<span><sup class="author-role-mark">' + esc(role.mark) + '</sup> ' + esc(role.label) + '</span>';
-    }).join(", ");
+      return '<span><sup class="author-role-mark">' + esc(role.mark) + "</sup> " + esc(L(role, "label")) + "</span>";
+    }).join(useZh ? "，" : ", ");
+
     var affiliations = $("#people-affiliations");
     if (affiliations) affiliations.innerHTML = (P.affiliations || []).map(function (affiliation) {
       return '<li id="affiliation-' + esc(affiliation.id) + '">' +
-        '<span class="affiliation-number">' + esc(affiliation.id) + '</span>' +
-        '<div><h3 class="affiliation-institution">' + esc(affiliation.institution) + '</h3>' +
-          '<p>' + esc(affiliation.unit) + '</p></div>' +
-      '</li>';
+        '<span class="affiliation-number">' + esc(affiliation.id) + "</span>" +
+        '<div><h3 class="affiliation-institution">' + esc(L(affiliation, "institution")) + "</h3>" +
+          "<p>" + esc(L(affiliation, "unit")) + "</p></div>" +
+      "</li>";
     }).join("");
   }
 
@@ -794,6 +948,7 @@
   }
 
   /* ---------- OpenAI spotlight carousel on home ---------- */
+  var refreshSpotlightI18n = null;
   function wireSpotlightCarousel() {
     var root = $("#spotlight-carousel");
     if (!root) return;
@@ -876,6 +1031,18 @@
       animFrame = requestAnimationFrame(updateProgress);
     }
 
+    function updatePauseTexts() {
+      if (pauseBtn) {
+        pauseBtn.innerHTML = isManualPaused ? (ui("pauseBtnResume") || "▶ Resume") : (ui("pauseBtnPause") || "❚❚ Pause");
+        pauseBtn.setAttribute("aria-label", isManualPaused ? (ui("pauseAriaResume") || "Resume auto-slide") : (ui("pauseAriaPause") || "Pause auto-slide"));
+      }
+      if (tip) {
+        tip.textContent = isManualPaused
+          ? (ui("spotTipPaused") || "Auto-slide paused")
+          : (isHovered ? (ui("spotTipHover") || "Paused (hovering)") : (ui("spotTipAuto") || "Auto-advances · Hover to pause"));
+      }
+    }
+
     function go(i, opts) {
       cur = (i + tabs.length) % tabs.length;
       track.style.transform = "translateX(" + (-100 * cur) + "%)";
@@ -909,9 +1076,7 @@
     }
 
     tabs.forEach(function (t, j) {
-      t.addEventListener("click", function () {
-        go(j);
-      });
+      t.addEventListener("click", function () { go(j); });
     });
 
     if (prevBtn) prevBtn.addEventListener("click", function () { go(cur - 1); });
@@ -919,13 +1084,7 @@
 
     function setPauseState(paused, manual) {
       if (manual) isManualPaused = paused;
-      if (pauseBtn) {
-        pauseBtn.innerHTML = isManualPaused ? "▶ Resume" : "❚❚ Pause";
-        pauseBtn.setAttribute("aria-label", isManualPaused ? "Resume auto-slide" : "Pause auto-slide");
-      }
-      if (tip) {
-        tip.textContent = isManualPaused ? "Auto-slide paused" : (isHovered ? "Paused (hovering)" : "Auto-advances · Hover to pause");
-      }
+      updatePauseTexts();
       if (isManualPaused || isHovered) {
         if (animFrame) cancelAnimationFrame(animFrame);
       } else {
@@ -948,7 +1107,6 @@
       setPauseState(isManualPaused, false);
     });
 
-    // Keyboard navigation
     var tablist = root.querySelector('[role="tablist"]');
     if (tablist) {
       tablist.addEventListener("keydown", function (e) {
@@ -959,7 +1117,6 @@
       });
     }
 
-    // Touch swipe support
     if (vp) {
       var sx = null, sy = null;
       vp.addEventListener("touchstart", function (e) {
@@ -983,14 +1140,19 @@
       window.addEventListener("load", fitHeight);
     }
 
-    // Render math formulas on all slides
     slides.forEach(function (s) { renderMath(s); });
-
-    // Initial position
+    updatePauseTexts();
     go(0);
+
+    refreshSpotlightI18n = function () {
+      updatePauseTexts();
+      slides.forEach(function (s) { renderMath(s); });
+      fitHeight();
+    };
   }
 
   /* ---------- Render Demo DAGs in Spotlight Cards ---------- */
+  var mountInlineTraceDag = null;
   function renderSpotlightDags() {
     var NS = "http://www.w3.org/2000/svg";
     var W = 168, H = 34, GX = 14, ROWGAP = 12, LAYERGAP = 42;
@@ -1016,7 +1178,6 @@
           if (has[c] && c !== n.id) { kids[n.id].push(c); parents[c].push(n.id); }
         });
       });
-      // Kahn's longest path layering
       var layer = {}, indeg = {}, q = [];
       ids.forEach(function (i) { layer[i] = 0; indeg[i] = parents[i].length; if (!indeg[i]) q.push(i); });
       while (q.length) {
@@ -1026,7 +1187,6 @@
       var L = [];
       ids.forEach(function (i) { (L[layer[i]] = L[layer[i]] || []).push(i); });
       L = L.filter(Boolean);
-      // barycentre sweeps
       var pos = {};
       function index() { L.forEach(function (row) { row.forEach(function (i, k) { pos[i] = k / Math.max(1, row.length - 1); }); }); }
       function bary(i, nb) { var a = nb[i]; if (!a.length) return pos[i]; return a.reduce(function (t, j) { return t + pos[j]; }, 0) / a.length; }
@@ -1181,8 +1341,9 @@
       renderOneDag({ id: traceId, hostId: hostSel, wrapId: wrapSel });
     };
   }
-  var mountInlineTraceDag = null;
 
+  /* ---------- initial render (snapshot static EN before KaTeX runs!) ---------- */
+  applyStaticI18n();
   renderBanner();
   renderFooter();
   wireVideos();
@@ -1192,7 +1353,6 @@
   fillCounts();
   renderFormalizationStats();
   renderResults();
-  renderFunnel();
   renderHomePanels();
   wireSliders();
   renderExplorer();
@@ -1202,4 +1362,20 @@
   renderPeople();
   wireLightbox();
   wireCopy();
+
+  /* ---------- reactive bilingual re-render on ta:langchange ---------- */
+  window.addEventListener("ta:langchange", function () {
+    applyStaticI18n();
+    renderBanner();
+    renderFooter();
+    if (refreshSpotlightI18n) refreshSpotlightI18n();
+    renderFormalizationStats();
+    renderResults();
+    renderHomePanels();
+    renderExplorer();
+    renderDemos();
+    renderHomeNews();
+    renderNewsPage();
+    renderPeople();
+  });
 })();
