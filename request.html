@@ -15,13 +15,13 @@
       if (mq && mq.addEventListener) mq.addEventListener("change", syncTheme);
     })();
   </script>
-  <link rel="icon" type="image/png" href="assets/img/favicon.png?v=202612090936">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png?v=202612090946">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <link rel="stylesheet" href="assets/css/inkstone-tokens.css?v=202612090936">
-  <link rel="stylesheet" href="assets/css/request.css?v=202612090936">
+  <link rel="stylesheet" href="assets/css/inkstone-tokens.css?v=202612090946">
+  <link rel="stylesheet" href="assets/css/request.css?v=202612090946">
 </head>
 <body>
   <header class="banner" id="banner"></header>
@@ -36,36 +36,12 @@
       <h1 class="ink-page-title" id="req-page-title" data-i18n="h1">Request Formal Verification</h1>
 
       <p class="ink-lede" data-i18n-html="ledeHtml">
-        Submit a self-contained theorem or technical lemma in <strong>mathematics</strong> or <strong>theoretical computer science</strong>. Our team selectively reviews requests for formalization readiness and deploys Turing Agent to produce an independently checked, <code>sorry</code>-free <strong>Lean 4</strong> proof.
+        Submit a self-contained theorem or technical lemma in <strong>mathematics</strong> or <strong>theoretical computer science</strong>. For selected submissions, our team will contact you and complete the formal verification.
       </p>
 
       <div class="ink-callout" data-tone="info">
         <span class="ink-tag" data-tone="success" data-i18n="noLoginTag">No Login Required</span>
-        <span data-i18n-html="noLoginTextHtml">Complete the form below to send your verification request and proof attachments directly to <code>chenyang4@pjlab.org.cn</code>.</span>
-      </div>
-
-      <div class="ink-steps-strip" aria-label="Verification workflow">
-        <div class="ink-step-chip">
-          <span class="ink-step-num">01</span>
-          <div class="ink-step-text">
-            <strong data-i18n="step1Title">Submit Problem &amp; Proof</strong>
-            <span data-i18n="step1Desc">Upload proof files &amp; submit online in one click.</span>
-          </div>
-        </div>
-        <div class="ink-step-chip">
-          <span class="ink-step-num">02</span>
-          <div class="ink-step-text">
-            <strong data-i18n="step2Title">Selective Review &amp; Lock</strong>
-            <span data-i18n="step2Desc">Team triage &amp; faithful Lean 4 statement lock.</span>
-          </div>
-        </div>
-        <div class="ink-step-chip">
-          <span class="ink-step-num">03</span>
-          <div class="ink-step-text">
-            <strong data-i18n="step3Title">Kernel-Verified Delivery</strong>
-            <span data-i18n="step3Desc">Parallel DAG search &amp; --trust=0 Lean package.</span>
-          </div>
-        </div>
+        <span data-i18n-html="noLoginTextHtml">Complete the form below to send your verification request and attachments directly to <code>chenyang4@pjlab.org.cn</code>.</span>
       </div>
     </section>
 
@@ -77,8 +53,6 @@
           <span class="ink-caption" data-i18n="formSubtitle">LaTeX math ($...$ and \[...\]) is supported in text fields.</span>
         </div>
         <div class="ink-toolbar-actions">
-          <button type="button" class="ink-btn" id="btn-toggle-preview" aria-pressed="false" data-i18n="btnPreview">Preview LaTeX Math</button>
-          <button type="button" class="ink-btn" id="btn-load-sample" data-i18n="btnSample">Load Sample</button>
           <button type="button" class="ink-btn" id="btn-clear-form" data-i18n="btnClear">Clear</button>
         </div>
       </div>
@@ -156,44 +130,50 @@
               <span class="ink-field-index">03</span>
               <span data-i18n="f3Label">Problem Description</span>
             </label>
-            <span class="ink-req-badge" data-i18n="requiredLabel">Required *</span>
+            <div class="ink-field-tools">
+              <button type="button" class="ink-btn ink-btn-sm" id="btn-preview-desc" aria-pressed="false" aria-controls="preview-description" data-i18n="btnPreview">Preview Math</button>
+              <span class="ink-req-badge" data-i18n="requiredLabel">Required *</span>
+            </div>
           </div>
-          <p class="ink-hint" data-i18n="f3Hint">State all definitions, domains, quantifiers, assumptions, and the exact target theorem.</p>
-          <textarea class="ink-textarea" id="f-description" name="description" rows="6" required
+          <p class="ink-hint" data-i18n="f3Hint">A brief summary of the problem background and main claim is sufficient.</p>
+          <textarea class="ink-textarea" id="f-description" name="description" rows="4" required
             data-i18n-placeholder="f3Placeholder"></textarea>
           <div class="ink-math-preview" id="preview-description" hidden></div>
-          <div class="ink-field-error" data-i18n="f3Error">Please provide the problem description and exact theorem statement.</div>
+          <div class="ink-field-error" data-i18n="f3Error">Please enter a brief problem description.</div>
         </div>
 
-        <!-- 04. Natural-Language Proof (File Upload + Text / Link) -->
+        <!-- 04. Detailed Description (File Upload + Text / Link) -->
         <div class="ink-field" id="field-proof">
           <div class="ink-label-row">
             <label class="ink-label" for="f-proof">
               <span class="ink-field-index">04</span>
-              <span data-i18n="f4Label">Natural-Language Proof</span>
+              <span data-i18n="f4Label">Detailed Description</span>
             </label>
-            <span class="ink-req-badge" data-i18n="requiredLabel">Required *</span>
+            <div class="ink-field-tools">
+              <button type="button" class="ink-btn ink-btn-sm" id="btn-preview-proof" aria-pressed="false" aria-controls="preview-proof" data-i18n="btnPreview">Preview Math</button>
+              <span class="ink-req-badge" data-i18n="requiredLabel">Required *</span>
+            </div>
           </div>
           <p class="ink-hint" data-i18n="f4Hint">
-            Please upload your proof in LaTeX (.tex or a LaTeX archive) or Markdown (.md), paste the proof text below, or provide a GitHub / arXiv link with exact section and theorem pointers.
+            Provide the full definitions, theorem statement, and proof. Please upload LaTeX (.tex or source archive) whenever possible — PDF is also fine if LaTeX is unavailable — or enter the details / GitHub / arXiv link below.
           </p>
 
           <div class="ink-upload-box">
             <div class="ink-upload-dragger" id="upload-dragger">
               <input class="ink-upload-input" id="f-proof-files" type="file" multiple
-                aria-label="Upload proof files">
-              <div class="ink-upload-title" data-i18n-html="uploadPromptHtml">Drag &amp; drop proof files here, or <span>browse files</span></div>
-              <div class="ink-upload-formats" data-i18n="uploadFormats">Please upload LaTeX (.tex or archive) or Markdown (.md) · Max 20 MB total</div>
+                aria-label="Upload attachments">
+              <div class="ink-upload-title" data-i18n-html="uploadPromptHtml">Drag &amp; drop files here, or <span>browse files</span></div>
+              <div class="ink-upload-formats" data-i18n="uploadFormats">Please upload LaTeX (.tex or archive) if possible; PDF is also fine · Max 20 MB total</div>
             </div>
             <div class="ink-upload-error" id="upload-format-error" hidden></div>
             <div class="ink-upload-summary" id="upload-size-summary" hidden></div>
             <div class="ink-file-list" id="proof-file-list" hidden></div>
           </div>
 
-          <textarea class="ink-textarea" id="f-proof" name="proof" rows="8"
+          <textarea class="ink-textarea" id="f-proof" name="proof" rows="7"
             data-i18n-placeholder="f4Placeholder"></textarea>
           <div class="ink-math-preview" id="preview-proof" hidden></div>
-          <div class="ink-field-error" data-i18n="f4Error">Please upload a proof attachment or enter the proof text / link.</div>
+          <div class="ink-field-error" data-i18n="f4Error">Please upload an attachment or enter the detailed description / link.</div>
         </div>
 
         <!-- 05. Contact & Manuscript Metadata -->
@@ -332,9 +312,9 @@
 
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-  <script src="data/site.js?v=202612090936"></script>
-  <script src="data/i18n.js?v=202612090936"></script>
-  <script src="assets/js/site.js?v=202612090936"></script>
-  <script src="assets/js/request.js?v=202612090936"></script>
+  <script src="data/site.js?v=202612090946"></script>
+  <script src="data/i18n.js?v=202612090946"></script>
+  <script src="assets/js/site.js?v=202612090946"></script>
+  <script src="assets/js/request.js?v=202612090946"></script>
 </body>
 </html>

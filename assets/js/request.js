@@ -30,6 +30,7 @@
     ".rar":      { kind: "ARCHIVE",  tone: "warning", textReadable: false },
     ".md":       { kind: "MARKDOWN", tone: "success", textReadable: true },
     ".markdown": { kind: "MARKDOWN", tone: "success", textReadable: true },
+    ".pdf":      { kind: "PDF",      tone: "info",    textReadable: false },
     ".txt":      { kind: "TEXT",     tone: "info",    textReadable: true }
   };
 
@@ -39,21 +40,14 @@
       eyebrow: "Shanghai AI Laboratory · Turing Agent",
       h1: "Request Formal Verification",
       ledeHtml:
-        "Submit a self-contained theorem or technical lemma in <strong>mathematics</strong> or <strong>theoretical computer science</strong>. Our team selectively reviews requests for formalization readiness and deploys Turing Agent to produce an independently checked, <code>sorry</code>-free <strong>Lean 4</strong> proof.",
+        "Submit a self-contained theorem or technical lemma in <strong>mathematics</strong> or <strong>theoretical computer science</strong>. For selected submissions, our team will contact you and complete the formal verification.",
       noLoginTag: "No Login Required",
       noLoginTextHtml:
-        "Complete the form below to send your verification request and proof attachments directly to <code>chenyang4@pjlab.org.cn</code>.",
-      step1Title: "Submit Problem & Proof",
-      step1Desc: "Upload proof files & submit online in one click.",
-      step2Title: "Selective Review & Lock",
-      step2Desc: "Triage readiness & lock the Lean 4 claim.",
-      step3Title: "Kernel-Verified Delivery",
-      step3Desc: "Parallel DAG search & --trust=0 package.",
+        "Complete the form below to send your verification request and attachments directly to <code>chenyang4@pjlab.org.cn</code>.",
 
       formTitle: "Verification Request Form",
       formSubtitle: "LaTeX math ($...$ and \\[...\\]) is supported in text fields.",
-      btnPreview: "Preview LaTeX Math",
-      btnSample: "Load Sample",
+      btnPreview: "Preview Math",
       btnClear: "Clear",
       requiredLabel: "Required *",
       optionalLabel: "Optional",
@@ -78,23 +72,23 @@
       f2Error: "Please specify your custom subfield when 'Other' is selected.",
 
       f3Label: "Problem Description",
-      f3Hint: "State all definitions, domains, quantifiers, assumptions, and the exact target theorem.",
+      f3Hint: "A brief summary of the problem background and main claim is sufficient.",
       f3Placeholder:
-        "State the mathematical objects, assumptions, and exact target theorem. Example:\nLet r >= 3 be an integer and f : {0,1}^{binom([n], r)} -> {0,1} be a vertex-permutation-invariant Boolean r-uniform hypergraph property under mu_p (0 < p < 1). Prove that there exists C_r > 0 depending only on r such that for all n >= r,\n\\[ \\operatorname{Var}_p(f) \\le \\frac{C_r}{(\\log n)^{r/(r-1)}} \\, I_p(f). \\]",
-      f3Error: "Please provide the problem description and exact theorem statement.",
+        "Briefly summarize the background and main claim ($...$ and \\[...\\] math supported).",
+      f3Error: "Please enter a brief problem description.",
 
-      f4Label: "Natural-Language Proof",
+      f4Label: "Detailed Description",
       f4Hint:
-        "Please upload your proof in LaTeX (.tex or a LaTeX archive) or Markdown (.md), paste the proof text below, or provide a GitHub / arXiv link with exact section and theorem pointers.",
-      uploadPromptHtml: "Drag & drop proof files here, or <span>browse files</span>",
-      uploadFormats: "Please upload LaTeX (.tex or archive) or Markdown (.md) · Max 20 MB total",
+        "Provide the full definitions, theorem statement, and proof. Please upload LaTeX (.tex or source archive) whenever possible — PDF is also fine if LaTeX is unavailable — or enter the details / GitHub / arXiv link below.",
+      uploadPromptHtml: "Drag & drop files here, or <span>browse files</span>",
+      uploadFormats: "Please upload LaTeX (.tex or archive) if possible; PDF is also fine · Max 20 MB total",
       btnInsertMd: "Insert text into box",
       btnRemoveFile: "Remove",
       oversizeErrorPrefix: "Skipped file(s) exceeding the 20 MB total limit: ",
-      sizeSummaryLabel: "Selected proof files",
+      sizeSummaryLabel: "Selected files",
       f4Placeholder:
-        "Paste your LaTeX or Markdown proof here, add notes for your uploaded files, or provide a direct GitHub / arXiv link if the proof is lengthy (e.g., https://arxiv.org/abs/... — Section 4, Proof of Theorem 1.2).",
-      f4Error: "Please upload a proof attachment or enter the proof text / link.",
+        "Enter detailed definitions, theorem statement, and proof notes here, or provide a GitHub / arXiv link with exact section and theorem pointers.",
+      f4Error: "Please upload an attachment or enter the detailed description / link.",
 
       emailLabel: "Contact Email",
       emailHint: "Used as the Reply-To address so our team can respond to your request.",
@@ -121,8 +115,8 @@
       sentTagOk: "Sent Successfully",
       sentTitleOk: "Your verification request has been sent to chenyang4@pjlab.org.cn",
       sentDetailOk: function (replyTo, fileCount) {
-        var base = "Our team will reply to " + replyTo + " after reviewing formalization readiness.";
-        return fileCount > 0 ? (base + " (" + fileCount + " proof file(s) attached.)") : base;
+        var base = "Our team will reply to " + replyTo + " after reviewing your submission.";
+        return fileCount > 0 ? (base + " (" + fileCount + " file(s) attached.)") : base;
       },
       sentTagErr: "Automatic Send Failed",
       sentTitleErr: "Could not reach the mail relay — manual email copy opened below",
@@ -170,11 +164,11 @@
       mailEmail: "Contact Email",
       mailAuthor: "Researcher / Affiliation",
       mailRef: "Preprint / Repository URL",
-      mailSec3: "3. PROBLEM DESCRIPTION & TARGET STATEMENT",
-      mailSec4: "4. NATURAL-LANGUAGE PROOF",
-      mailAttachedFiles: "Attached Proof File(s) (to be attached to this email):",
-      mailProofNotes: "Proof Text / Notes:",
-      mailSeeAttachments: "(Full proof provided in the attached file(s) listed above.)",
+      mailSec3: "3. PROBLEM DESCRIPTION",
+      mailSec4: "4. DETAILED DESCRIPTION",
+      mailAttachedFiles: "Attached File(s):",
+      mailProofNotes: "Detailed Description / Notes:",
+      mailSeeAttachments: "(Full details provided in the attached file(s) listed above.)",
       mailFooter: "Generated via Turing Agent"
     },
 
@@ -183,21 +177,14 @@
       eyebrow: "上海人工智能实验室 · Turing Agent",
       h1: "申请形式化验证",
       ledeHtml:
-        "如果您有<strong>数学</strong>或<strong>理论计算机科学</strong>方面表述完整的定理或技术引理，欢迎提交给我们。团队评估后会选取合适的问题，使用 Turing Agent 完成不含 <code>sorry</code>、通过独立内核检验的 <strong>Lean 4</strong> 证明。",
+        "如果您有<strong>数学</strong>或<strong>理论计算机科学</strong>方面表述完整的定理或技术引理，欢迎提交给我们。选取合适的问题后，团队会与您联系并完成形式化验证。",
       noLoginTag: "无需登录",
       noLoginTextHtml:
-        "填写下方表单即可将验证申请与证明附件直接发送至 <code>chenyang4@pjlab.org.cn</code>。",
-      step1Title: "提交题目与证明",
-      step1Desc: "上传证明文件并在网页一键提交。",
-      step2Title: "题目评估与命题确认",
-      step2Desc: "评估可行性，先把目标定理写成准确的 Lean 陈述。",
-      step3Title: "形式化证明与交付",
-      step3Desc: "完成 Lean 4 证明并通过 --trust=0 独立内核检验。",
+        "填写下方表单即可将验证申请与相关附件直接发送至 <code>chenyang4@pjlab.org.cn</code>。",
 
       formTitle: "验证申请表",
       formSubtitle: "输入框支持直接写 LaTeX 数学公式（$...$ 与 \\[...\\]）。",
-      btnPreview: "预览 LaTeX 公式",
-      btnSample: "填入示例",
+      btnPreview: "公式预览",
       btnClear: "清空",
       requiredLabel: "必填 *",
       optionalLabel: "选填",
@@ -222,23 +209,23 @@
       f2Error: "选择“其他”时请填写具体方向。",
 
       f3Label: "问题描述",
-      f3Hint: "请写清楚相关定义、记号、假设条件和完整的目标定理陈述。",
+      f3Hint: "简要介绍问题的背景与主要结论即可。",
       f3Placeholder:
-        "请写明数学对象、假设条件与完整的目标定理陈述。例如：\n设整数 r >= 3，f : {0,1}^{binom([n], r)} -> {0,1} 为乘积测度 mu_p (0 < p < 1) 下满足顶点置换不变性的布尔 r-一致超图性质。证明存在仅依赖于 r 的常数 C_r > 0，使得对所有 n >= r 有\n\\[ \\operatorname{Var}_p(f) \\le \\frac{C_r}{(\\log n)^{r/(r-1)}} \\, I_p(f). \\]",
-      f3Error: "请填写问题描述与目标定理陈述。",
+        "用几句话简要说明问题背景与核心结论（支持 $...$ 与 \\[...\\] 公式）。",
+      f3Error: "请简要填写问题描述。",
 
-      f4Label: "自然语言证明",
+      f4Label: "详细描述",
       f4Hint:
-        "请上传 LaTeX（单文件或压缩包）或 Markdown 格式的证明附件，也可直接在下方粘贴证明内容，或填写 GitHub / arXiv 链接并注明具体章节与定理编号。",
-      uploadPromptHtml: "将证明文件拖拽至此，或<span>点击选择文件</span>",
-      uploadFormats: "请上传 LaTeX（含压缩包）或 Markdown 格式文件 · 总大小不超过 20 MB",
+        "请提供完整的定义、定理陈述与证明过程。附件请尽量上传 LaTeX（单文件或压缩包），如不便提供也可上传 PDF；也可直接在下方填写内容或附上 GitHub / arXiv 链接。",
+      uploadPromptHtml: "将文件拖拽至此，或<span>点击选择文件</span>",
+      uploadFormats: "请尽量上传 LaTeX（.tex 或压缩包），如无也可上传 PDF · 总大小不超过 20 MB",
       btnInsertMd: "将文本填入下方输入框",
       btnRemoveFile: "移除",
       oversizeErrorPrefix: "已跳过超出 20 MB 总上限的文件：",
-      sizeSummaryLabel: "已选证明文件",
+      sizeSummaryLabel: "已选附件",
       f4Placeholder:
-        "在此粘贴 LaTeX 或 Markdown 格式的证明内容、补充说明附件信息，或在证明较长时填写 GitHub / arXiv 链接及具体章节与定理编号（例如 https://arxiv.org/abs/... 第 4 节定理 1.2 的证明）。",
-      f4Error: "请上传证明附件，或填写证明内容 / 链接。",
+        "可在此补充详细定义、定理陈述与证明说明，或填写 GitHub / arXiv 链接并注明具体章节与定理编号。",
+      f4Error: "请上传附件，或填写详细描述 / 链接。",
 
       emailLabel: "联系邮箱",
       emailHint: "用作邮件回复地址，方便团队向您反馈评估结果。",
@@ -266,7 +253,7 @@
       sentTitleOk: "您的形式化验证申请已发送至 chenyang4@pjlab.org.cn",
       sentDetailOk: function (replyTo, fileCount) {
         var base = "团队完成评估后将通过 " + replyTo + " 与您联系。";
-        return fileCount > 0 ? (base + "（已随信发送 " + fileCount + " 个证明附件。）") : base;
+        return fileCount > 0 ? (base + "（已随信发送 " + fileCount + " 个附件。）") : base;
       },
       sentTagErr: "自动发送未成功",
       sentTitleErr: "未能连接自动发信服务，已在下方展开邮件正文供手动复制发送",
@@ -314,11 +301,11 @@
       mailEmail: "联系邮箱",
       mailAuthor: "申请人 / 单位",
       mailRef: "预印本 / 代码库链接",
-      mailSec3: "3. 问题描述与目标定理",
-      mailSec4: "4. 自然语言证明",
-      mailAttachedFiles: "随信附上的证明文件（请查收邮件附件）：",
-      mailProofNotes: "证明正文 / 说明：",
-      mailSeeAttachments: "（完整证明见上方列出的邮件附件。）",
+      mailSec3: "3. 问题描述",
+      mailSec4: "4. 详细描述",
+      mailAttachedFiles: "随信附件（请查收邮件附件）：",
+      mailProofNotes: "详细描述 / 说明：",
+      mailSeeAttachments: "（详细内容见上方列出的邮件附件。）",
       mailFooter: "通过 Turing Agent 网站生成"
     }
   };
@@ -555,7 +542,8 @@
   }
 
   var currentPrimary = "Mathematics";
-  var previewEnabled = false;
+  var previewDescEnabled = false;
+  var previewProofEnabled = false;
   var uploadedFiles = []; // [{ id, name, size, ext, kind, tone, textContent }]
   var fileSeq = 0;
   var generatedState = { subject: "", body: "" };
@@ -608,7 +596,8 @@
   var sizeSummaryEl = $("#upload-size-summary");
   var uploadErrorEl = $("#upload-format-error");
 
-  var previewBtn = $("#btn-toggle-preview");
+  var previewDescBtn = $("#btn-preview-desc");
+  var previewProofBtn = $("#btn-preview-proof");
   var previewDesc = $("#preview-description");
   var previewProof = $("#preview-proof");
   var draftStatus = $("#draft-status");
@@ -985,9 +974,10 @@
     }
   });
 
-  /* ---------- Live KaTeX Math Preview ---------- */
-  function renderPreviewBlock(box, label, rawText) {
-    if (!previewEnabled) {
+  /* ---------- Live KaTeX Math Preview (Per-Section 03 & 04) ---------- */
+  function renderPreviewBlock(box, enabled, label, rawText) {
+    if (!box) return;
+    if (!enabled) {
       box.hidden = true;
       return;
     }
@@ -1015,15 +1005,25 @@
 
   function updateMathPreviews() {
     var d = T();
-    renderPreviewBlock(previewDesc, d.f3Label, descInput.value);
-    renderPreviewBlock(previewProof, d.f4Label, proofInput.value);
+    renderPreviewBlock(previewDesc, previewDescEnabled, d.f3Label, descInput.value);
+    renderPreviewBlock(previewProof, previewProofEnabled, d.f4Label, proofInput.value);
   }
 
-  previewBtn.addEventListener("click", function () {
-    previewEnabled = !previewEnabled;
-    previewBtn.setAttribute("aria-pressed", previewEnabled ? "true" : "false");
-    updateMathPreviews();
-  });
+  if (previewDescBtn) {
+    previewDescBtn.addEventListener("click", function () {
+      previewDescEnabled = !previewDescEnabled;
+      previewDescBtn.setAttribute("aria-pressed", previewDescEnabled ? "true" : "false");
+      updateMathPreviews();
+    });
+  }
+
+  if (previewProofBtn) {
+    previewProofBtn.addEventListener("click", function () {
+      previewProofEnabled = !previewProofEnabled;
+      previewProofBtn.setAttribute("aria-pressed", previewProofEnabled ? "true" : "false");
+      updateMathPreviews();
+    });
+  }
 
   /* ---------- Form State & Draft Persistence ---------- */
   function readFormValues() {
@@ -1107,7 +1107,7 @@
       var fieldWrap = el.closest(".ink-field");
       if (fieldWrap && el.value.trim()) fieldWrap.removeAttribute("data-invalid");
       saveDraft();
-      if (previewEnabled && (el === descInput || el === proofInput)) {
+      if ((el === descInput && previewDescEnabled) || (el === proofInput && previewProofEnabled)) {
         updateMathPreviews();
       }
       if (!outputPanel.hidden) {
@@ -1116,26 +1116,29 @@
     });
   });
 
-  /* ---------- Sample & Clear ---------- */
-  $("#btn-load-sample").addEventListener("click", function () {
-    var sample = SAMPLE_DATA[lang] || SAMPLE_DATA.en;
-    setPrimaryDiscipline(sample.primary, sample.subfield);
-    customInput.value = sample.customSubfield;
-    titleInput.value = sample.title;
-    descInput.value = sample.description;
-    proofInput.value = sample.proof;
-    if (emailInput) emailInput.value = sample.email || "";
-    authorInput.value = sample.author;
-    refInput.value = sample.reference;
-    uploadErrorEl.hidden = true;
-    lastSendOutcome = null;
-    renderSendOutcome();
-    $all(".ink-field[data-invalid]", form).forEach(function (f) { f.removeAttribute("data-invalid"); });
-    saveDraft();
-    updateMathPreviews();
-    if (!outputPanel.hidden) refreshOutputPacket(false);
-    showToast(T().toastSample);
-  });
+  /* ---------- Clear Form ---------- */
+  var sampleBtn = $("#btn-load-sample");
+  if (sampleBtn) {
+    sampleBtn.addEventListener("click", function () {
+      var sample = SAMPLE_DATA[lang] || SAMPLE_DATA.en;
+      setPrimaryDiscipline(sample.primary, sample.subfield);
+      customInput.value = sample.customSubfield;
+      titleInput.value = sample.title;
+      descInput.value = sample.description;
+      proofInput.value = sample.proof;
+      if (emailInput) emailInput.value = sample.email || "";
+      authorInput.value = sample.author;
+      refInput.value = sample.reference;
+      uploadErrorEl.hidden = true;
+      lastSendOutcome = null;
+      renderSendOutcome();
+      $all(".ink-field[data-invalid]", form).forEach(function (f) { f.removeAttribute("data-invalid"); });
+      saveDraft();
+      updateMathPreviews();
+      if (!outputPanel.hidden) refreshOutputPacket(false);
+      showToast(T().toastSample);
+    });
+  }
 
   $("#btn-clear-form").addEventListener("click", function () {
     setPrimaryDiscipline("Mathematics");

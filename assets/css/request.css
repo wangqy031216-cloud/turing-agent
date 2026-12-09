@@ -664,6 +664,12 @@ code {
   gap: var(--spacing-8);
 }
 
+.ink-field-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-10);
+}
+
 .ink-label {
   display: inline-flex;
   align-items: center;

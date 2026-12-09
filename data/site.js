@@ -6,7 +6,7 @@
 window.TA = window.TA || {};
 
 TA.site = {
-  version: "202612090936",   // set by tools/bump_version.py
+  version: "202612090946",   // set by tools/bump_version.py
   name: "Turing Agent",
   tagline: "",
   tagline_zh: "",
