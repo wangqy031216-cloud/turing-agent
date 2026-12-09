@@ -1244,6 +1244,7 @@ video.showcase { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9
   font-size: 0.95rem;
   line-height: 1.55;
   color: var(--body);
+  text-wrap: pretty;
 }
 
 @media (max-width: 768px) {
