@@ -1270,7 +1270,7 @@ code {
   }
 }
 
-/* Ensure HTML [hidden] overrides component flex/grid rules without !important */
+/* Ensure HTML [hidden] overrides component flex/grid rules via specificity */
 [hidden],
 [hidden][class] {
   display: none;
